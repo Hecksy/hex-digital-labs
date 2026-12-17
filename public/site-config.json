@@ -1,0 +1,16 @@
+{
+  "paused": false,
+  "pauseMessage": "We are currently at capacity for new custom builds. Check back soon or reach out to reserve a spot in the next build window.",
+  "starterMin": 350,
+  "starterMax": 500,
+  "scratchMin": 450,
+  "scratchMax": 750,
+  "addonWin": 100,
+  "addonCloud": 120,
+  "addonLabels": 150,
+  "addonShopify": 200,
+  "addonQuickbooks": 200,
+  "careStandard": 40,
+  "carePro": 75,
+  "bookingUrl": ""
+}
