@@ -1,0 +1,39 @@
+name: Deploy HEX Digital Labs to Cloudflare Pages
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [ update-config, deploy-site ]
+
+permissions:
+  contents: write
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Apply remote config update from custom program
+        if: github.event_name == 'repository_dispatch' && github.event.action == 'update-config'
+        env:
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          jq -s '.[0] * .[1]' public/site-config.json <(echo "$PAYLOAD") > public/site-config.tmp.json
+          mv public/site-config.tmp.json public/site-config.json
+          git config user.name "HEX Command Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/site-config.json
+          git diff --cached --quiet || git commit -m "chore: update site-config via HEX Command [skip ci]"
+          git push
+
+      - name: Deploy public/ to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=hex-digital-labs
