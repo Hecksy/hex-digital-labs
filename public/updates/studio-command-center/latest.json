@@ -1,11 +1,11 @@
 {
-  "version": "1.3.5",
-  "notes": "Sync between devices (encrypted)",
-  "pub_date": "2026-12-18T21:17:41.014Z",
+  "version": "1.4.0",
+  "notes": "Change requests with Scope Guard, launch checklist, follow-up nudges, client updates",
+  "pub_date": "2026-12-18T22:07:08.682Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRHFaaWYyckZ3YTJFdnc3QTRSeVdPaCtBWkZBUElIb3pJVnNKWUxvWnQvcEZkYjhwWktHR1hCOGtrZEhNamNPdWZLTDZRWTBGdjBpVXFzdkxnV2hobkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjI4NjYwCWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMy41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjMuNQpEU01qTXBsaUpCL1JrOG1icFA4MUR5MW16TGVqRkFDU21wZWgvbHRkZTR5S2wrTFh3TGhKQ285akpkOXVyVEZVbnlzZU1wV3ZVdHpBeUE2aVNXTmRBZz09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.3.5_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRGlNbU02YlJwZS9RSGtYamJFY0pRVUZZazErWndnYkpBTXFQWlRqVlFmRTFiQk1MWDN3YnArYTZMTWVMMHRrS3RPdzJyT0g0MTREei9zdVI2SGJCdWdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjMxNjI4CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjQuMApaWW93eFZXNzlzRGlSQzV3a0xNOWVhd3R0VEtFTmVwc3JUQis2VFBneVMzdFVXbWcxc2JBR2prM0FxZ25UQitwRmhkR3FoZHlTWjNsQ1V6RHlHZitBUT09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.4.0_x64-setup.exe"
     }
   }
 }
