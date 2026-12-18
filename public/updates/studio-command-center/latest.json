@@ -1,11 +1,11 @@
 {
-  "version": "1.6.0",
-  "notes": "Brand drawer with client logos, project file tracker, brand colors in AI prompts",
-  "pub_date": "2026-12-18T23:02:34.916Z",
+  "version": "1.6.5",
+  "notes": "Phone normal and Advanced modes, Android sync, brand and files on phone",
+  "pub_date": "2026-12-18T23:54:03.949Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRGcwd2NyWUV6cnA1MDV2bmtwWTJlVC8rVEw4cXM0N2Zkak1ldkZyWUdxakoxZFBnZlJzQWkvRGlDd290WDVSbzRhRDBzbG5EWnRxSUNIcjZudWwvZVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjM0OTUzCWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNi4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjYuMAplUTBwTDdSaFpxMDJPVWlLNDVRNFVvc2hYenNhSjV2TUtMZ2NXSk9xbXFxWGRRMDAzTTZ0d3lrVXU3OG53WDBnN1VCemRUa21YMTdxUHBlLzZFQ2dDZz09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.6.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG45OUJEazc2SE9ScUZJTDhac29RVWkzRjByM3pDWE1tTm1GZmJ4cmorcDE3YldrRExmeDcyblA5Q3Zwb3VnbFpuU3JHT2RGQ3hETisra3orSVFYNndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjM4MDQyCWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNi41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjYuNQpsYkxlRjBGVnQ1SXlHamU3ZmxoM0c2YWlIL1ZlS3pZSWxWQ2xlcHJYNVNjMDFiRmxiVWZWWGc1TDN0VDBPVElqc3RjOEI3M0pyd0tXb3d4cmFZRDRBQT09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.6.5_x64-setup.exe"
     }
   }
 }
