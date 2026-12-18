@@ -1,11 +1,11 @@
 {
-  "version": "1.2.0",
-  "notes": "Clients now hold Projects. Confirmation window for deletes and restores. Safe data upgrade that keeps your original.",
-  "pub_date": "2026-12-18T19:08:08.236Z",
+  "version": "1.3.0",
+  "notes": "Time and money: Renewal Radar, version drift, stop notes, Truth Meter",
+  "pub_date": "2026-12-18T19:31:46.194Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG1GUDczS1NuV3I1ZEp5UG5UbnFhRUQ4aGNXYy9BMm85UWw4blpXT2F1dzdvczI2cUJydHpzZnJoSHpReXJNQVczUlJ0UzV5TStLK1VzQWp6VjdNV2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjIwODg3CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMi4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjIuMApNYzFVTmVIYUlFTW83bkk2dWRIODlBOHY3MVh5bVBwWmdTWEdTNmJJWDhlRUVWc1czWjRpYUtITXNwWXhPU3NWa2FTTVVlRGd0V1VCbThjM0R6T1FEZz09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.2.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG9rditpUGtkTllXVk01WFBjTjZoUTJydWVWTytSM21UQWdIdDZHNTZkQ3A3UFNkOWdhNXg2a1ZMZFRsTU40WjFoUENJalhyZjNhd0pqZW1VUCtFcFFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjIyMzA1CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMy4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjMuMApmQmVBWFliS0VzUXZYTVg0dFFHZmxIa1BJWTdTa1NSek93WmdtRUE2MFdvdkllZjZYQ0duZ0xsZUNNL2hkNWVUNVZVSHNWek9XT2hYa2l0NUwvVUZBQT09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.3.0_x64-setup.exe"
     }
   }
 }
