@@ -1,11 +1,11 @@
 {
-  "version": "1.1.1",
-  "notes": "Update errors now show a readable message instead of undefined.",
-  "pub_date": "2026-12-18T17:23:50.048Z",
+  "version": "1.2.0",
+  "notes": "Clients now hold Projects. Confirmation window for deletes and restores. Safe data upgrade that keeps your original.",
+  "pub_date": "2026-12-18T19:08:08.236Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG8wU25tVWV0TTg4MjczUHo0VnQxTGxlbjVvQncvcXB4M1FXT0tyREJ1MDZtcGxZZHBFSU9nQTd2c2M2VGN2VHJMS1lRZjUrQjZ6bFVzMnVhQUNodXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjE0NjI4CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjEuMQpCOXBFZXIwck1VRlY2M2pwMGNJdUZIbFlWMnI1a3NNbDRaZ2U1bDMzc3J2Z05IQ1BvYUQzWEVIZWFsSUxGOXFKUE5TS2Nub0lNYnpLcWxJVWJnYmNBZz09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.1.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG1GUDczS1NuV3I1ZEp5UG5UbnFhRUQ4aGNXYy9BMm85UWw4blpXT2F1dzdvczI2cUJydHpzZnJoSHpReXJNQVczUlJ0UzV5TStLK1VzQWp6VjdNV2dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjIwODg3CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMi4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjIuMApNYzFVTmVIYUlFTW83bkk2dWRIODlBOHY3MVh5bVBwWmdTWEdTNmJJWDhlRUVWc1czWjRpYUtITXNwWXhPU3NWa2FTTVVlRGd0V1VCbThjM0R6T1FEZz09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.2.0_x64-setup.exe"
     }
   }
 }
