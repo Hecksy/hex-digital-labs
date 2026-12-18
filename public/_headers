@@ -1,0 +1,5 @@
+# Cloudflare Pages: make browsers revalidate on every load so site updates show up
+# immediately (default is max-age=14400, i.e. up to 4 hours of stale JS/CSS/HTML).
+# "no-cache" still allows cached copies, but only after a cheap 304 check against the ETag.
+/*
+  Cache-Control: no-cache
