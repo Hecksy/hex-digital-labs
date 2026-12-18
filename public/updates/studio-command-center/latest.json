@@ -1,11 +1,11 @@
 {
-  "version": "1.4.0",
-  "notes": "Change requests with Scope Guard, launch checklist, follow-up nudges, client updates",
-  "pub_date": "2026-12-18T22:07:08.682Z",
+  "version": "1.5.0",
+  "notes": "Copy for AI prompts, Ctrl+K quick jump, verified timestamped backups with a folder option",
+  "pub_date": "2026-12-18T22:28:59.902Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRGlNbU02YlJwZS9RSGtYamJFY0pRVUZZazErWndnYkpBTXFQWlRqVlFmRTFiQk1MWDN3YnArYTZMTWVMMHRrS3RPdzJyT0g0MTREei9zdVI2SGJCdWdvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjMxNjI4CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNC4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjQuMApaWW93eFZXNzlzRGlSQzV3a0xNOWVhd3R0VEtFTmVwc3JUQis2VFBneVMzdFVXbWcxc2JBR2prM0FxZ25UQitwRmhkR3FoZHlTWjNsQ1V6RHlHZitBUT09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.4.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRHZCNmtBSmJuamZHeFZTekZPZGJPa094MjNwYmhqRVVUZDFtZmtqT3BWUkJHMVRBdmNjRnlMR29ULzRuZ2UwYUlHMzNOOGQrZWlseHZ6WmFMVVdmQlFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjMyOTM5CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNS4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjUuMApQN01Eb0FxbStYK0RJbFFxTndUblZuWXltMVRjVzVNTE11KzlSdnJVM25qemJGZG1tUlVFNzNMM0lFZ3krZ0RNUzJqMVNXcFRKcFc0S2hIZithSStCdz09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.5.0_x64-setup.exe"
     }
   }
 }
