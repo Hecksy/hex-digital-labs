@@ -11,6 +11,10 @@ permissions:
   contents: write
   deployments: write
 
+concurrency:
+  group: hex-deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -23,6 +27,8 @@ jobs:
         env:
           PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: |
+          echo "$PAYLOAD" | jq -e '(.bookingUrl // "") | test("^(https?://[^\\s<>\"]+)?$")' > /dev/null \
+            || { echo "Rejected: bookingUrl must be http(s) only"; exit 1; }
           jq -s '.[0] * .[1]' public/site-config.json <(echo "$PAYLOAD") > public/site-config.tmp.json
           mv public/site-config.tmp.json public/site-config.json
           git config user.name "HEX Command Bot"

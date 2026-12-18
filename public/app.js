@@ -2,13 +2,19 @@
 // HEX DIGITAL LABS — CONFIG (Zero-Cost Stack)
 // ============================================================
 // Paste your deployed Google Apps Script Web App URL here:
-const WEBHOOK_URL = "";
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyRUZ1YqKWhsC5GmG0dzQIMZhhinh75lktkz5rsEVqrE_bHFF7b8Nye3_WUcAHxcFsF/exec";
 
 // Fallback business email when WEBHOOK_URL is blank:
 const CONTACT_EMAIL = "hello@hexdigitallabs.com";
 
 const DRAFT_KEY = "hex_digital_labs_quote_draft_v3";
 const LOCAL_CFG_KEY = "hex_digital_labs_site_config_v1";
+
+// Only plain http(s) URLs may ever reach an href (blocks javascript:, data:, etc.)
+function safeHttpUrl(u) {
+  u = String(u || "").trim();
+  return u.length <= 500 && /^https?:\/\/[^\s<>"']+$/i.test(u) ? u : "";
+}
 
 const DEFAULT_CONFIG = {
   paused: false,
@@ -62,6 +68,7 @@ const submitBtn = document.getElementById("quote-submit-btn");
 
 function applySiteConfig(cfg) {
   siteConfig = Object.assign({}, DEFAULT_CONFIG, cfg || {});
+  siteConfig.bookingUrl = safeHttpUrl(siteConfig.bookingUrl);
 
   const sMin = Number(siteConfig.starterMin) || 350;
   const sMax = Number(siteConfig.starterMax) || 500;
@@ -162,7 +169,7 @@ async function loadSiteConfig() {
   // 3. Fetch live override from Google Apps Script if configured
   if (!WEBHOOK_URL) return;
   try {
-    const res = await fetch(WEBHOOK_URL + "?action=getConfig", { method: "GET" });
+    const res = await fetch(WEBHOOK_URL + "?action=getConfig&t=" + Date.now(), { method: "GET", cache: "no-store" });
     if (!res.ok) return;
     const data = await res.json();
     if (data && typeof data === "object" && Object.keys(data).length && !data.error) {
@@ -412,7 +419,13 @@ const adminForm = document.getElementById("admin-form");
 const adminStatus = document.getElementById("admin-status");
 const adminSaveBtn = document.getElementById("admin-save-btn");
 
+function clearAdminSecrets() {
+  const pinEl = document.getElementById("adm-pin");
+  if (pinEl) pinEl.value = "";
+}
+
 function openAdminPanel() {
+  clearAdminSecrets();
   document.getElementById("adm-paused").checked = !!siteConfig.paused;
   document.getElementById("adm-pause-msg").value = siteConfig.pauseMessage || "";
   document.getElementById("adm-starter-min").value = siteConfig.starterMin;
@@ -435,6 +448,7 @@ function openAdminPanel() {
 }
 
 function closeAdminPanel() {
+  clearAdminSecrets();
   adminModal.hidden = true;
   if (location.hash === "#hex-admin") {
     history.replaceState(null, "", location.pathname + location.search);
@@ -443,6 +457,9 @@ function closeAdminPanel() {
 
 document.getElementById("admin-close-btn").addEventListener("click", closeAdminPanel);
 adminModal.addEventListener("click", (e) => { if (e.target === adminModal) closeAdminPanel(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !adminModal.hidden) closeAdminPanel();
+});
 
 // Secret 5-tap trigger on footer brand text
 let tapCount = 0;
@@ -476,6 +493,7 @@ document.getElementById("admin-reset-defaults").addEventListener("click", () => 
 adminForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const pin = document.getElementById("adm-pin").value.trim();
+  clearAdminSecrets(); // PIN now lives only in this local variable
   const nextConfig = {
     paused: document.getElementById("adm-paused").checked,
     pauseMessage: document.getElementById("adm-pause-msg").value.trim() || DEFAULT_CONFIG.pauseMessage,
@@ -492,6 +510,12 @@ adminForm.addEventListener("submit", async (e) => {
     carePro: Number(document.getElementById("adm-care-pro").value) || 0,
     bookingUrl: document.getElementById("adm-booking-url").value.trim()
   };
+
+  if (nextConfig.bookingUrl && !safeHttpUrl(nextConfig.bookingUrl)) {
+    adminStatus.textContent = "Booking URL must start with https:// or http://";
+    adminStatus.className = "help-text err";
+    return;
+  }
 
   if (!WEBHOOK_URL) {
     applySiteConfig(nextConfig);
