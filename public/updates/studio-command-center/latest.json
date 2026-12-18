@@ -1,11 +1,11 @@
 {
-  "version": "1.3.0",
-  "notes": "Time and money: Renewal Radar, version drift, stop notes, Truth Meter",
-  "pub_date": "2026-12-18T19:31:46.194Z",
+  "version": "1.3.5",
+  "notes": "Sync between devices (encrypted)",
+  "pub_date": "2026-12-18T21:17:41.014Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG9rditpUGtkTllXVk01WFBjTjZoUTJydWVWTytSM21UQWdIdDZHNTZkQ3A3UFNkOWdhNXg2a1ZMZFRsTU40WjFoUENJalhyZjNhd0pqZW1VUCtFcFFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjIyMzA1CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMy4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjMuMApmQmVBWFliS0VzUXZYTVg0dFFHZmxIa1BJWTdTa1NSek93WmdtRUE2MFdvdkllZjZYQ0duZ0xsZUNNL2hkNWVUNVZVSHNWek9XT2hYa2l0NUwvVUZBQT09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.3.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRHFaaWYyckZ3YTJFdnc3QTRSeVdPaCtBWkZBUElIb3pJVnNKWUxvWnQvcEZkYjhwWktHR1hCOGtrZEhNamNPdWZLTDZRWTBGdjBpVXFzdkxnV2hobkF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjI4NjYwCWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMy41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjMuNQpEU01qTXBsaUpCL1JrOG1icFA4MUR5MW16TGVqRkFDU21wZWgvbHRkZTR5S2wrTFh3TGhKQ285akpkOXVyVEZVbnlzZU1wV3ZVdHpBeUE2aVNXTmRBZz09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.3.5_x64-setup.exe"
     }
   }
 }
