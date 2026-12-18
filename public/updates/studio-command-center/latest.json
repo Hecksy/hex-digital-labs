@@ -1,0 +1,11 @@
+{
+  "version": "1.1.1",
+  "notes": "Update errors now show a readable message instead of undefined.",
+  "pub_date": "2026-12-18T17:23:50.048Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG8wU25tVWV0TTg4MjczUHo0VnQxTGxlbjVvQncvcXB4M1FXT0tyREJ1MDZtcGxZZHBFSU9nQTd2c2M2VGN2VHJMS1lRZjUrQjZ6bFVzMnVhQUNodXcwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjE0NjI4CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjEuMQpCOXBFZXIwck1VRlY2M2pwMGNJdUZIbFlWMnI1a3NNbDRaZ2U1bDMzc3J2Z05IQ1BvYUQzWEVIZWFsSUxGOXFKUE5TS2Nub0lNYnpLcWxJVWJnYmNBZz09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.1.1_x64-setup.exe"
+    }
+  }
+}
