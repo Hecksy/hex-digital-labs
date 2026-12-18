@@ -351,6 +351,20 @@ document.getElementById("quote-clear-btn").addEventListener("click", () => {
   computeQuote();
 });
 
+function buildMailto(payload) {
+  const subject = encodeURIComponent(`Project Quote Request — ${payload.business}`);
+  const body = encodeURIComponent(
+    `Name: ${payload.name}\nBusiness: ${payload.business}\nEmail: ${payload.email}\nPhone: ${payload.phone || "N/A"}\n\n` +
+    `Starting Point: ${payload.startingPoint}\nPlatforms: ${payload.platforms}\nAdd-Ons: ${payload.addons}\n` +
+    `Care Plan: ${payload.carePlan}\nBallpark Estimate: ${payload.estimateRange}\n\nWorkflow & Goals:\n${payload.notes}`
+  );
+  return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function openMailto(url) {
+  window.location.href = url;
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (siteConfig.paused) {
@@ -380,32 +394,39 @@ form.addEventListener("submit", async (e) => {
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending...";
     statusEl.textContent = "";
+    let result = null; // null = server unreachable or response unreadable
     try {
       const res = await fetch(WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      const json = await res.json().catch(() => ({ ok: true }));
-      if (json && json.ok === false) throw new Error(json.error || "Paused or rejected");
+      const json = res.ok ? await res.json().catch(() => null) : null;
+      if (json && typeof json.ok === "boolean") result = json;
+    } catch (err) {
+      result = null;
+    }
+
+    if (result && result.ok) {
       statusEl.textContent = "Quote request sent! We will follow up within one business day.";
       statusEl.className = "help-text ok";
       try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
-    } catch (err) {
-      statusEl.textContent = err.message || ("Could not send right now. Please email " + CONTACT_EMAIL);
+    } else if (result) {
+      // The server answered and said no (paused, invalid input, throttled, internal error).
+      let msg = result.error || "Your request could not be sent.";
+      if (/^Request failed/.test(msg)) msg += " If it keeps failing, email " + CONTACT_EMAIL + ".";
+      statusEl.textContent = msg;
       statusEl.className = "help-text err";
-    } finally {
-      submitBtn.disabled = !!siteConfig.paused;
-      submitBtn.textContent = siteConfig.paused ? "Quote Intake Paused" : "Send Quote Request";
+    } else {
+      // Network failure, HTTP error, or an unreadable response: hand the quote to the visitor's email app.
+      openMailto(buildMailto(payload));
+      statusEl.textContent = "We couldn't reach our server, so we're opening your email app with your quote summary instead.";
+      statusEl.className = "help-text";
     }
+    submitBtn.disabled = !!siteConfig.paused;
+    submitBtn.textContent = siteConfig.paused ? "Quote Intake Paused" : "Send Quote Request";
   } else {
-    const subject = encodeURIComponent(`Project Quote Request — ${payload.business}`);
-    const body = encodeURIComponent(
-      `Name: ${payload.name}\nBusiness: ${payload.business}\nEmail: ${payload.email}\nPhone: ${payload.phone || "N/A"}\n\n` +
-      `Starting Point: ${payload.startingPoint}\nPlatforms: ${payload.platforms}\nAdd-Ons: ${payload.addons}\n` +
-      `Care Plan: ${payload.carePlan}\nBallpark Estimate: ${payload.estimateRange}\n\nWorkflow & Goals:\n${payload.notes}`
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    openMailto(buildMailto(payload));
     statusEl.textContent = "Opening your email app with the pre-filled quote summary.";
     statusEl.className = "help-text ok";
   }

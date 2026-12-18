@@ -185,9 +185,11 @@ function handleQuote_(body) {
     ]);
   } finally { lock.releaseLock(); }
 
-  var alertTo = alertTo_();
-  if (alertTo) {
-    try {
+  // The quote is already saved. Nothing in the alert step may turn that into an error
+  // for the visitor, so the recipient lookup and the send both live inside the try.
+  try {
+    var alertTo = alertTo_();
+    if (alertTo) {
       MailApp.sendEmail({
         to: alertTo,
         replyTo: f.email,
@@ -203,7 +205,9 @@ function handleQuote_(body) {
               "Estimate: " + f.estimateRange + "\n\n" +
               "Notes:\n" + f.notes
       });
-    } catch (mailErr) { /* row is saved; don't fail the visitor over email quota */ }
+    }
+  } catch (mailErr) {
+    console.error("Quote saved, but the alert email failed: " + mailErr); // visible in Apps Script > Executions
   }
   return { ok: true };
 }
