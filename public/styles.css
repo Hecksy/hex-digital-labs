@@ -83,6 +83,7 @@ p { margin: 0; }
 .card h3 { font-size: 1.25rem; }
 .card p { color: var(--muted); font-size: 0.95rem; }
 .card-btn, .booking-link { margin-top: auto; align-self: flex-start; }
+.card-single { max-width: 680px; }
 
 /* Pure-CSS Mini App Mockups */
 .mockup { background: #0a0d12; border: 1px solid var(--border-strong); border-radius: var(--radius-control); overflow: hidden; margin-bottom: 4px; font-family: var(--font-mono); }
