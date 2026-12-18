@@ -5,7 +5,16 @@
 // SECRETS LIVE IN SCRIPT PROPERTIES, NOT IN THIS FILE:
 //   Project Settings > Script Properties > ADMIN_PIN  (required)
 // ============================================================
-var ALERT_EMAIL = "hello@hexdigitallabs.com";
+var CONTACT_EMAIL = "hello@hexdigitallabs.com"; // public address shown to visitors in error messages
+
+// Where quote alerts go. Defaults to the Google account that owns this script
+// (so it lands in that inbox and no address is stored in the repo).
+// Optional override: Script Properties > ALERT_EMAIL.
+function alertTo_() {
+  var p = PropertiesService.getScriptProperties().getProperty("ALERT_EMAIL");
+  if (p && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p)) return p;
+  return Session.getEffectiveUser().getEmail() || "";
+}
 var MAX_PIN_FAILS = 5;        // wrong PINs before lockout
 var PIN_LOCK_SECS = 900;      // lockout length (15 min)
 var QUOTE_MAX_PER_WINDOW = 20;  // public quote submissions allowed...
@@ -159,7 +168,7 @@ function handleQuote_(body) {
   var cache = CacheService.getScriptCache();
   var count = Number(cache.get("quote_count") || 0);
   if (count >= QUOTE_MAX_PER_WINDOW) {
-    return fail_("Too many requests right now. Please email " + ALERT_EMAIL + ".");
+    return fail_("Too many requests right now. Please email " + CONTACT_EMAIL + ".");
   }
   cache.put("quote_count", String(count + 1), QUOTE_WINDOW_SECS);
 
@@ -176,10 +185,11 @@ function handleQuote_(body) {
     ]);
   } finally { lock.releaseLock(); }
 
-  if (ALERT_EMAIL) {
+  var alertTo = alertTo_();
+  if (alertTo) {
     try {
       MailApp.sendEmail({
-        to: ALERT_EMAIL,
+        to: alertTo,
         replyTo: f.email,
         subject: "New HEX Quote Request: " + oneLine_(f.business || f.name),
         body: "Name: " + f.name + "\n" +
