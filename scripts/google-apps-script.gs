@@ -4,6 +4,9 @@
 //
 // SECRETS LIVE IN SCRIPT PROPERTIES, NOT IN THIS FILE:
 //   Project Settings > Script Properties > ADMIN_PIN  (required)
+//   Project Settings > Script Properties > SCC_QUOTES_KEY  (optional, lets the
+//     Studio Command Center app read the quote list and mark quotes handled.
+//     It can do nothing else: it cannot change site config or pricing.)
 // ============================================================
 var CONTACT_EMAIL = "hello@hexdigitallabs.com"; // public address shown to visitors in error messages
 
@@ -212,6 +215,106 @@ function handleQuote_(body) {
   return { ok: true };
 }
 
+
+// ---------- Studio Command Center: quote inbox access (v1.7) ----------
+// Only works when SCC_QUOTES_KEY is set in Script Properties. A separate key from ADMIN_PIN
+// on purpose: it can list quotes and mark them handled, nothing else.
+var QUOTE_COLS = 11;              // the 11 columns the website writes
+var STATUS_HEADERS = ["Status", "Handled At", "Handled Note"]; // added by the app, columns 12-14
+var STATUS_VALUES = ["New", "Accepted", "Declined", "Need info"];
+var SCC_MAX_FAILS = 8;
+var SCC_LOCK_SECS = 900;
+var SCC_LIST_MAX = 200;
+
+function checkSccKey_(key) {
+  var cache = CacheService.getScriptCache();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(5000);
+  try {
+    var fails = Number(cache.get("scc_fails") || 0);
+    if (fails >= SCC_MAX_FAILS) return "locked";
+    var real = PropertiesService.getScriptProperties().getProperty("SCC_QUOTES_KEY") || "";
+    if (real.length >= 12 && safeEq_(String(key || "").trim(), real)) { cache.remove("scc_fails"); return "ok"; }
+    cache.put("scc_fails", String(fails + 1), SCC_LOCK_SECS);
+    Utilities.sleep(500);
+    return real.length >= 12 ? "bad" : "off";
+  } finally { lock.releaseLock(); }
+}
+
+function sccAuthError_(auth) {
+  if (auth === "locked") return fail_("Too many wrong keys. Try again in 15 minutes.");
+  if (auth === "off") return fail_("The Quotes key is not set up on the server yet.");
+  return fail_("That Quotes key is not right.");
+}
+
+function quotesSheet_() {
+  var sheet = getOrCreateSheet("Quotes", [
+    "Submitted At", "Name", "Business", "Email", "Phone",
+    "Starting Point", "Platforms", "Add-Ons", "Care Plan", "Estimate", "Notes"
+  ]);
+  var width = QUOTE_COLS + STATUS_HEADERS.length;
+  if (sheet.getLastColumn() < width) {
+    sheet.getRange(1, QUOTE_COLS + 1, 1, STATUS_HEADERS.length).setValues([STATUS_HEADERS]);
+  }
+  return sheet;
+}
+
+function str_(v) { return v instanceof Date ? v.toISOString() : String(v == null ? "" : v); }
+
+function handleListQuotes_(body) {
+  var auth = checkSccKey_(body.key);
+  if (auth !== "ok") return sccAuthError_(auth);
+  var sheet = quotesSheet_();
+  var last = sheet.getLastRow();
+  var quotes = [];
+  if (last >= 2) {
+    var first = Math.max(2, last - SCC_LIST_MAX + 1);
+    var rows = sheet.getRange(first, 1, last - first + 1, QUOTE_COLS + STATUS_HEADERS.length).getValues();
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!str_(r[1]) && !str_(r[3])) continue; // blank row
+      var status = str_(r[11]);
+      quotes.push({
+        row: first + i,
+        submittedAt: str_(r[0]), name: str_(r[1]), business: str_(r[2]), email: str_(r[3]),
+        phone: str_(r[4]), startingPoint: str_(r[5]), platforms: str_(r[6]), addons: str_(r[7]),
+        carePlan: str_(r[8]), estimate: str_(r[9]), notes: str_(r[10]),
+        status: STATUS_VALUES.indexOf(status) !== -1 ? status : "New",
+        handledAt: str_(r[12]), handledNote: str_(r[13])
+      });
+    }
+  }
+  return { ok: true, quotes: quotes, truncated: last - 1 > SCC_LIST_MAX };
+}
+
+// Changes one quote's status. Compare-and-set: it only changes a row whose current status is
+// body.from, and only if the row still belongs to the quote the app showed (same time and email),
+// so two devices can never both "accept" the same quote and a shifted row is never edited.
+function handleSetQuoteStatus_(body) {
+  var auth = checkSccKey_(body.key);
+  if (auth !== "ok") return sccAuthError_(auth);
+  var row = Math.floor(Number(body.row));
+  var to = String(body.to || "");
+  var from = String(body.from || "");
+  if (!isFinite(row) || row < 2) return fail_("Unknown quote row.");
+  if (STATUS_VALUES.indexOf(to) === -1 || STATUS_VALUES.indexOf(from) === -1 || to === "New") return fail_("Unknown status.");
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var sheet = quotesSheet_();
+    if (row > sheet.getLastRow()) return fail_("That quote is no longer in the Sheet. Refresh the inbox.");
+    var r = sheet.getRange(row, 1, 1, QUOTE_COLS + STATUS_HEADERS.length).getValues()[0];
+    if (str_(r[0]) !== String(body.submittedAt || "") || str_(r[3]).toLowerCase() !== String(body.email || "").toLowerCase()) {
+      return fail_("The Sheet changed since you loaded it. Refresh the inbox.");
+    }
+    var current = STATUS_VALUES.indexOf(str_(r[11])) !== -1 ? str_(r[11]) : "New";
+    if (current !== from) return { ok: false, error: "This quote was already marked " + current + " on another device.", current: current };
+    var note = cell_(clip_(body.note, 500));
+    sheet.getRange(row, QUOTE_COLS + 1, 1, STATUS_HEADERS.length).setValues([[to, new Date().toISOString(), note]]);
+    return { ok: true, status: to };
+  } finally { lock.releaseLock(); }
+}
+
 // ---------- web app entry points ----------
 function doGet(e) { return jsonOut(readConfigObj()); }
 
@@ -219,6 +322,8 @@ function doPost(e) {
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     if (body.action === "updateConfig") return jsonOut(handleUpdateConfig_(body));
+    if (body.action === "listQuotes") return jsonOut(handleListQuotes_(body));
+    if (body.action === "setQuoteStatus") return jsonOut(handleSetQuoteStatus_(body));
     return jsonOut(handleQuote_(body));
   } catch (err) {
     return jsonOut(fail_("Request failed. Please try again."));
