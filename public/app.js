@@ -97,7 +97,9 @@ function applySiteConfig(cfg) {
   // Update Quote Builder options & labels
   Array.from(baseSelect.options).forEach((opt) => {
     if (opt.dataset.tier === "starter") {
-      opt.textContent = `${opt.value.replace("Starter App: ", "Customize ")} ($${sMin}–$${sMax} CAD)`;
+      const starterLabels = { "BayScan WMS": "Simple warehouse & inventory app", "PawFlow Studio": "Simple grooming appointment log", "CounterLedger": "Simple counter sales & ledger" };
+      const starterName = opt.value.replace("Starter App: ", "");
+      opt.textContent = `Starter build: ${starterLabels[starterName] || starterName} ($${sMin}–$${sMax} CAD)`;
     } else if (opt.dataset.tier === "scratch") {
       opt.textContent = `Build a Custom App from Scratch ($${cMin}–$${cMax} CAD)`;
     }
