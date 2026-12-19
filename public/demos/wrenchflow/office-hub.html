@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>WrenchFlow Office Hub v1.2.4 Polished</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131823;
+    --surface2: #1b2232;
+    --border: #263045;
+    --text: #f3f4f6;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-rgb: 245,158,11;
+    --accent-fg: #0b0e14;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .hidden { display: none !important; }
+
+  /* PIN GATE */
+  .pin-gate {
+    position: fixed; inset: 0; z-index: 900;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px; overflow-y: auto;
+  }
+  .pin-card {
+    width: 100%; max-width: 420px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+  }
+  .brand-mark {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--accent); color: var(--accent-fg);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; flex-shrink: 0;
+  }
+  .pin-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 18px 0; }
+  .pin-dot {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid var(--border); transition: all .15s;
+  }
+  .pin-dot.filled { background: var(--accent); border-color: var(--accent); transform: scale(1.1); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+  .pin-key {
+    height: 54px; border-radius: 12px; background: var(--surface2);
+    border: 1px solid var(--border); font-size: 20px; font-weight: 700;
+    transition: transform .08s, background .15s;
+  }
+  .pin-key:active { transform: scale(0.96); background: var(--accent); color: var(--accent-fg); }
+  .demo-pins { border-top: 1px solid var(--border); padding-top: 14px; }
+  .demo-pin-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--border); margin-top: 8px; font-size: 13px;
+  }
+  .demo-pin-btn {
+    padding: 5px 12px; border-radius: 8px; font-weight: 700; font-size: 12px;
+    background: var(--accent); color: var(--accent-fg);
+  }
+
+  /* APP SHELL & HEADER */
+  .app-shell { max-width: 1280px; margin: 0 auto; padding-bottom: 64px; }
+  .top-header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .header-main {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 16px; flex-wrap: wrap;
+  }
+  .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .shop-title-wrap { min-width: 0; }
+  .shop-title { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .header-cta-row {
+    display: none; padding: 0 16px 10px;
+  }
+  .status-strip {
+    height: 26px; padding: 0 16px;
+    background: var(--surface2); border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; color: var(--muted);
+  }
+  .status-strip-btn {
+    font-size: 11px; color: var(--muted); font-weight: 600;
+    display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 6px;
+  }
+  .status-strip-btn:hover { background: var(--border); color: var(--text); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot-amber { background: var(--accent); }
+  .dot-red { background: var(--red); }
+
+  /* NAV PILLS */
+  .nav-bar {
+    display: flex; gap: 8px; padding: 10px 16px;
+    overflow-x: auto; scrollbar-width: none;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    white-space: nowrap; background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); transition: all .15s;
+  }
+  .nav-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* BUTTONS & BADGES */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    transition: opacity .15s, transform .08s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-secondary { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+  .btn-danger { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
+  .btn-green { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7; }
+  [data-theme="light"] .btn-green { color: #047857; }
+  [data-theme="light"] .btn-danger { color: #b91c1c; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.02em; text-transform: uppercase;
+  }
+  .badge-amber { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.35); }
+  .badge-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
+  .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+  .badge-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+  .badge-muted { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+  /* MAIN CONTENT & CARDS */
+  .main { padding: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px;
+  }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+  .kpi-val { font-size: 24px; font-weight: 900; margin-top: 4px; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .section-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin: 18px 0 12px;
+  }
+  .section-title { font-size: 17px; font-weight: 800; }
+  .section-sub { font-size: 12px; color: var(--muted); }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+  }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
+  .wo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .wo-id { font-weight: 900; color: var(--accent); font-size: 14px; }
+  .wo-veh { font-size: 16px; font-weight: 800; }
+  .wo-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .concern-box {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px; margin: 10px 0; font-size: 13px;
+  }
+  .crew-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .crew-pill {
+    font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    background: var(--surface2); border: 1px solid var(--border);
+  }
+  .crew-pill.lead { border-color: var(--accent); color: var(--accent); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--surface2); }
+  tr:last-child td { border-bottom: none; }
+
+  /* FORMS & MODALS */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.72); backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal {
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-size: 18px; font-weight: 800; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+  .input, select.input, textarea.input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border);
+    font-size: 14px; outline: none;
+  }
+  .input:focus { border-color: var(--accent); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    flex: 1; min-width: 64px; padding: 8px 6px; border-radius: 9px;
+    font-size: 12px; font-weight: 700; background: var(--surface2);
+    border: 1px solid var(--border); color: var(--muted);
+  }
+  .seg-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* WARNING BANNER & TOAST */
+  .lock-warning {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 800;
+    background: #7c2d12; color: #ffedd5; border: 1px solid #f97316;
+    border-radius: 12px; padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+    box-shadow: var(--shadow); font-size: 13px; font-weight: 700; max-width: 94vw;
+  }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 850;
+    background: var(--surface2); border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600;
+    max-width: 92vw;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .desktop-cta { display: none !important; }
+    .header-cta-row { display: block; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi-val { font-size: 20px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #printInvoiceArea, #printInvoiceArea * { visibility: visible; }
+    #printInvoiceArea { position: fixed; inset: 0; background: #fff; color: #000; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOCK WARNING BANNER -->
+<div id="lockWarning" class="lock-warning hidden">
+  <span id="lockWarningText">Session locking in 10s...</span>
+  <button class="btn btn-sm btn-primary" onclick="resetInactivity()">Stay Logged In</button>
+  <button class="btn btn-sm btn-secondary" onclick="lockSession(false)">Lock Now</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- PIN LOGIN GATE -->
+<div id="pinGate" class="pin-gate">
+  <div class="pin-card">
+    <div class="pin-header">
+      <div class="brand-mark">WF</div>
+      <div>
+        <div style="font-size:19px;font-weight:900;" id="gateShopName">Apex Auto Works</div>
+        <div style="font-size:12px;color:var(--muted);">WrenchFlow Office Hub · Role-Based Access</div>
+      </div>
+    </div>
+    <div id="autoLockBadge" class="badge badge-amber hidden" style="margin-bottom:10px;">Locked due to inactivity</div>
+    <div style="font-size:13px;color:var(--muted);text-align:center;">Enter your 4-digit PIN to unlock the Office Hub</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+    <div class="demo-pins">
+      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick Demo Logins</div>
+      <div id="demoPinList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="app-shell hidden">
+  <header class="top-header">
+    <div class="header-main">
+      <div class="header-left">
+        <div class="brand-mark" style="width:38px;height:38px;font-size:16px;">WF</div>
+        <div class="shop-title-wrap">
+          <div class="shop-title" id="hdrShopName">Apex Auto Works</div>
+          <div class="user-sub">
+            <span id="hdrRoleBadge" class="badge badge-amber">OWNER</span>
+            <span id="hdrUserName">Alex R. · Shop Owner</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary desktop-cta" onclick="openIntakeModal()">+ Client Intake &amp; Dispatch</button>
+        <button class="btn btn-secondary btn-sm" onclick="openSessionModal()" title="Session & Lock Out">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark">☀</button>
+        <button id="ownerSettingsBtn" class="icon-btn" onclick="openSettingsModal()" title="Owner Settings">⚙</button>
+      </div>
+    </div>
+    <div class="header-cta-row">
+      <button class="btn btn-primary" style="width:100%;" onclick="openIntakeModal()">+ Client Intake &amp; Dispatch</button>
+    </div>
+    <div class="status-strip">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="dot dot-green"></span>
+        <span>OFFICE-DESK-PC · Live Sync</span>
+      </div>
+      <button class="status-strip-btn" onclick="openSessionModal()">
+        <span id="stripTimer">Auto-lock 5:00</span> ▾
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="navBar"></nav>
+
+  <main class="main" id="mainView"></main>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+
+<!-- PRINT INVOICE HIDDEN AREA -->
+<div id="printInvoiceArea" class="hidden"></div>
+
+<script>
+const STORAGE_KEY = "wrenchflow_office_hub_v122";
+const SYNC_CHANNEL = "wrenchflow_sync";
+let bc = null;
+try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
+
+const REGIONS = {
+  US: { label: "United States (USD)", currency: "$", unit: "mi", taxLabel: "Sales Tax", taxRate: 0.08 },
+  CA: { label: "Canada (CAD)", currency: "$", unit: "km", taxLabel: "HST/GST", taxRate: 0.15 },
+  UK: { label: "United Kingdom (GBP)", currency: "£", unit: "mi", taxLabel: "VAT", taxRate: 0.20 },
+  EU: { label: "European Union (EUR)", currency: "€", unit: "km", taxLabel: "VAT", taxRate: 0.19 },
+  AU: { label: "Australia / NZ (AUD)", currency: "$", unit: "km", taxLabel: "GST", taxRate: 0.10 },
+  CUSTOM: { label: "Custom Region", currency: "$", unit: "mi", taxLabel: "Tax", taxRate: 0.10 }
+};
+
+function createInitialState() {
+  return {
+    settings: {
+      shopName: "Apex Auto Works",
+      region: "US",
+      currency: "$",
+      unit: "mi",
+      taxLabel: "Sales Tax",
+      taxRate: 0.08,
+      laborRate: 125,
+      nextInvoiceNum: 4086,
+      accent: "#f59e0b",
+      autoLockSec: 300,
+      theme: "dark"
+    },
+    bays: [
+      "Bay 1 - 2-Post Hoist",
+      "Bay 2 - 4-Post Alignment",
+      "Bay 3 - Heavy Duty Hoist",
+      "Bay 4 - Quick Lube"
+    ],
+    users: [
+      { id: "owner-1", name: "Alex R.", roleTitle: "Shop Owner", role: "owner", pin: "0000", hourlyRate: 0, billedHrs: 0, clockedHrs: 0 },
+      { id: "tech-1", name: "Austin F.", roleTitle: "Lead Tech", role: "employee", pin: "1111", hourlyRate: 36, billedHrs: 34.5, clockedHrs: 32.0 },
+      { id: "tech-2", name: "Jake M.", roleTitle: "Master Mechanic", role: "employee", pin: "2222", hourlyRate: 34, billedHrs: 31.0, clockedHrs: 32.0 },
+      { id: "tech-3", name: "Sarah B.", roleTitle: "Service Advisor", role: "employee", pin: "3333", hourlyRate: 26, billedHrs: 0, clockedHrs: 32.0 },
+      { id: "tech-4", name: "Devon K.", roleTitle: "Apprentice Tech", role: "employee", pin: "4444", hourlyRate: 22, billedHrs: 24.5, clockedHrs: 28.0 }
+    ],
+    clients: [
+      { id: "cli-1", name: "Marcus Reed", phone: "555-0142", type: "Retail", terms: "Due on Pickup", vehicles: ["2019 Ford F-150 XLT (JKL-482)"], nextService: "2027-03-15" },
+      { id: "cli-2", name: "Metro Express Vans", phone: "555-0198", type: "Commercial Fleet", terms: "Net-30", vehicles: ["2021 Ford Transit 250 (MEV-104)", "2020 Ram ProMaster (MEV-109)"], nextService: "2027-01-20" },
+      { id: "cli-3", name: "Elena Vance", phone: "555-0177", type: "Retail", terms: "Due on Pickup", vehicles: ["2018 Honda CR-V EX (HND-883)"], nextService: "2027-02-10" },
+      { id: "cli-4", name: "Summit Landscaping", phone: "555-0164", type: "Commercial Fleet", terms: "Net-30", vehicles: ["2017 Chevy Silverado 2500 (SML-221)"], nextService: "2027-01-05" }
+    ],
+    workOrders: [
+      {
+        id: "WO-4082", clientId: "cli-1", clientName: "Marcus Reed", phone: "555-0142",
+        vehicle: "2019 Ford F-150 XLT", plate: "JKL-482", vin: "1FTEW1EP5KFA40821", mileage: "91,450",
+        bay: "Bay 1 - 2-Post Hoist", status: "In Progress",
+        concern: "Grinding noise from front right under braking + steering vibration",
+        crew: [{ techId: "tech-1", name: "Austin F.", hours: 2.0, lead: true }, { techId: "tech-2", name: "Jake M.", hours: 1.5, lead: false }],
+        parts: [{ name: "Front Ceramic Brake Pads", shopCost: 48, markupPct: 85, qty: 1 }, { name: "Front Slotted Rotors (Pair)", shopCost: 120, markupPct: 75, qty: 1 }],
+        dviSummary: "5 Pass · 1 Attn · 2 Fail", photosCount: 4
+      },
+      {
+        id: "WO-4083", clientId: "cli-2", clientName: "Metro Express Vans", phone: "555-0198",
+        vehicle: "2021 Ford Transit 250", plate: "MEV-104", vin: "1FTYR2XM7MKA84200", mileage: "84,200",
+        bay: "Bay 3 - Heavy Duty Hoist", status: "In Progress",
+        concern: "80k fleet maintenance + rear brake service",
+        crew: [{ techId: "tech-1", name: "Austin F.", hours: 2.5, lead: true }],
+        parts: [{ name: "Full Synthetic Oil & Filter Kit", shopCost: 34, markupPct: 110, qty: 1 }, { name: "Rear Fleet Brake Kit", shopCost: 115, markupPct: 70, qty: 1 }],
+        dviSummary: "Not Started", photosCount: 0
+      },
+      {
+        id: "WO-4084", clientId: "cli-3", clientName: "Elena Vance", phone: "555-0177",
+        vehicle: "2018 Honda CR-V EX", plate: "HND-883", vin: "2HKRW2H58JH612883", mileage: "62,110",
+        bay: "Bay 2 - 4-Post Alignment", status: "Returned from Tech",
+        concern: "Pulls slightly right + 4-wheel alignment check",
+        crew: [{ techId: "tech-2", name: "Jake M.", hours: 1.5, lead: true }],
+        parts: [{ name: "Front Tie Rod End (RH)", shopCost: 36, markupPct: 90, qty: 1 }],
+        dviSummary: "7 Pass · 1 Attn · 0 Fail", photosCount: 3
+      },
+      {
+        id: "WO-4085", clientId: "cli-4", clientName: "Summit Landscaping", phone: "555-0164",
+        vehicle: "2017 Chevy Silverado 2500", plate: "SML-221", vin: "1GC1KWEG8HF122109", mileage: "118,900",
+        bay: "Bay 4 - Quick Lube", status: "In Progress",
+        concern: "Battery load test + seasonal fluid top-off",
+        crew: [{ techId: "tech-4", name: "Devon K.", hours: 1.0, lead: true }],
+        parts: [{ name: "AGM Heavy Duty Battery", shopCost: 145, markupPct: 60, qty: 1 }],
+        dviSummary: "6 Pass · 0 Attn · 0 Fail", photosCount: 2
+      }
+    ],
+    approvals: [
+      {
+        id: "APR-901", woId: "WO-4082", vehicle: "2019 Ford F-150 XLT", techName: "Austin F.",
+        item: "RF Brake Caliper Assembly (Seized Piston)", note: "Inner pad down to metal; piston will not retract.",
+        shopCost: 92, markupPct: 80, laborHrs: 1.0, status: "Pending"
+      }
+    ],
+    partsCatalog: [
+      { sku: "BRK-440", name: "Ceramic Brake Pad Set", shopCost: 48, markupPct: 85, stock: 12 },
+      { sku: "ROT-812", name: "Vented Brake Rotor (Each)", shopCost: 58, markupPct: 75, stock: 8 },
+      { sku: "OIL-530", name: "5W-30 Full Synthetic (5Qt)", shopCost: 24, markupPct: 115, stock: 26 },
+      { sku: "CAL-209", name: "Remanufactured Caliper", shopCost: 88, markupPct: 80, stock: 4 },
+      { sku: "BAT-900", name: "AGM Heavy-Duty Battery", shopCost: 145, markupPct: 60, stock: 5 }
+    ],
+    devices: [
+      { id: "dev-1", name: "Bay 1 Android Tablet", tech: "Austin F.", lastSync: "2m ago", packets: 14, status: "Online" },
+      { id: "dev-2", name: "Jake's Android Phone", tech: "Jake M.", lastSync: "5m ago", packets: 9, status: "Online" },
+      { id: "dev-3", name: "Bay 4 Shop Tablet", tech: "Devon K.", lastSync: "11m ago", packets: 6, status: "Online" }
+    ],
+    auditLog: [
+      { time: "09:05 AM", text: "OFFICE-DESK-PC local backup snapshot verified (2.4 MB)" },
+      { time: "09:18 AM", text: "Austin F. clocked in via Tech App (PIN verified)" },
+      { time: "09:42 AM", text: "Received DVI + 4 photos for WO-4082 from Bay 1 Android Tablet" }
+    ]
+  };
+}
+
+let state = loadState();
+let currentUser = null;
+let activeTab = "dashboard";
+let pinBuffer = "";
+let idleLeft = state.settings.autoLockSec;
+let idleInterval = null;
+let undoStack = null;
+let toastTimeout = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return createInitialState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+function fmtMoney(n) {
+  return state.settings.currency + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function calcPartPrice(p) {
+  return (Number(p.shopCost) || 0) * (1 + (Number(p.markupPct) || 0) / 100);
+}
+function calcWoTotals(wo) {
+  const laborHrs = (wo.crew || []).reduce((s, c) => s + Number(c.hours || 0), 0);
+  const laborTotal = laborHrs * state.settings.laborRate;
+  const partsRetail = (wo.parts || []).reduce((s, p) => s + calcPartPrice(p) * (p.qty || 1), 0);
+  const partsCost = (wo.parts || []).reduce((s, p) => s + (Number(p.shopCost) || 0) * (p.qty || 1), 0);
+  const subtotal = laborTotal + partsRetail;
+  const tax = subtotal * state.settings.taxRate;
+  const total = subtotal + tax;
+  const profit = laborTotal + (partsRetail - partsCost);
+  return { laborHrs, laborTotal, partsRetail, partsCost, subtotal, tax, total, profit };
+}
+function nowStr() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function addAudit(text) {
+  state.auditLog.unshift({ time: nowStr(), text });
+  if (state.auditLog.length > 30) state.auditLog.pop();
+}
+function showToast(msg, undoFn) {
+  const el = document.getElementById("toast");
+  const uBtn = document.getElementById("toastUndoBtn");
+  document.getElementById("toastMsg").textContent = msg;
+  undoStack = undoFn || null;
+  uBtn.classList.toggle("hidden", !undoFn);
+  el.classList.remove("hidden");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { el.classList.add("hidden"); undoStack = null; }, 5000);
+}
+function runUndo() {
+  if (undoStack) { undoStack(); undoStack = null; }
+  document.getElementById("toast").classList.add("hidden");
+}
+
+/* BROADCAST SYNC WITH TECH APP */
+function broadcast(type, payload) {
+  if (!bc) return;
+  try { bc.postMessage({ source: "office", type, payload, ts: Date.now() }); } catch(e) {}
+}
+if (bc) {
+  bc.onmessage = (ev) => {
+    const msg = ev.data || {};
+    if (msg.source !== "tech") return;
+    if (msg.type === "BRAND_REQUEST") {
+      broadcastBrand();
+    } else if (msg.type === "PARTS_REQUEST") {
+      const p = msg.payload;
+      state.approvals.unshift({
+        id: "APR-" + Math.floor(100 + Math.random()*899),
+        woId: p.woId, vehicle: p.vehicle, techName: p.techName,
+        item: p.item, note: p.note || "Requested from shop floor",
+        shopCost: Number(p.estCost || 65), markupPct: 80, laborHrs: Number(p.laborHrs || 1.0), status: "Pending"
+      });
+      addAudit(`Live Parts Request from ${p.techName} on ${p.woId}: ${p.item}`);
+      saveState(); renderApp();
+      showToast(`Live Tech Request: ${p.item} (${p.woId})`);
+    } else if (msg.type === "JOB_RETURNED") {
+      const p = msg.payload;
+      const wo = state.workOrders.find(w => w.id === p.woId);
+      if (wo) {
+        wo.status = "Returned from Tech";
+        wo.dviSummary = p.dviSummary || wo.dviSummary;
+        wo.photosCount = p.photosCount ?? wo.photosCount;
+      }
+      addAudit(`${p.techName} finished ${p.woId} & synced packet to OFFICE-DESK-PC`);
+      saveState(); renderApp();
+      showToast(`${p.woId} returned from ${p.techName} — Ready for invoice`);
+    } else if (msg.type === "SHIFT_CLOCK") {
+      addAudit(`${msg.payload.techName} ${msg.payload.action} via Tech App`);
+      saveState(); renderApp();
+      showToast(`${msg.payload.techName} ${msg.payload.action}`);
+    }
+  };
+}
+
+/* PIN GATE */
+function renderPinGate() {
+  document.getElementById("gateShopName").textContent = state.settings.shopName;
+  const list = document.getElementById("demoPinList");
+  list.innerHTML = state.users.filter(u => u.pin !== "4444").map(u => `
+    <div class="demo-pin-row">
+      <div>
+        <strong>${u.name}</strong> <span style="color:var(--muted);">(${u.roleTitle})</span>
+        <div style="font-size:11px;color:var(--muted);">PIN: <strong>${u.pin}</strong> · ${u.role === "owner" ? "Full Business Access" : "Intake & Personal Pay Only"}</div>
+      </div>
+      <button class="demo-pin-btn" onclick="loginWithPin('${u.pin}')">Login</button>
+    </div>
+  `).join("");
+  updatePinDots();
+}
+function updatePinDots() {
+  const dots = document.querySelectorAll("#pinDots .pin-dot");
+  dots.forEach((d, i) => d.classList.toggle("filled", i < pinBuffer.length));
+}
+function pinPress(digit) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += digit;
+  updatePinDots();
+  if (pinBuffer.length === 4) loginWithPin(pinBuffer);
+}
+function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
+function pinBack() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+function loginWithPin(pin) {
+  const user = state.users.find(u => u.pin === pin);
+  if (!user) {
+    document.getElementById("pinError").textContent = "Invalid PIN. Try 0000 (Owner) or 1111 (Employee).";
+    pinBuffer = ""; updatePinDots();
+    return;
+  }
+  currentUser = user;
+  pinBuffer = "";
+  activeTab = "dashboard";
+  document.getElementById("pinError").textContent = "";
+  document.getElementById("autoLockBadge").classList.add("hidden");
+  document.getElementById("pinGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  addAudit(`${user.name} (${user.role.toUpperCase()}) unlocked Office Hub`);
+  saveState();
+  startIdleTimer();
+  renderApp();
+}
+
+/* AUTO-LOCK TIMER */
+function startIdleTimer() {
+  clearInterval(idleInterval);
+  idleLeft = state.settings.autoLockSec;
+  updateTimerUI();
+  idleInterval = setInterval(() => {
+    if (!currentUser || state.settings.autoLockSec <= 0) return;
+    idleLeft--;
+    updateTimerUI();
+    const warn = document.getElementById("lockWarning");
+    if (idleLeft > 0 && idleLeft <= 10) {
+      warn.classList.remove("hidden");
+      document.getElementById("lockWarningText").textContent = `Session locking in ${idleLeft}s...`;
+    } else {
+      warn.classList.add("hidden");
+    }
+    if (idleLeft <= 0) lockSession(true);
+  }, 1000);
+}
+function resetInactivity() {
+  if (!currentUser) return;
+  idleLeft = state.settings.autoLockSec;
+  document.getElementById("lockWarning").classList.add("hidden");
+  updateTimerUI();
+}
+["click","keydown","touchstart"].forEach(ev => document.addEventListener(ev, resetInactivity, { passive: true }));
+
+function updateTimerUI() {
+  const el = document.getElementById("stripTimer");
+  if (!el) return;
+  if (state.settings.autoLockSec <= 0) { el.textContent = "Auto-lock Off"; return; }
+  const m = Math.floor(idleLeft / 60);
+  const s = String(idleLeft % 60).padStart(2, "0");
+  el.textContent = `Auto-lock ${m}:${s}`;
+}
+function lockSession(dueToIdle) {
+  clearInterval(idleInterval);
+  document.getElementById("lockWarning").classList.add("hidden");
+  closeModal();
+  if (currentUser && !dueToIdle) addAudit(`${currentUser.name} locked Office Hub`);
+  currentUser = null;
+  saveState();
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("pinGate").classList.remove("hidden");
+  document.getElementById("autoLockBadge").classList.toggle("hidden", !dueToIdle);
+  renderPinGate();
+}
+
+/* BRAND COLOUR (Owner Settings) */
+const DEFAULT_ACCENT = "#f59e0b";
+const ACCENT_CHOICES = ["#f59e0b", "#ef4444", "#3b82f6", "#10b981", "#8b5cf6", "#ec4899", "#14b8a6"];
+function cleanAccent(v) { return /^#[0-9a-f]{6}$/i.test(String(v || "")) ? String(v).toLowerCase() : DEFAULT_ACCENT; }
+function accentTextColor(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const lum = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  return lum > 0.6 ? "#0b0e14" : "#ffffff";
+}
+function applyBrand() {
+  const a = cleanAccent(state && state.settings && state.settings.accent);
+  const root = document.documentElement.style;
+  root.setProperty("--accent", a);
+  root.setProperty("--accent-fg", accentTextColor(a));
+  const n = parseInt(a.slice(1), 16);
+  root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
+}
+/* Push the saved brand (accent colour + shop name) to any paired Tech App. */
+function broadcastBrand() {
+  broadcast("BRAND", { accent: cleanAccent(state.settings.accent), shopName: state.settings.shopName || "" });
+}
+
+/* THEME */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.settings.theme || "dark");
+}
+function toggleTheme() {
+  state.settings.theme = state.settings.theme === "dark" ? "light" : "dark";
+  applyTheme(); saveState();
+}
+
+/* RENDER APP */
+function renderApp() {
+  applyBrand();
+  if (!currentUser) return;
+  const isOwner = currentUser.role === "owner";
+  document.getElementById("hdrShopName").textContent = state.settings.shopName;
+  const rBadge = document.getElementById("hdrRoleBadge");
+  rBadge.textContent = isOwner ? "OWNER" : "EMPLOYEE";
+  rBadge.className = "badge " + (isOwner ? "badge-amber" : "badge-blue");
+  document.getElementById("hdrUserName").textContent = `${currentUser.name} · ${currentUser.roleTitle}`;
+  document.getElementById("ownerSettingsBtn").classList.toggle("hidden", !isOwner);
+
+  const pendingApprovals = state.approvals.filter(a => a.status === "Pending").length;
+  const returnedCount = state.workOrders.filter(w => w.status === "Returned from Tech").length;
+  const badgeTotal = pendingApprovals + returnedCount;
+
+  const tabs = [
+    { id: "dashboard", label: "Dashboard & Dispatch" },
+    { id: "approvals", label: `Approvals & Returns (${badgeTotal})` },
+    { id: "clients", label: "Clients & Fleet" },
+    { id: "parts", label: isOwner ? "Parts & Markup" : "Parts Catalog" },
+    { id: "payroll", label: isOwner ? "Crew & Payroll" : "My Pay & Hours" }
+  ];
+  if (isOwner) tabs.push({ id: "backup", label: "Backup Vault" });
+  if (!tabs.some(t => t.id === activeTab)) activeTab = "dashboard";
+
+  document.getElementById("navBar").innerHTML = tabs.map(t => `
+    <button class="nav-pill ${t.id === activeTab ? "active" : ""}" onclick="setTab('${t.id}')">${t.label}</button>
+  `).join("");
+
+  const main = document.getElementById("mainView");
+  if (activeTab === "dashboard") main.innerHTML = renderDashboard(isOwner);
+  else if (activeTab === "approvals") main.innerHTML = renderApprovals(isOwner);
+  else if (activeTab === "clients") main.innerHTML = renderClients();
+  else if (activeTab === "parts") main.innerHTML = renderParts(isOwner);
+  else if (activeTab === "payroll") main.innerHTML = renderPayroll(isOwner);
+  else if (activeTab === "backup" && isOwner) main.innerHTML = renderBackup();
+}
+function setTab(id) { activeTab = id; renderApp(); }
+
+/* 1. DASHBOARD */
+function renderDashboard(isOwner) {
+  const activeWOs = state.workOrders.filter(w => w.status !== "Completed");
+  const pendingApp = state.approvals.filter(a => a.status === "Pending").length;
+  const usedBays = new Set(activeWOs.map(w => w.bay)).size;
+  const openBays = Math.max(0, state.bays.length - usedBays);
+
+  let totals = { rev: 0, profit: 0, tax: 0 };
+  state.workOrders.forEach(w => {
+    const t = calcWoTotals(w);
+    totals.rev += t.subtotal; totals.profit += t.profit; totals.tax += t.tax;
+  });
+  const marginPct = totals.rev > 0 ? Math.round((totals.profit / totals.rev) * 100) : 0;
+  const myJobs = activeWOs.filter(w => (w.crew || []).some(c => c.techId === currentUser.id)).length;
+
+  const kpis = isOwner ? `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Active Revenue</div><div class="kpi-val" style="color:var(--accent);">${fmtMoney(totals.rev)}</div><div class="kpi-sub">${activeWOs.length} open work orders</div></div>
+      <div class="kpi-card"><div class="kpi-label">Gross Margin</div><div class="kpi-val" style="color:var(--green);">${marginPct}%</div><div class="kpi-sub">Est. Profit ${fmtMoney(totals.profit)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val" style="color:${pendingApp ? 'var(--red)' : 'var(--green)'};">${pendingApp}</div><div class="kpi-sub">Waiting on advisor</div></div>
+      <div class="kpi-card"><div class="kpi-label">${state.settings.taxLabel} Collected</div><div class="kpi-val" style="color:var(--blue);">${fmtMoney(totals.tax)}</div><div class="kpi-sub">${Math.round(state.settings.taxRate*100)}% rate</div></div>
+    </div>
+  ` : `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Active Floor Jobs</div><div class="kpi-val" style="color:var(--accent);">${activeWOs.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Open Bays</div><div class="kpi-val" style="color:var(--green);">${openBays} / ${state.bays.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val" style="color:${pendingApp ? 'var(--red)' : 'var(--green)'};">${pendingApp}</div></div>
+      <div class="kpi-card"><div class="kpi-label">My Assigned Jobs</div><div class="kpi-val" style="color:var(--blue);">${myJobs}</div></div>
+    </div>
+  `;
+
+  return `
+    ${kpis}
+    <div class="section-head">
+      <div>
+        <div class="section-title">Live Floor Dispatch</div>
+        <div class="section-sub">Multi-mechanic crew assignments synced live with WrenchFlow Tech App.</div>
+      </div>
+      <button class="btn btn-secondary btn-sm" onclick="simulateTechClockIn()">+ Sim Tech Clock-In</button>
+    </div>
+    <div class="card-grid">
+      ${state.workOrders.map(wo => {
+        const t = calcWoTotals(wo);
+        const stBadge = wo.status === "Returned from Tech" ? "badge-green" : wo.status === "Completed" ? "badge-muted" : "badge-amber";
+        return `
+          <div class="card">
+            <div class="wo-top">
+              <div><span class="wo-id">${wo.id}</span> <span class="badge ${stBadge}">${wo.status}</span></div>
+              <strong style="color:var(--accent);font-size:15px;">${fmtMoney(t.total)}</strong>
+            </div>
+            <div class="wo-veh">${wo.vehicle}</div>
+            <div class="wo-meta">${wo.clientName} · ${wo.plate} · ${wo.bay}</div>
+            <div class="concern-box">${wo.concern}</div>
+            <div class="crew-row">
+              ${(wo.crew || []).map(c => `<span class="crew-pill ${c.lead ? 'lead' : ''}">${c.name}${c.lead ? ' (Lead)' : ''} · ${c.hours}h</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm" onclick="openEditCrewModal('${wo.id}')">+ Edit Crew</button>
+              <button class="btn btn-secondary btn-sm" onclick="openInvoiceModal('${wo.id}')">Invoice / Print</button>
+              ${wo.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="simulateTechReturn('${wo.id}')">Simulate Tech Return</button>` : ""}
+              ${wo.status === "Returned from Tech" ? `<button class="btn btn-green btn-sm" onclick="completeWo('${wo.id}')">Mark Paid &amp; Close ✓</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+/* 2. APPROVALS & RETURNS */
+function renderApprovals(isOwner) {
+  const pending = state.approvals.filter(a => a.status === "Pending");
+  const returned = state.workOrders.filter(w => w.status === "Returned from Tech");
+
+  return `
+    <div class="section-head">
+      <div>
+        <div class="section-title">Tech Parts &amp; Findings Approval Queue</div>
+        <div class="section-sub">${isOwner ? "Adjust shop cost & markup % live before sending green light to the bay." : "Review customer-facing estimates and approve work for the bay."}</div>
+      </div>
+    </div>
+    ${pending.length === 0 ? `<div class="card" style="color:var(--muted);">All tech findings have been reviewed. No pending approvals.</div>` : pending.map(a => {
+      const custPrice = calcPartPrice(a);
+      const labor = a.laborHrs * state.settings.laborRate;
+      const profit = (custPrice - a.shopCost) + labor;
+      return `
+        <div class="card">
+          <div class="wo-top">
+            <div><span class="wo-id">${a.woId}</span> <span class="badge badge-red">Awaiting Approval</span></div>
+            <span style="font-size:12px;color:var(--muted);">From ${a.techName}</span>
+          </div>
+          <div class="wo-veh">${a.item}</div>
+          <div class="wo-meta">${a.vehicle} · "${a.note}"</div>
+          ${isOwner ? `
+            <div class="row-2" style="margin-top:12px;">
+              <div class="field"><label>Shop Cost (${state.settings.currency})</label><input class="input" type="number" value="${a.shopCost}" onchange="updateApprovalField('${a.id}','shopCost',this.value)"></div>
+              <div class="field"><label>Markup (%)</label><input class="input" type="number" value="${a.markupPct}" onchange="updateApprovalField('${a.id}','markupPct',this.value)"></div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:12px;padding:10px;background:var(--surface2);border-radius:10px;">
+              <span>Part Retail: <strong>${fmtMoney(custPrice)}</strong></span>
+              <span>Labor (${a.laborHrs}h): <strong>${fmtMoney(labor)}</strong></span>
+              <span style="color:var(--green);">Gross Profit: <strong>${fmtMoney(profit)}</strong></span>
+            </div>
+          ` : `
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:12px 0;padding:10px;background:var(--surface2);border-radius:10px;">
+              <span>Customer Part Price: <strong>${fmtMoney(custPrice)}</strong></span>
+              <span>Labor (${a.laborHrs}h): <strong>${fmtMoney(labor)}</strong></span>
+              <span>Total Add-On: <strong>${fmtMoney(custPrice + labor)}</strong></span>
+            </div>
+          `}
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm" onclick="approveFinding('${a.id}')">Approve &amp; Notify Tech ✓</button>
+            <button class="btn btn-danger btn-sm" onclick="declineFinding('${a.id}')">Decline</button>
+          </div>
+        </div>
+      `;
+    }).join("")}
+
+    <div class="section-head" style="margin-top:24px;">
+      <div>
+        <div class="section-title">Returned from Shop Floor (Ready for Pickup)</div>
+        <div class="section-sub">Jobs completed by mechanics with DVI &amp; repair photos attached.</div>
+      </div>
+    </div>
+    ${returned.length === 0 ? `<div class="card" style="color:var(--muted);">No jobs waiting at the front desk right now.</div>` : returned.map(w => `
+      <div class="card">
+        <div class="wo-top">
+          <div><span class="wo-id">${w.id}</span> <span class="badge badge-green">Tech Completed</span></div>
+          <strong>${fmtMoney(calcWoTotals(w).total)}</strong>
+        </div>
+        <div class="wo-veh">${w.vehicle} — ${w.clientName}</div>
+        <div class="wo-meta">DVI: ${w.dviSummary} · ${w.photosCount} Photos Synced</div>
+        <div class="card-actions" style="margin-top:12px;">
+          <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${w.id}')">Copy Pickup SMS</button>
+          <button class="btn btn-secondary btn-sm" onclick="openInvoiceModal('${w.id}')">Invoice / Print</button>
+          <button class="btn btn-green btn-sm" onclick="completeWo('${w.id}')">Mark Paid &amp; Close ✓</button>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+/* 3. CLIENTS & FLEET */
+function renderClients() {
+  return `
+    <div class="section-head">
+      <div>
+        <div class="section-title">Clients &amp; Commercial Fleet CRM</div>
+        <div class="section-sub">Track retail customers, Net-30 commercial fleets, and service reminders.</div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="openIntakeModal()">+ New Client Intake</button>
+    </div>
+    <div class="card-grid">
+      ${state.clients.map(c => `
+        <div class="card">
+          <div class="wo-top">
+            <div class="wo-veh">${c.name}</div>
+            <span class="badge ${c.type.includes('Fleet') ? 'badge-blue' : 'badge-muted'}">${c.type}</span>
+          </div>
+          <div class="wo-meta">${c.phone} · Terms: <strong>${c.terms}</strong> · Next Due: ${c.nextService}</div>
+          <div class="concern-box">${c.vehicles.join("<br>")}</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm" onclick="openIntakeModal('${c.id}')">Start Intake →</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyText('Hi ${c.name}, this is ${state.settings.shopName}. Your vehicle is due for scheduled service soon—reply to book a bay!','Reminder SMS copied!')">Copy Reminder SMS</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* 4. PARTS */
+function renderParts(isOwner) {
+  return `
+    <div class="section-head">
+      <div>
+        <div class="section-title">${isOwner ? "Parts Inventory & Markup Matrix" : "Parts Retail Catalog"}</div>
+        <div class="section-sub">${isOwner ? "Full shop cost, markup %, and gross profit visibility." : "Customer-facing retail pricing (shop costs hidden for employee accounts)."}</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th><th>Part Name</th><th>In Stock</th>
+            ${isOwner ? "<th>Shop Cost</th><th>Markup %</th>" : ""}
+            <th>Retail Price</th>
+            ${isOwner ? "<th>Profit / Unit</th>" : ""}
+          </tr>
+        </thead>
+        <tbody>
+          ${state.partsCatalog.map(p => {
+            const retail = calcPartPrice(p);
+            const profit = retail - p.shopCost;
+            return `
+              <tr>
+                <td><strong>${p.sku}</strong></td>
+                <td>${p.name}</td>
+                <td>${p.stock}</td>
+                ${isOwner ? `<td>${fmtMoney(p.shopCost)}</td><td>${p.markupPct}%</td>` : ""}
+                <td><strong>${fmtMoney(retail)}</strong></td>
+                ${isOwner ? `<td style="color:var(--green);font-weight:700;">+${fmtMoney(profit)}</td>` : ""}
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* 5. PAYROLL */
+function renderPayroll(isOwner) {
+  const list = isOwner ? state.users.filter(u => u.role === "employee") : state.users.filter(u => u.id === currentUser.id);
+  return `
+    <div class="section-head">
+      <div>
+        <div class="section-title">${isOwner ? "Tech Crew Productivity & Payroll" : "My Pay & Logged Hours"}</div>
+        <div class="section-sub">${isOwner ? "Billed flat-rate hours vs. clocked hours across the shop." : "Your personal shift hours and estimated pay (other staff hidden)."}</div>
+      </div>
+      ${isOwner ? `<button class="btn btn-primary btn-sm" onclick="exportPayrollCsv()">Export Payroll CSV</button>` : ""}
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Employee</th><th>Role</th><th>Clocked Hrs</th><th>Billed Hrs</th><th>Efficiency</th><th>Rate</th><th>Est. Gross Pay</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${list.map(u => {
+            const eff = u.clockedHrs > 0 && u.billedHrs > 0 ? Math.round((u.billedHrs / u.clockedHrs) * 100) + "%" : "—";
+            const pay = u.clockedHrs * u.hourlyRate;
+            return `
+              <tr>
+                <td><strong>${u.name}</strong></td>
+                <td>${u.roleTitle}</td>
+                <td>${u.clockedHrs.toFixed(1)}h</td>
+                <td>${u.billedHrs.toFixed(1)}h</td>
+                <td><span class="badge ${parseInt(eff)>=100 ? 'badge-green' : 'badge-muted'}">${eff}</span></td>
+                <td>${fmtMoney(u.hourlyRate)}/hr</td>
+                <td><strong>${fmtMoney(pay)}</strong></td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* 6. BACKUP VAULT (OWNER ONLY) */
+function renderBackup() {
+  return `
+    <div class="section-head">
+      <div>
+        <div class="section-title">Master PC Backup Vault (OFFICE-DESK-PC)</div>
+        <div class="section-sub">All employee Android phones &amp; tablets auto-backup here over shop Wi-Fi. Zero cloud fees.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="openQrModal()">Show Wi-Fi Pairing QR</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">Export JSON Snapshot</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Restore from JSON<input type="file" accept="application/json,.json" class="hidden" onchange="importJsonBackup(event)"></label>
+      </div>
+    </div>
+    <div class="card-grid">
+      ${state.devices.map(d => `
+        <div class="card">
+          <div class="wo-top">
+            <div class="wo-veh">${d.name}</div>
+            <span class="badge badge-green">${d.status}</span>
+          </div>
+          <div class="wo-meta">Assigned: ${d.tech} · Last Backup: <strong>${d.lastSync}</strong></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:8px;">${d.packets} incremental packets stored in <code>Documents/WrenchFlow/Backups/</code></div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <div style="font-weight:800;margin-bottom:8px;">Live Sync &amp; Security Audit Log</div>
+      ${state.auditLog.slice(0, 10).map(a => `
+        <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;">
+          <span style="color:var(--accent);font-weight:700;min-width:68px;">${a.time}</span>
+          <span>${a.text}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* ACTIONS */
+function updateApprovalField(id, field, val) {
+  const a = state.approvals.find(x => x.id === id);
+  if (!a) return;
+  a[field] = Number(val) || 0;
+  saveState(); renderApp();
+}
+function approveFinding(id) {
+  const a = state.approvals.find(x => x.id === id);
+  if (!a) return;
+  a.status = "Approved";
+  const wo = state.workOrders.find(w => w.id === a.woId);
+  if (wo) {
+    wo.parts.push({ name: a.item, shopCost: a.shopCost, markupPct: a.markupPct, qty: 1 });
+    if (wo.crew && wo.crew[0]) wo.crew[0].hours = Number(wo.crew[0].hours) + Number(a.laborHrs || 0);
+  }
+  addAudit(`${currentUser.name} approved "${a.item}" for ${a.woId}`);
+  broadcast("PARTS_APPROVED", { woId: a.woId, item: a.item });
+  saveState(); renderApp();
+  showToast(`Approved "${a.item}" & notified Tech App!`);
+}
+function declineFinding(id) {
+  const a = state.approvals.find(x => x.id === id);
+  if (!a) return;
+  a.status = "Declined";
+  saveState(); renderApp();
+  showToast(`Declined "${a.item}"`, () => { a.status = "Pending"; saveState(); renderApp(); });
+}
+function simulateTechReturn(woId) {
+  const wo = state.workOrders.find(w => w.id === woId);
+  if (!wo) return;
+  const prev = wo.status;
+  wo.status = "Returned from Tech";
+  wo.dviSummary = "7 Pass · 1 Attn · 0 Fail";
+  wo.photosCount = Math.max(wo.photosCount, 4);
+  addAudit(`Simulated Tech Return for ${wo.id} (DVI + Photos synced)`);
+  saveState(); renderApp();
+  showToast(`${wo.id} returned from shop floor!`, () => { wo.status = prev; saveState(); renderApp(); });
+}
+function simulateTechClockIn() {
+  addAudit(`Jake M. clocked in from Bay 2 Android Phone`);
+  saveState(); renderApp();
+  showToast("Live Sync: Jake M. clocked in on shop floor");
+}
+function completeWo(woId) {
+  const wo = state.workOrders.find(w => w.id === woId);
+  if (!wo) return;
+  const prev = wo.status;
+  wo.status = "Completed";
+  addAudit(`${currentUser.name} closed & marked paid: ${wo.id}`);
+  saveState(); renderApp();
+  showToast(`${wo.id} marked Paid & Closed`, () => { wo.status = prev; saveState(); renderApp(); });
+}
+function copyText(txt, msg) {
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  showToast(msg || "Copied to clipboard");
+}
+function copyPickupSms(woId) {
+  const wo = state.workOrders.find(w => w.id === woId);
+  if (!wo) return;
+  const total = fmtMoney(calcWoTotals(wo).total);
+  copyText(`Hi ${wo.clientName}, your ${wo.vehicle} is ready for pickup at ${state.settings.shopName}! Total: ${total}.`, "Pickup SMS copied!");
+}
+function exportPayrollCsv() {
+  const rows = [["Employee","Role","Clocked Hrs","Billed Hrs","Hourly Rate","Gross Pay"]];
+  state.users.filter(u => u.role === "employee").forEach(u => {
+    rows.push([u.name, u.roleTitle, u.clockedHrs, u.billedHrs, u.hourlyRate, (u.clockedHrs * u.hourlyRate).toFixed(2)]);
+  });
+  const csv = rows.map(r => r.join(",")).join("\n");
+  downloadFile("wrenchflow-payroll.csv", csv, "text/csv");
+  showToast("Payroll CSV downloaded!");
+}
+function exportJsonBackup() {
+  downloadFile("wrenchflow-office-backup.json", JSON.stringify(state, null, 2), "application/json");
+  showToast("Master PC JSON Snapshot exported!");
+}
+function importJsonBackup(ev) {
+  const input = ev.target;
+  const file = input.files && input.files[0];
+  input.value = "";
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) { showToast("That file is too large to be a WrenchFlow backup."); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(String(reader.result)); } catch (e) { showToast("Restore failed: not a valid JSON file."); return; }
+    const looksRight = data && typeof data === "object" && data.settings && typeof data.settings === "object"
+      && Array.isArray(data.users) && Array.isArray(data.workOrders) && Array.isArray(data.clients);
+    if (!looksRight) { showToast("Restore failed: this is not a WrenchFlow Office backup."); return; }
+    // Backups never contain markup. Refuse any that do, so a crafted file cannot inject code.
+    let unsafe = false;
+    (function scan(v) {
+      if (unsafe) return;
+      if (typeof v === "string") { if (/[<>]/.test(v)) unsafe = true; }
+      else if (Array.isArray(v)) v.forEach(scan);
+      else if (v && typeof v === "object") Object.keys(v).forEach(k => { if (/[<>]/.test(k)) unsafe = true; else scan(v[k]); });
+    })(data);
+    if (unsafe) { showToast("Restore refused: the file contains unsupported characters."); return; }
+    if (!confirm("Restore this backup? It replaces everything currently in the Office Hub.")) return;
+    const fresh = createInitialState();
+    state = Object.assign(fresh, data, { settings: Object.assign(fresh.settings, data.settings) });
+    const stillHere = currentUser && state.users.find(u => u.id === currentUser.id);
+    if (!stillHere) { saveState(); lockSession(false); return; }
+    currentUser = stillHere;
+    addAudit(`${currentUser.name} restored the Office Hub from a JSON backup`);
+    saveState(); closeModal(); renderApp(); broadcastBrand();
+    showToast("Backup restored.");
+  };
+  reader.onerror = () => showToast("Restore failed: could not read the file.");
+  reader.readAsText(file);
+}
+function downloadFile(name, content, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click();
+}
+
+/* MODALS */
+function openModal(html) {
+  document.getElementById("modalBox").innerHTML = html;
+  document.getElementById("modalBackdrop").classList.remove("hidden");
+}
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.add("hidden");
+  applyBrand(); // drops an unsaved colour preview from Owner Settings
+}
+
+function openSessionModal() {
+  const opts = [
+    { label: "30s (Demo)", sec: 30 },
+    { label: "2m", sec: 120 },
+    { label: "5m", sec: 300 },
+    { label: "15m", sec: 900 },
+    { label: "Off", sec: 0 }
+  ];
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Session &amp; Lock Out</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="card" style="background:var(--surface2);">
+      <div style="font-weight:800;font-size:16px;">${currentUser.name}</div>
+      <div style="font-size:12px;color:var(--muted);">${currentUser.roleTitle} · ${currentUser.role.toUpperCase()}</div>
+    </div>
+    <div class="field">
+      <label>Auto-Lock Inactivity Timeout</label>
+      <div class="seg-bar">
+        ${opts.map(o => `<button class="seg-btn ${state.settings.autoLockSec === o.sec ? 'active' : ''}" onclick="setAutoLock(${o.sec})">${o.label}</button>`).join("")}
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+      <button class="btn btn-primary" onclick="lockSession(false)">Lock Screen Now</button>
+      <button class="btn btn-secondary" onclick="lockSession(false)">Switch User / PIN</button>
+      <button class="btn btn-danger" onclick="addAudit('${currentUser.name} signed out & ended session');lockSession(false)">Sign Out &amp; End Session</button>
+    </div>
+  `);
+}
+function setAutoLock(sec) {
+  state.settings.autoLockSec = sec;
+  saveState(); startIdleTimer(); openSessionModal();
+}
+
+function openIntakeModal(preClientId) {
+  const techs = state.users.filter(u => u.role === "employee" && u.roleTitle !== "Service Advisor");
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Client Intake &amp; Dispatch</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field">
+      <label>Client</label>
+      <select id="inClient" class="input" onchange="toggleNewClientRow()">
+        ${state.clients.map(c => `<option value="${c.id}" ${c.id === preClientId ? 'selected' : ''}>${c.name} (${c.type})</option>`).join("")}
+        <option value="__new__">+ New Client</option>
+      </select>
+    </div>
+    <div id="newClientWrap" class="row-2 hidden">
+      <div class="field"><label>New Client Name</label><input id="inNewName" class="input" placeholder="e.g. Jordan Taylor"></div>
+      <div class="field"><label>Phone</label><input id="inNewPhone" class="input" placeholder="555-0199"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Vehicle (Year Make Model)</label><input id="inVeh" class="input" placeholder="2020 Toyota RAV4"></div>
+      <div class="field"><label>Plate #</label><input id="inPlate" class="input" placeholder="ABC-123"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Assign Bay</label>
+        <select id="inBay" class="input">${state.bays.map(b => `<option>${b}</option>`).join("")}</select>
+      </div>
+      <div class="field"><label>Total Est. Labor Hours</label><input id="inHrs" class="input" type="number" step="0.5" value="2.0"></div>
+    </div>
+    <div class="field">
+      <label>Customer Concern</label>
+      <textarea id="inConcern" class="input" rows="2" placeholder="Describe issue or service requested..."></textarea>
+    </div>
+    <div class="field">
+      <label>Assign Multi-Mechanic Crew (Hours split evenly across checked techs)</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        ${techs.map((t, idx) => `
+          <label style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" class="inTechChk" value="${t.id}" data-name="${t.name}" ${idx === 0 ? 'checked' : ''}> ${t.name}
+          </label>
+        `).join("")}
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="submitIntake()">Create Work Order &amp; Dispatch →</button>
+  `);
+}
+function toggleNewClientRow() {
+  document.getElementById("newClientWrap").classList.toggle("hidden", document.getElementById("inClient").value !== "__new__");
+}
+function submitIntake() {
+  let clientId = document.getElementById("inClient").value;
+  let clientName = "", phone = "";
+  if (clientId === "__new__") {
+    clientName = document.getElementById("inNewName").value.trim() || "Walk-In Customer";
+    phone = document.getElementById("inNewPhone").value.trim() || "555-0100";
+    clientId = "cli-" + Date.now();
+    state.clients.unshift({ id: clientId, name: clientName, phone, type: "Retail", terms: "Due on Pickup", vehicles: [document.getElementById("inVeh").value.trim() || "Customer Vehicle"], nextService: "2027-06-01" });
+  } else {
+    const c = state.clients.find(x => x.id === clientId);
+    clientName = c.name; phone = c.phone;
+  }
+  const vehicle = document.getElementById("inVeh").value.trim() || "2020 Toyota RAV4";
+  const plate = document.getElementById("inPlate").value.trim() || "NEW-101";
+  const bay = document.getElementById("inBay").value;
+  const totalHrs = Math.max(0.5, Number(document.getElementById("inHrs").value) || 1.5);
+  const concern = document.getElementById("inConcern").value.trim() || "General inspection & diagnostics";
+  const checked = [...document.querySelectorAll(".inTechChk:checked")];
+  const chosen = checked.length ? checked : [{ value: "tech-1", dataset: { name: "Austin F." } }];
+  const splitHrs = Number((totalHrs / chosen.length).toFixed(2));
+  const crew = chosen.map((ch, i) => ({ techId: ch.value, name: ch.dataset.name, hours: splitHrs, lead: i === 0 }));
+
+  const wo = {
+    id: "WO-" + state.settings.nextInvoiceNum++,
+    clientId, clientName, phone, vehicle, plate,
+    vin: "1HGCM82633A" + Math.floor(100000 + Math.random()*899999),
+    mileage: "54,200", bay, status: "In Progress", concern, crew,
+    parts: [], dviSummary: "Not Started", photosCount: 0
+  };
+  state.workOrders.unshift(wo);
+  addAudit(`${currentUser.name} dispatched ${wo.id} (${vehicle}) to ${bay}`);
+  broadcast("NEW_DISPATCH", wo);
+  saveState(); closeModal(); renderApp();
+  showToast(`Dispatched ${wo.id} to shop floor!`, () => {
+    state.workOrders = state.workOrders.filter(x => x.id !== wo.id);
+    saveState(); renderApp();
+  });
+}
+
+function openEditCrewModal(woId) {
+  const wo = state.workOrders.find(w => w.id === woId);
+  if (!wo) return;
+  const techs = state.users.filter(u => u.role === "employee" && u.roleTitle !== "Service Advisor");
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Edit Crew — ${wo.id}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    ${techs.map(t => {
+      const existing = (wo.crew || []).find(c => c.techId === t.id);
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;">
+            <input type="checkbox" class="ecChk" value="${t.id}" data-name="${t.name}" ${existing ? 'checked' : ''}> ${t.name}
+          </label>
+          <input type="number" step="0.5" class="input ecHrs" data-id="${t.id}" value="${existing ? existing.hours : 1.0}" style="width:90px;">
+        </div>
+      `;
+    }).join("")}
+    <button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="saveCrew('${wo.id}')">Save Crew Split</button>
+  `);
+}
+function saveCrew(woId) {
+  const wo = state.workOrders.find(w => w.id === woId);
+  const chks = [...document.querySelectorAll(".ecChk:checked")];
+  if (!chks.length) { showToast("Select at least one mechanic"); return; }
+  wo.crew = chks.map((c, i) => {
+    const hInput = document.querySelector(`.ecHrs[data-id="${c.value}"]`);
+    return { techId: c.value, name: c.dataset.name, hours: Number(hInput.value) || 1, lead: i === 0 };
+  });
+  saveState(); closeModal(); renderApp();
+  showToast(`Crew updated for ${wo.id}`);
+}
+
+function openInvoiceModal(woId) {
+  const wo = state.workOrders.find(w => w.id === woId);
+  if (!wo) return;
+  const t = calcWoTotals(wo);
+  const html = `
+    <div style="display:flex;justify-content:space-between;border-bottom:2px solid #cbd5e1;padding-bottom:12px;margin-bottom:14px;">
+      <div>
+        <div style="font-size:20px;font-weight:900;">${state.settings.shopName}</div>
+        <div style="font-size:12px;opacity:.75;">Work Order / Customer Invoice</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:16px;font-weight:900;">${wo.id}</div>
+        <div style="font-size:12px;opacity:.75;">${new Date().toLocaleDateString()}</div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px;font-size:13px;">
+      <strong>Customer:</strong> ${wo.clientName} (${wo.phone})<br>
+      <strong>Vehicle:</strong> ${wo.vehicle} · Plate: ${wo.plate} · ${wo.mileage} ${state.settings.unit}<br>
+      <strong>Concern:</strong> ${wo.concern}
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
+      <thead><tr><th style="text-align:left;border-bottom:1px solid #94a3b8;padding:6px 0;">Description</th><th style="text-align:right;border-bottom:1px solid #94a3b8;padding:6px 0;">Amount</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:7px 0;">Shop Labor (${t.laborHrs} hrs @ ${fmtMoney(state.settings.laborRate)}/hr)</td><td style="text-align:right;">${fmtMoney(t.laborTotal)}</td></tr>
+        ${wo.parts.map(p => `<tr><td style="padding:7px 0;">${p.name} (x${p.qty})</td><td style="text-align:right;">${fmtMoney(calcPartPrice(p)*p.qty)}</td></tr>`).join("")}
+      </tbody>
+    </table>
+    <div style="text-align:right;font-size:13px;line-height:1.8;">
+      <div>Subtotal: <strong>${fmtMoney(t.subtotal)}</strong></div>
+      <div>${state.settings.taxLabel} (${Math.round(state.settings.taxRate*100)}%): <strong>${fmtMoney(t.tax)}</strong></div>
+      <div style="font-size:18px;font-weight:900;margin-top:4px;">Total Due: ${fmtMoney(t.total)}</div>
+    </div>
+  `;
+  document.getElementById("printInvoiceArea").innerHTML = html;
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Invoice Preview — ${wo.id}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="card" style="background:var(--surface2);">${html}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  `);
+}
+
+function openQrModal() {
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Shop Wi-Fi Device Pairing</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div style="text-align:center;padding:12px;">
+      <svg width="160" height="160" viewBox="0 0 100 100" style="background:#fff;padding:10px;border-radius:12px;">
+        <rect x="6" y="6" width="26" height="26" fill="#0b0e14"/><rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="15" y="15" width="8" height="8" fill="#0b0e14"/>
+        <rect x="68" y="6" width="26" height="26" fill="#0b0e14"/><rect x="73" y="11" width="16" height="16" fill="#fff"/><rect x="77" y="15" width="8" height="8" fill="#0b0e14"/>
+        <rect x="6" y="68" width="26" height="26" fill="#0b0e14"/><rect x="11" y="73" width="16" height="16" fill="#fff"/><rect x="15" y="77" width="8" height="8" fill="#0b0e14"/>
+        <rect x="40" y="12" width="8" height="8" fill="#0b0e14"/><rect x="52" y="20" width="8" height="8" fill="#0b0e14"/><rect x="40" y="40" width="20" height="20" fill="#f59e0b"/>
+        <rect x="68" y="46" width="10" height="10" fill="#0b0e14"/><rect x="42" y="70" width="12" height="12" fill="#0b0e14"/><rect x="72" y="72" width="16" height="16" fill="#0b0e14"/>
+      </svg>
+      <div style="margin-top:12px;font-weight:800;">http://192.168.1.50:4848</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Scan with the WrenchFlow Android Tech App (or Safari on iOS → Add to Home Screen) to pair over local Wi-Fi with zero cloud fees.</div>
+    </div>
+  `);
+}
+
+function openSettingsModal() {
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Owner Shop Settings</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="field"><label>Shop Name</label><input id="setShopName" class="input" value="${state.settings.shopName}"></div>
+    <div class="row-2">
+      <div class="field"><label>Region / Tax Preset</label>
+        <select id="setRegion" class="input">
+          ${Object.entries(REGIONS).map(([k,v]) => `<option value="${k}" ${state.settings.region===k?'selected':''}>${v.label}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field"><label>Shop Labor Rate (${state.settings.currency}/hr)</label><input id="setLabor" class="input" type="number" value="${state.settings.laborRate}"></div>
+    </div>
+    <div class="field"><label>Next Invoice #</label><input id="setInv" class="input" type="number" value="${state.settings.nextInvoiceNum}"></div>
+    <div class="field"><label>Brand Accent Colour</label>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        ${ACCENT_CHOICES.map(c => `<button type="button" class="accent-swatch" title="${c}" aria-label="Use ${c}" onclick="pickAccent('${c}')" style="width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:${c};"></button>`).join("")}
+        <input id="setAccent" type="color" value="${cleanAccent(state.settings.accent)}" oninput="pickAccent(this.value)" aria-label="Custom brand colour" style="width:44px;height:34px;border:1px solid var(--border);border-radius:8px;background:none;padding:2px;cursor:pointer;">
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="saveSettings()">Save Settings</button>
+      <button class="btn btn-danger" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();saveState();closeModal();renderApp();broadcastBrand();}">Reset Demo</button>
+    </div>
+  `);
+}
+function pickAccent(c) {
+  c = cleanAccent(c);
+  const inp = document.getElementById("setAccent");
+  if (inp) inp.value = c;
+  // Live preview while the modal is open; Save Settings keeps it.
+  const root = document.documentElement.style;
+  root.setProperty("--accent", c);
+  root.setProperty("--accent-fg", accentTextColor(c));
+  const n = parseInt(c.slice(1), 16);
+  root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
+}
+function saveSettings() {
+  state.settings.shopName = document.getElementById("setShopName").value.trim() || "Apex Auto Works";
+  const rk = document.getElementById("setRegion").value;
+  const r = REGIONS[rk] || REGIONS.US;
+  state.settings.region = rk;
+  state.settings.currency = r.currency;
+  state.settings.unit = r.unit;
+  state.settings.taxLabel = r.taxLabel;
+  state.settings.taxRate = r.taxRate;
+  state.settings.laborRate = Number(document.getElementById("setLabor").value) || 125;
+  state.settings.nextInvoiceNum = Number(document.getElementById("setInv").value) || 4086;
+  state.settings.accent = cleanAccent(document.getElementById("setAccent").value);
+  saveState(); closeModal(); renderApp(); broadcastBrand();
+  showToast("Shop settings saved!");
+}
+
+applyTheme();
+applyBrand();
+renderPinGate();
+broadcastBrand();
+</script>
+</body>
+</html>

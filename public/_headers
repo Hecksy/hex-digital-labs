@@ -3,3 +3,9 @@
 # "no-cache" still allows cached copies, but only after a cheap 304 check against the ETag.
 /*
   Cache-Control: no-cache
+
+# The WrenchFlow demo apps are meant to be framed by our own pages only.
+/demos/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin

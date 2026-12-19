@@ -570,8 +570,25 @@ adminForm.addEventListener("submit", async (e) => {
   }
 });
 
+// Arriving from the WrenchFlow page (/?ask=wrenchflow#quote): show a short note and
+// start the notes box with a prompt. A note the visitor already typed is never replaced.
+function applyAskParam() {
+  let ask = "";
+  try { ask = new URLSearchParams(location.search).get("ask") || ""; } catch (e) {}
+  if (ask !== "wrenchflow") return;
+  const note = document.getElementById("ask-note");
+  if (note) note.hidden = false;
+  const notes = document.getElementById("q-notes");
+  if (notes && !notes.value.trim()) {
+    notes.value = "I'd like a quote for WrenchFlow (garage shop management).\nNumber of bays: \nNumber of mechanics: \nAnything else: ";
+    saveDraft();
+  }
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+}
+
 // Boot
 loadDraft();
+applyAskParam();
 applySiteConfig(siteConfig);
 loadSiteConfig();
 checkAdminHash();

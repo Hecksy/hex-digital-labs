@@ -189,3 +189,11 @@ textarea.input { min-height: 105px; resize: vertical; }
   .status-box, .summary-total-box { border: 1px solid #ccc; background: #fff; color: #111; }
   .summary-price, .card-tag { color: #000; }
 }
+
+/* WrenchFlow feature banner and quote-form note */
+.wf-feature { border-left-color: #f59e0b; }
+.wf-feature h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 12px; }
+.wf-feature p { color: var(--muted); }
+.wf-feature-actions { margin-top: 20px; }
+.ask-note { border-left: 3px solid var(--warning); background: rgba(251, 191, 36, 0.08); padding: 10px 12px; border-radius: 3px; }
+.site-footer .nav-links { flex-wrap: wrap; row-gap: 8px; }

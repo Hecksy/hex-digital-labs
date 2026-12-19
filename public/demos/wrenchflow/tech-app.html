@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>WrenchFlow Tech App v1.3.1 Polished</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131823;
+    --surface2: #1b2232;
+    --border: #263045;
+    --text: #f3f4f6;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-fg: #0b0e14;
+    --accent-rgb: 245,158,11;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --radius: 14px;
+    --tap-pad: 10px 14px;
+    --base-font: 14px;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  body.glove-mode {
+    --tap-pad: 14px 18px;
+    --base-font: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); font-size: var(--base-font);
+    line-height: 1.45; min-height: 100vh; padding-bottom: 84px;
+  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .hidden { display: none !important; }
+
+  /* PIN CLOCK-IN GATE */
+  .pin-gate {
+    position: fixed; inset: 0; z-index: 900; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .pin-card {
+    width: 100%; max-width: 410px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+  }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--accent);
+    color: var(--accent-fg); display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 17px; flex-shrink: 0;
+  }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 16px 0; }
+  .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border); }
+  .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+  .pin-key {
+    height: 52px; border-radius: 12px; background: var(--surface2);
+    border: 1px solid var(--border); font-size: 20px; font-weight: 800;
+  }
+  .pin-key:active { background: var(--accent); color: var(--accent-fg); }
+  .demo-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--border); margin-top: 7px; font-size: 13px;
+  }
+
+  /* SINGLE-ROW 56PX HEADER */
+  .top-header {
+    position: sticky; top: 0; z-index: 100; height: 56px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 8px;
+  }
+  .tech-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 999px; background: var(--surface2);
+    border: 1px solid var(--border); font-size: 13px; font-weight: 700;
+    max-width: 58vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green { background: var(--green); }
+  .dot-amber { background: var(--accent); }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+  }
+  .sync-pill.offline {
+    background: rgba(var(--accent-rgb),0.16); color: var(--accent); border-color: rgba(var(--accent-rgb),0.4);
+  }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+
+  /* CRISP 3-TAB BAR */
+  .tab-bar {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    position: sticky; top: 56px; z-index: 95;
+  }
+  .tab-btn {
+    padding: 12px 6px; font-size: 13px; font-weight: 800; color: var(--muted);
+    border-bottom: 3px solid transparent; white-space: nowrap;
+  }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN CONTAINER */
+  .main { max-width: 720px; margin: 0 auto; padding: 14px; }
+  .pill-row { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+  .pill-row::-webkit-scrollbar { display: none; }
+  .filter-pill {
+    padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+  }
+  .filter-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* CARDS */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+  }
+  .job-card { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: border-color .15s; }
+  .job-card:hover { border-color: var(--accent); }
+  .chevron { font-size: 22px; color: var(--muted); font-weight: 700; flex-shrink: 0; }
+  .badge {
+    display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+  }
+  .badge-amber { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.35); }
+  .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
+  .badge-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+  .badge-muted { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+  /* BUTTONS & CHIPS */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: var(--tap-pad); border-radius: 10px; font-weight: 800; font-size: 13px;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-secondary { background: var(--surface2); border: 1px solid var(--border); }
+  .btn-green { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.45); color: #6ee7b7; }
+  .btn-red { background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+  }
+  .handoff-bar {
+    background: rgba(var(--accent-rgb),0.12); border: 1px solid rgba(var(--accent-rgb),0.45);
+    color: var(--accent); border-radius: 10px; padding: 9px 11px; font-size: 12px;
+    font-weight: 700; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+
+  /* SUB-NAV 4 PILLS */
+  .sub-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .sub-pill {
+    padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); text-align: center;
+  }
+  .sub-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* DVI & PHOTOS */
+  .dvi-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--border); margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .dvi-btns { display: flex; gap: 6px; }
+  .dvi-b {
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  }
+  .dvi-b.pass { background: var(--green); color: #052e16; border-color: var(--green); }
+  .dvi-b.attn { background: var(--accent); color: #0b0e14; border-color: var(--accent); }
+  .dvi-b.fail { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; margin-top: 8px; }
+  .photo-tile {
+    position: relative; border-radius: 10px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface2); cursor: pointer;
+  }
+  .photo-tile img { width: 100%; height: 92px; object-fit: cover; display: block; }
+  .photo-cap { font-size: 11px; padding: 5px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .photo-del {
+    position: absolute; top: 5px; right: 5px; width: 24px; height: 24px;
+    border-radius: 50%; background: rgba(0,0,0,0.75); color: #fff;
+    font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+
+  /* STICKY FINISH BAR */
+  .sticky-finish {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+    background: var(--surface); border-top: 1px solid var(--border);
+    padding: 10px 14px; display: flex; justify-content: center;
+  }
+  .sticky-finish .btn { width: 100%; max-width: 720px; }
+
+  /* FORMS, MODALS & TOAST */
+  .input {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border); font-size: 14px; outline: none;
+  }
+  .input:focus { border-color: var(--accent); }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.75);
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal {
+    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+  }
+  .toast {
+    position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 850;
+    background: var(--surface2); border: 1px solid var(--accent); padding: 10px 14px;
+    border-radius: 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;
+    max-width: 92vw;
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- PIN LOGIN / CLOCK-IN GATE -->
+<div id="pinGate" class="pin-gate">
+  <div class="pin-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div class="brand-mark">WF</div>
+      <div>
+        <div id="brandTitle" style="font-size:18px;font-weight:900;">WrenchFlow Tech App</div>
+        <div id="brandSub" style="font-size:12px;color:var(--muted);">Employee PIN Clock-In · Paired to OFFICE-DESK-PC</div>
+      </div>
+    </div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:16px;margin-bottom:6px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;">
+      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Demo Tech PINs</div>
+      <div id="demoTechList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="hidden">
+  <header class="top-header">
+    <button class="tech-pill" onclick="openShiftModal()">
+      <span class="dot dot-green"></span>
+      <span id="hdrTechText">Austin F. · 0h 00m</span> ▾
+    </button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="syncPill" class="sync-pill" onclick="toggleOfflineMode()">● Online</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" id="tab-jobs" onclick="setTab('jobs')">Jobs</button>
+    <button class="tab-btn" id="tab-active" onclick="setTab('active')">Active Job</button>
+    <button class="tab-btn" id="tab-sync" onclick="setTab('sync')">Parts &amp; Sync</button>
+  </nav>
+
+  <main class="main" id="mainView"></main>
+
+  <div id="stickyFinish" class="sticky-finish hidden">
+    <button class="btn btn-primary" onclick="openReadinessGate()">Finish &amp; Send to Office ✓</button>
+  </div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "wrenchflow_tech_app_v130";
+const SYNC_CHANNEL = "wrenchflow_sync";
+let bc = null;
+try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
+
+const DVI_POINTS = [
+  "Front Brake Pads & Rotors",
+  "Rear Brake Pads & Rotors",
+  "Tire Tread & Pressure",
+  "Suspension & Steering Links",
+  "Engine Oil & Coolant Levels",
+  "Battery & Charging Test",
+  "Lights, Wipers & Horn",
+  "Undercarriage & Exhaust Leaks"
+];
+const CANNED_NOTES = ["Pads < 2mm", "Rotor Grooved", "Fluid Dark", "Leak Spotted", "Tread Low", "Torqued OK"];
+const QUICK_LOGS = ["Torqued to Spec", "Test Driven OK", "Fluid Topped Off", "Bay Cleaned"];
+
+function makeSampleSvg(label, color) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#131823"/><rect x="12" y="12" width="296" height="176" rx="14" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="2"/><circle cx="160" cy="88" r="34" fill="none" stroke="${color}" stroke-width="6"/><text x="160" y="156" fill="#f3f4f6" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+function createInitialState() {
+  return {
+    theme: "dark",
+    gloveMode: false,
+    offlineMode: false,
+    techs: [
+      { id: "tech-1", name: "Austin F.", role: "Lead Tech", pin: "1111", clockedInAt: null },
+      { id: "tech-2", name: "Jake M.", role: "Master Mechanic", pin: "2222", clockedInAt: Date.now() - 3600000 },
+      { id: "tech-3", name: "Sarah B.", role: "Service Advisor", pin: "3333", clockedInAt: null },
+      { id: "tech-4", name: "Devon K.", role: "Apprentice Tech", pin: "4444", clockedInAt: Date.now() - 1800000 }
+    ],
+    jobs: [
+      {
+        id: "WO-4082", vehicle: "2019 Ford F-150 XLT", plate: "JKL-482", vin: "1FTEW1EP5KFA40821",
+        mileage: "91,450 mi", bay: "Bay 1 - 2-Post Hoist", status: "Active",
+        concern: "Grinding noise from front right under braking + steering vibration",
+        handoff: "Lug nuts hand-tight only on RF wheel — waiting on replacement caliper.",
+        crew: [{ techId: "tech-1", name: "Austin F.", hours: 2.0, lead: true }, { techId: "tech-2", name: "Jake M.", hours: 1.5, lead: false }],
+        dvi: { 0: { st: "fail", note: "Pads < 2mm" }, 1: { st: "pass", note: "" }, 2: { st: "attn", note: "Tread Low" } },
+        photos: [
+          { id: "ph-1", type: "before", caption: "Worn Brake Pad (RF)", src: makeSampleSvg("Worn Brake Pad", "#ef4444") },
+          { id: "ph-2", type: "before", caption: "Scored Rotor Face", src: makeSampleSvg("Scored Rotor", "#f59e0b") },
+          { id: "ph-3", type: "after", caption: "Cleaned Hub Surface", src: makeSampleSvg("Clean Hub", "#10b981") }
+        ],
+        parts: [
+          { id: "pr-1", item: "RF Brake Caliper Assembly", note: "Seized piston", status: "Pending Office" }
+        ],
+        logs: [
+          { time: "09:15 AM", by: "Austin F.", text: "Racked truck on Bay 1, pulled RF wheel for brake inspection." }
+        ]
+      },
+      {
+        id: "WO-4083", vehicle: "2021 Ford Transit 250", plate: "MEV-104", vin: "1FTYR2XM7MKA84200",
+        mileage: "84,200 mi", bay: "Bay 3 - Heavy Duty Hoist", status: "Active",
+        concern: "80k fleet maintenance + rear brake service",
+        handoff: "",
+        crew: [{ techId: "tech-1", name: "Austin F.", hours: 2.5, lead: true }],
+        dvi: {}, photos: [], parts: [], logs: []
+      },
+      {
+        id: "WO-4085", vehicle: "2017 Chevy Silverado 2500", plate: "SML-221", vin: "1GC1KWEG8HF122109",
+        mileage: "118,900 mi", bay: "Bay 4 - Quick Lube", status: "Active",
+        concern: "Battery load test + seasonal fluid top-off",
+        handoff: "",
+        crew: [{ techId: "tech-4", name: "Devon K.", hours: 1.0, lead: true }],
+        dvi: { 0:{st:"pass",note:""},1:{st:"pass",note:""},2:{st:"pass",note:""},3:{st:"pass",note:""},4:{st:"pass",note:""},5:{st:"pass",note:""},6:{st:"pass",note:""},7:{st:"pass",note:""} },
+        photos: [{ id: "ph-4", type: "after", caption: "New AGM Battery", src: makeSampleSvg("New Battery", "#10b981") }],
+        parts: [], logs: [{ time: "09:40 AM", by: "Devon K.", text: "Tested alternator 14.2V, topped off washer fluid." }]
+      }
+    ],
+    syncQueue: [],
+    syncLog: [
+      { time: "09:18 AM", text: "Paired to OFFICE-DESK-PC (192.168.1.50:4848)" }
+    ]
+  };
+}
+
+let state = loadState();
+let currentTech = null;
+let activeTab = "jobs";
+let jobFilter = "mine";
+let selectedJobId = state.jobs[0]?.id || null;
+let jobSubTab = "dvi";
+let pinBuffer = "";
+let timerRunning = false;
+let timerSec = 0;
+let timerInterval = null;
+let undoFnRef = null;
+let toastTmr = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return createInitialState();
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+/* BRAND (accent colour + shop name) — pushed from the Office Hub's Owner Settings */
+const DEFAULT_ACCENT = "#f59e0b";
+function cleanAccent(v) { return (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : DEFAULT_ACCENT; }
+function accentTextColor(hex) {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.2126*r + 0.7152*g + 0.0722*b) / 255 > 0.6 ? "#0b0e14" : "#ffffff";
+}
+function applyBrand() {
+  const b = (state && state.brand) || {};
+  const c = cleanAccent(b.accent);
+  const root = document.documentElement.style;
+  root.setProperty("--accent", c);
+  root.setProperty("--accent-fg", accentTextColor(c));
+  const n = parseInt(c.slice(1), 16);
+  root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
+  const t = document.getElementById("brandTitle");
+  const name = typeof b.shopName === "string" ? b.shopName.trim().slice(0, 60) : "";
+  if (t) t.textContent = name || "WrenchFlow Tech App";
+  const sub = document.getElementById("brandSub");
+  if (sub) sub.textContent = (name ? "Tech App · " : "") + "Employee PIN Clock-In · Paired to OFFICE-DESK-PC";
+}
+function requestBrand() {
+  if (!bc) return;
+  try { bc.postMessage({ source: "tech", type: "BRAND_REQUEST", payload: {}, ts: Date.now() }); } catch(e) {}
+}
+function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+function showToast(msg, undoFn) {
+  document.getElementById("toastMsg").textContent = msg;
+  undoFnRef = undoFn || null;
+  document.getElementById("toastUndoBtn").classList.toggle("hidden", !undoFn);
+  const el = document.getElementById("toast");
+  el.classList.remove("hidden");
+  clearTimeout(toastTmr);
+  toastTmr = setTimeout(() => { el.classList.add("hidden"); undoFnRef = null; }, 5000);
+}
+function runUndo() { if (undoFnRef) { undoFnRef(); undoFnRef = null; } document.getElementById("toast").classList.add("hidden"); }
+
+/* SYNC & BROADCAST */
+function sendPacket(type, payload, label) {
+  const pkt = { id: "PKT-" + Date.now(), time: nowStr(), type, payload, label };
+  if (state.offlineMode) {
+    state.syncQueue.push(pkt);
+    saveState(); renderApp();
+    showToast(`Queued offline (${state.syncQueue.length} waiting)`);
+    return;
+  }
+  try { if (bc) bc.postMessage({ source: "tech", type, payload, ts: Date.now() }); } catch(e) {}
+  state.syncLog.unshift({ time: pkt.time, text: `Synced → OFFICE-DESK-PC: ${label}` });
+  saveState();
+}
+function toggleOfflineMode() {
+  state.offlineMode = !state.offlineMode;
+  if (!state.offlineMode && state.syncQueue.length > 0) {
+    const count = state.syncQueue.length;
+    state.syncQueue.forEach(p => {
+      try { if (bc) bc.postMessage({ source: "tech", type: p.type, payload: p.payload, ts: Date.now() }); } catch(e) {}
+      state.syncLog.unshift({ time: nowStr(), text: `Flushed → OFFICE-DESK-PC: ${p.label}` });
+    });
+    state.syncQueue = [];
+    showToast(`Back online! Flushed ${count} queued packet(s) to Office PC.`);
+  } else {
+    showToast(state.offlineMode ? "Offline Bay Mode ON — Saving locally" : "Online — Syncing live to OFFICE-DESK-PC");
+  }
+  saveState(); renderApp();
+}
+
+if (bc) {
+  bc.onmessage = (ev) => {
+    const msg = ev.data || {};
+    if (msg.source !== "office") return;
+    if (msg.type === "NEW_DISPATCH") {
+      const w = msg.payload;
+      if (!state.jobs.some(j => j.id === w.id)) {
+        state.jobs.unshift({
+          id: w.id, vehicle: w.vehicle, plate: w.plate, vin: w.vin || "VIN-ON-FILE",
+          mileage: w.mileage || "—", bay: w.bay, status: "Active", concern: w.concern,
+          handoff: "", crew: w.crew || [], dvi: {}, photos: [], parts: [], logs: []
+        });
+        state.syncLog.unshift({ time: nowStr(), text: `Received new dispatch ${w.id} from Office Hub` });
+        saveState(); renderApp();
+        showToast(`New Office Dispatch: ${w.id} (${w.vehicle})`);
+      }
+    } else if (msg.type === "BRAND") {
+      const p = msg.payload || {};
+      state.brand = { accent: cleanAccent(p.accent), shopName: typeof p.shopName === "string" ? p.shopName.slice(0, 60) : "" };
+      saveState(); applyBrand();
+    } else if (msg.type === "PARTS_APPROVED") {
+      const job = state.jobs.find(j => j.id === msg.payload.woId);
+      if (job) {
+        const pr = job.parts.find(p => p.item === msg.payload.item);
+        if (pr) pr.status = "Approved";
+      }
+      state.syncLog.unshift({ time: nowStr(), text: `Office Approved: ${msg.payload.item} (${msg.payload.woId})` });
+      saveState(); renderApp();
+      showToast(`Green Light! Office approved ${msg.payload.item}`);
+    }
+  };
+}
+
+/* PIN LOGIN */
+function renderPinGate() {
+  document.getElementById("demoTechList").innerHTML = state.techs.map(t => `
+    <div class="demo-row">
+      <div><strong>${t.name}</strong> <span style="color:var(--muted);">· ${t.role} (PIN: ${t.pin})</span></div>
+      <button class="btn btn-sm btn-primary" onclick="clockInWithPin('${t.pin}')">Login</button>
+    </div>
+  `).join("");
+  updatePinDots();
+}
+function updatePinDots() {
+  document.querySelectorAll("#pinDots .pin-dot").forEach((d,i) => d.classList.toggle("filled", i < pinBuffer.length));
+}
+function pinPress(d) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += d; updatePinDots();
+  if (pinBuffer.length === 4) clockInWithPin(pinBuffer);
+}
+function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
+function pinBack() { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
+function clockInWithPin(pin) {
+  const t = state.techs.find(x => x.pin === pin);
+  if (!t) { document.getElementById("pinError").textContent = "Invalid PIN. Try 1111, 2222, 3333, or 4444."; pinBuffer=""; updatePinDots(); return; }
+  currentTech = t;
+  if (!t.clockedInAt) {
+    t.clockedInAt = Date.now();
+    sendPacket("SHIFT_CLOCK", { techName: t.name, action: "clocked in" }, `${t.name} Shift Clock-In`);
+  }
+  pinBuffer = "";
+  activeTab = "jobs";
+  jobFilter = "mine";
+  document.getElementById("pinGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  saveState(); renderApp();
+}
+
+function shiftDuration(ts) {
+  if (!ts) return "0h 00m";
+  const mins = Math.floor((Date.now() - ts) / 60000);
+  return `${Math.floor(mins/60)}h ${String(mins%60).padStart(2,"0")}m`;
+}
+setInterval(() => {
+  if (currentTech) document.getElementById("hdrTechText").textContent = `${currentTech.name} · ${shiftDuration(currentTech.clockedInAt)}`;
+}, 15000);
+
+/* RENDER APP */
+function renderApp() {
+  if (!currentTech) return;
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.body.classList.toggle("glove-mode", !!state.gloveMode);
+  document.getElementById("hdrTechText").textContent = `${currentTech.name} · ${shiftDuration(currentTech.clockedInAt)}`;
+
+  const sp = document.getElementById("syncPill");
+  sp.className = "sync-pill" + (state.offlineMode ? " offline" : "");
+  sp.textContent = state.offlineMode ? `● Offline (${state.syncQueue.length})` : "● Online";
+
+  ["jobs","active","sync"].forEach(t => document.getElementById("tab-" + t).classList.toggle("active", activeTab === t));
+  const job = state.jobs.find(j => j.id === selectedJobId);
+  document.getElementById("stickyFinish").classList.toggle("hidden", !(activeTab === "active" && job && job.status === "Active"));
+
+  const main = document.getElementById("mainView");
+  if (activeTab === "jobs") main.innerHTML = renderJobsTab();
+  else if (activeTab === "active") main.innerHTML = renderActiveJobTab();
+  else main.innerHTML = renderSyncTab();
+}
+function setTab(t) { activeTab = t; renderApp(); }
+
+function dviProgress(job) {
+  const done = Object.keys(job.dvi || {}).length;
+  if (done === 0) return { label: "DVI: Not Started", cls: "badge-muted" };
+  if (done >= DVI_POINTS.length) return { label: "DVI: Complete", cls: "badge-green" };
+  return { label: `DVI: ${done}/${DVI_POINTS.length}`, cls: "badge-amber" };
+}
+
+/* TAB 1: JOBS */
+function renderJobsTab() {
+  const list = state.jobs.filter(j => {
+    if (jobFilter === "sent") return j.status === "Sent to Office";
+    if (jobFilter === "mine") return j.status === "Active" && (j.crew || []).some(c => c.techId === currentTech.id);
+    return j.status === "Active";
+  });
+  return `
+    <div class="pill-row">
+      <button class="filter-pill ${jobFilter==='mine'?'active':''}" onclick="jobFilter='mine';renderApp()">My Assigned</button>
+      <button class="filter-pill ${jobFilter==='all'?'active':''}" onclick="jobFilter='all';renderApp()">All Shop Bays</button>
+      <button class="filter-pill ${jobFilter==='sent'?'active':''}" onclick="jobFilter='sent';renderApp()">Sent to Office</button>
+    </div>
+    ${list.length === 0 ? `<div class="card" style="color:var(--muted);">No jobs in this view. Switch to "All Shop Bays" to help another bay.</div>` : list.map(j => {
+      const dp = dviProgress(j);
+      return `
+        <div class="card job-card" onclick="openJob('${j.id}')">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong style="color:var(--accent);">${j.id}</strong>
+              <span class="badge badge-muted">${j.bay}</span>
+              <span class="badge ${dp.cls}">${dp.label}</span>
+            </div>
+            <div style="font-size:16px;font-weight:800;">${j.vehicle}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${j.plate} · ${j.mileage}</div>
+            <div style="font-size:13px;margin-top:6px;">${j.concern}</div>
+            ${j.handoff ? `<div class="handoff-bar"><span>⚠ ${j.handoff}</span></div>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+              ${(j.crew||[]).map(c => `<span class="chip">${c.name}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
+            </div>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+      `;
+    }).join("")}
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-secondary btn-sm" onclick="simOfficeDispatch()">+ Sim Office Dispatch</button>
+    </div>
+  `;
+}
+function openJob(id) { selectedJobId = id; activeTab = "active"; renderApp(); }
+
+/* TAB 2: ACTIVE JOB */
+function renderActiveJobTab() {
+  const j = state.jobs.find(x => x.id === selectedJobId);
+  if (!j) return `<div class="card">Select a job from the Jobs tab.</div>`;
+  const m = String(Math.floor(timerSec/60)).padStart(2,"0");
+  const s = String(timerSec%60).padStart(2,"0");
+
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--accent);">${j.id}</strong> · <span style="font-size:12px;color:var(--muted);">${j.bay}</span>
+          <div style="font-size:17px;font-weight:900;">${j.vehicle}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-family:monospace;font-weight:800;font-size:14px;">${m}:${s}</span>
+          <button class="btn btn-sm ${timerRunning?'btn-red':'btn-green'}" onclick="toggleWrenchTimer()">${timerRunning?'Pause & Log':'▶ Timer'}</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+        <button class="chip" onclick="copyChip('${j.plate}','Plate copied!')">Plate: ${j.plate} ⧉</button>
+        <button class="chip" onclick="copyChip('${j.vin}','VIN copied!')">VIN: ${j.vin.slice(-8)} ⧉</button>
+      </div>
+      <div class="handoff-bar">
+        <span>⚠ ${j.handoff || "No shift handoff warning set."}</span>
+        <button class="btn btn-sm btn-secondary" onclick="editHandoff('${j.id}')">Edit</button>
+      </div>
+    </div>
+
+    <div class="sub-nav">
+      <button class="sub-pill ${jobSubTab==='dvi'?'active':''}" onclick="jobSubTab='dvi';renderApp()">DVI</button>
+      <button class="sub-pill ${jobSubTab==='photos'?'active':''}" onclick="jobSubTab='photos';renderApp()">Photos (${j.photos.length})</button>
+      <button class="sub-pill ${jobSubTab==='parts'?'active':''}" onclick="jobSubTab='parts';renderApp()">Parts (${j.parts.length})</button>
+      <button class="sub-pill ${jobSubTab==='crew'?'active':''}" onclick="jobSubTab='crew';renderApp()">Crew &amp; Log</button>
+    </div>
+
+    ${jobSubTab === 'dvi' ? renderDviSub(j) : ""}
+    ${jobSubTab === 'photos' ? renderPhotosSub(j) : ""}
+    ${jobSubTab === 'parts' ? renderPartsSub(j) : ""}
+    ${jobSubTab === 'crew' ? renderCrewSub(j) : ""}
+  `;
+}
+
+function renderDviSub(j) {
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong>8-Point Digital Inspection (DVI)</strong>
+        <button class="btn btn-sm btn-green" onclick="passAllRemaining('${j.id}')">Pass All Remaining</button>
+      </div>
+      ${DVI_POINTS.map((pt, idx) => {
+        const rec = j.dvi[idx] || { st: "", note: "" };
+        return `
+          <div class="dvi-row">
+            <div style="flex:1;min-width:160px;">
+              <div style="font-weight:700;font-size:13px;">${idx+1}. ${pt}</div>
+              ${rec.note ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Note: ${rec.note}</div>` : ""}
+            </div>
+            <div class="dvi-btns">
+              <button class="dvi-b ${rec.st==='pass'?'pass':''}" onclick="setDvi('${j.id}',${idx},'pass')">Pass</button>
+              <button class="dvi-b ${rec.st==='attn'?'attn':''}" onclick="setDvi('${j.id}',${idx},'attn')">Attn</button>
+              <button class="dvi-b ${rec.st==='fail'?'fail':''}" onclick="setDvi('${j.id}',${idx},'fail')">Fail</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+      <div style="margin-top:10px;">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">1-TAP CANNED NOTES (Applies to last Attn/Fail)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          ${CANNED_NOTES.map(n => `<button class="chip" onclick="applyCannedNote('${j.id}','${n}')">+ ${n}</button>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPhotosSub(j) {
+  const before = j.photos.filter(p => p.type === "before");
+  const after = j.photos.filter(p => p.type === "after");
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <strong>Before Photos (${before.length})</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-secondary" onclick="addSamplePhoto('${j.id}','before')">+ Sample</button>
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${j.id}','before')"></label>
+        </div>
+      </div>
+      <div class="photo-grid">
+        ${before.map(p => `
+          <div class="photo-tile" onclick="openLightbox('${j.id}','${p.id}')">
+            <img src="${p.src}" alt="${p.caption}">
+            <button class="photo-del" onclick="event.stopPropagation();deletePhoto('${j.id}','${p.id}')">×</button>
+            <div class="photo-cap">${p.caption}</div>
+          </div>
+        `).join("") || `<div style="font-size:12px;color:var(--muted);">No before photos yet.</div>`}
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <strong>After Photos (${after.length})</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-secondary" onclick="addSamplePhoto('${j.id}','after')">+ Sample</button>
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${j.id}','after')"></label>
+        </div>
+      </div>
+      <div class="photo-grid">
+        ${after.map(p => `
+          <div class="photo-tile" onclick="openLightbox('${j.id}','${p.id}')">
+            <img src="${p.src}" alt="${p.caption}">
+            <button class="photo-del" onclick="event.stopPropagation();deletePhoto('${j.id}','${p.id}')">×</button>
+            <div class="photo-cap">${p.caption}</div>
+          </div>
+        `).join("") || `<div style="font-size:12px;color:var(--muted);">No after photos yet.</div>`}
+      </div>
+    </div>
+  `;
+}
+
+function renderPartsSub(j) {
+  return `
+    <div class="card">
+      <strong>Request Parts / Findings to Office Hub</strong>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+        <input id="prItem" class="input" placeholder="Part or finding (e.g. LH Wheel Bearing)">
+        <input id="prNote" class="input" placeholder="Short mechanic note (optional)">
+        <button class="btn btn-primary" onclick="requestPart('${j.id}')">Send to Office Approval Queue →</button>
+      </div>
+    </div>
+    ${j.parts.map(p => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong>${p.item}</strong>
+          <div style="font-size:12px;color:var(--muted);">${p.note || "Sent to front desk"}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge ${p.status==='Approved'?'badge-green':'badge-amber'}">${p.status}</span>
+          ${p.status!=='Approved' ? `<button class="btn btn-sm btn-secondary" onclick="simApprovePart('${j.id}','${p.id}')">Sim Approve</button>` : ""}
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function renderCrewSub(j) {
+  return `
+    <div class="card">
+      <strong>Assigned Crew</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+        ${(j.crew||[]).map(c => `<span class="chip">${c.name}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <strong>Crew Work Log</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
+        ${QUICK_LOGS.map(q => `<button class="chip" onclick="addLog('${j.id}','${q}')">+ ${q}</button>`).join("")}
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="customLogInp" class="input" placeholder="Add work note...">
+        <button class="btn btn-primary btn-sm" onclick="addCustomLog('${j.id}')">Add</button>
+      </div>
+      ${j.logs.map(l => `
+        <div style="font-size:12px;padding:7px 0;border-bottom:1px solid var(--border);">
+          <strong style="color:var(--accent);">${l.time}</strong> · <strong>${l.by}:</strong> ${l.text}
+        </div>
+      `).join("") || `<div style="font-size:12px;color:var(--muted);">No work notes logged yet.</div>`}
+    </div>
+  `;
+}
+
+/* TAB 3: PARTS & SYNC */
+function renderSyncTab() {
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <strong>Offline Bay Mode</strong>
+          <div style="font-size:12px;color:var(--muted);">Queues photos &amp; DVI locally when Wi-Fi drops in metal bays.</div>
+        </div>
+        <button class="btn btn-sm ${state.offlineMode?'btn-primary':'btn-secondary'}" onclick="toggleOfflineMode()">${state.offlineMode?'ON (Queued: '+state.syncQueue.length+')':'OFF (Live)'}</button>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Active Shift Roster</strong>
+      ${state.techs.map(t => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
+          <div><strong>${t.name}</strong> <span style="color:var(--muted);">· ${t.role}</span></div>
+          <span class="badge ${t.clockedInAt?'badge-green':'badge-muted'}">${t.clockedInAt ? 'Clocked In · ' + shiftDuration(t.clockedInAt) : 'Off Shift'}</span>
+        </div>
+      `).join("")}
+    </div>
+    <div class="card">
+      <strong>OFFICE-DESK-PC Sync Log</strong>
+      ${state.syncLog.slice(0,12).map(s => `
+        <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);">
+          <strong style="color:var(--accent);">${s.time}</strong> · ${s.text}
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* JOB ACTIONS */
+function copyChip(txt, msg) { navigator.clipboard?.writeText(txt).catch(()=>{}); showToast(msg); }
+function toggleWrenchTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval); timerRunning = false;
+    const mins = Math.max(1, Math.round(timerSec / 60));
+    const j = state.jobs.find(x => x.id === selectedJobId);
+    if (j) addLog(j.id, `Logged ${mins}m active wrench time via Timer`);
+    timerSec = 0;
+  } else {
+    timerRunning = true;
+    timerInterval = setInterval(() => { timerSec++; renderApp(); }, 1000);
+  }
+  renderApp();
+}
+function editHandoff(jobId) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const val = prompt("Set Pinned Shift Handoff Warning (leave blank to clear):", j.handoff || "");
+  if (val === null) return;
+  j.handoff = val.trim(); saveState(); renderApp();
+}
+function setDvi(jobId, idx, st) {
+  const j = state.jobs.find(x => x.id === jobId);
+  j.dvi[idx] = { st, note: j.dvi[idx]?.note || "" };
+  saveState(); renderApp();
+}
+function passAllRemaining(jobId) {
+  const j = state.jobs.find(x => x.id === jobId);
+  DVI_POINTS.forEach((_, idx) => { if (!j.dvi[idx]) j.dvi[idx] = { st: "pass", note: "" }; });
+  saveState(); renderApp();
+  showToast("Remaining DVI items marked Pass!");
+}
+function applyCannedNote(jobId, note) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const keys = Object.keys(j.dvi).reverse();
+  const target = keys.find(k => j.dvi[k].st === "fail" || j.dvi[k].st === "attn") || "0";
+  if (!j.dvi[target]) j.dvi[target] = { st: "attn", note: "" };
+  j.dvi[target].note = note;
+  saveState(); renderApp();
+  showToast(`Added note "${note}"`);
+}
+function addSamplePhoto(jobId, type) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const labels = type === "before" ? ["Worn Brake Pad","Scored Rotor","Tire Tread Check"] : ["New Caliper Installed","Clean Engine Bay","Torqued Wheel"];
+  const cap = labels[j.photos.length % labels.length];
+  j.photos.push({ id: "ph-" + Date.now(), type, caption: cap, src: makeSampleSvg(cap, type==="before"?"#f59e0b":"#10b981") });
+  saveState(); renderApp();
+}
+function uploadPhoto(ev, jobId, type) {
+  const file = ev.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const j = state.jobs.find(x => x.id === jobId);
+    j.photos.push({ id: "ph-" + Date.now(), type, caption: file.name.slice(0,24), src: reader.result });
+    saveState(); renderApp();
+  };
+  reader.readAsDataURL(file);
+}
+function deletePhoto(jobId, pid) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const idx = j.photos.findIndex(p => p.id === pid);
+  if (idx < 0) return;
+  const removed = j.photos.splice(idx, 1)[0];
+  saveState(); renderApp();
+  showToast("Photo deleted", () => { j.photos.splice(idx, 0, removed); saveState(); renderApp(); });
+}
+function openLightbox(jobId, pid) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const p = j.photos.find(x => x.id === pid);
+  if (!p) return;
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>Photo Lightbox</strong>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <img src="${p.src}" style="width:100%;border-radius:12px;margin-bottom:10px;">
+    <input id="lbCap" class="input" value="${p.caption}" style="margin-bottom:10px;">
+    <button class="btn btn-primary" style="width:100%;" onclick="saveCaption('${jobId}','${pid}')">Save Caption</button>
+  `);
+}
+function saveCaption(jobId, pid) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const p = j.photos.find(x => x.id === pid);
+  p.caption = document.getElementById("lbCap").value.trim() || p.caption;
+  saveState(); closeModal(); renderApp();
+}
+function requestPart(jobId) {
+  const item = document.getElementById("prItem").value.trim();
+  if (!item) return;
+  const note = document.getElementById("prNote").value.trim();
+  const j = state.jobs.find(x => x.id === jobId);
+  j.parts.unshift({ id: "pr-" + Date.now(), item, note, status: "Pending Office" });
+  sendPacket("PARTS_REQUEST", { woId: j.id, vehicle: j.vehicle, techName: currentTech.name, item, note }, `Parts Request: ${item}`);
+  saveState(); renderApp();
+  showToast("Sent parts request to Office Hub!");
+}
+function simApprovePart(jobId, prid) {
+  const j = state.jobs.find(x => x.id === jobId);
+  const p = j.parts.find(x => x.id === prid);
+  if (p) p.status = "Approved";
+  saveState(); renderApp();
+  showToast(`Simulated Office Approval for ${p.item}`);
+}
+function addLog(jobId, text) {
+  const j = state.jobs.find(x => x.id === jobId);
+  j.logs.unshift({ time: nowStr(), by: currentTech.name, text });
+  saveState(); renderApp();
+}
+function addCustomLog(jobId) {
+  const inp = document.getElementById("customLogInp");
+  if (!inp.value.trim()) return;
+  addLog(jobId, inp.value.trim());
+  inp.value = "";
+}
+function simOfficeDispatch() {
+  const id = "WO-" + Math.floor(4090 + Math.random()*90);
+  state.jobs.unshift({
+    id, vehicle: "2022 Subaru Outback", plate: "SUB-419", vin: "4S4BTANC1N3144190",
+    mileage: "38,500 mi", bay: "Bay 2 - 4-Post Alignment", status: "Active",
+    concern: "Seasonal tire swap + 4-wheel alignment", handoff: "",
+    crew: [{ techId: currentTech.id, name: currentTech.name, hours: 1.5, lead: true }],
+    dvi: {}, photos: [], parts: [], logs: []
+  });
+  saveState(); renderApp();
+  showToast(`Dispatched ${id} from Office Hub!`);
+}
+
+/* PRE-FINISH READINESS GATE */
+function openReadinessGate() {
+  const j = state.jobs.find(x => x.id === selectedJobId);
+  if (!j) return;
+  const dviDone = Object.keys(j.dvi).length >= DVI_POINTS.length;
+  const hasPhoto = j.photos.length > 0;
+  const pendingParts = j.parts.filter(p => p.status !== "Approved").length;
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:17px;">Pre-Finish Readiness Gate</strong>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="card" style="background:var(--surface2);font-size:13px;line-height:1.9;">
+      <div>${dviDone ? '✅' : '⚠️'} 8-Point DVI Inspection (${Object.keys(j.dvi).length}/${DVI_POINTS.length})</div>
+      <div>${hasPhoto ? '✅' : '⚠️'} Repair Photos Attached (${j.photos.length})</div>
+      <div>${pendingParts === 0 ? '✅' : '⚠️'} Pending Parts Approvals (${pendingParts})</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+      <button class="btn btn-primary" onclick="finishAndSend('${j.id}')">${dviDone && hasPhoto && pendingParts===0 ? 'Confirm & Send to Office Hub ✓' : 'Send Anyway (Override) →'}</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Go Back &amp; Fix</button>
+    </div>
+  `);
+}
+function finishAndSend(jobId) {
+  const j = state.jobs.find(x => x.id === jobId);
+  j.status = "Sent to Office";
+  const pass = Object.values(j.dvi).filter(x=>x.st==='pass').length;
+  const attn = Object.values(j.dvi).filter(x=>x.st==='attn').length;
+  const fail = Object.values(j.dvi).filter(x=>x.st==='fail').length;
+  sendPacket("JOB_RETURNED", {
+    woId: j.id, techName: currentTech.name,
+    dviSummary: `${pass} Pass · ${attn} Attn · ${fail} Fail`,
+    photosCount: j.photos.length
+  }, `Completed ${j.id} + ${j.photos.length} photos`);
+  saveState(); closeModal(); activeTab = "jobs"; jobFilter = "sent"; renderApp();
+  showToast(`${j.id} sent back to Office Hub!`, () => { j.status = "Active"; saveState(); renderApp(); });
+}
+
+/* SHIFT & SETTINGS MODALS */
+function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.remove("hidden"); }
+function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
+function openShiftModal() {
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:17px;">Shift &amp; Switch Tech</strong>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="card" style="background:var(--surface2);">
+      <strong>${currentTech.name}</strong> · ${currentTech.role}<br>
+      <span style="font-size:12px;color:var(--green);">Clocked In: ${shiftDuration(currentTech.clockedInAt)}</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary" onclick="switchTech()">Switch Tech (Stay Clocked In)</button>
+      <button class="btn btn-red" onclick="clockOutTech()">Clock Out &amp; End Shift</button>
+    </div>
+  `);
+}
+function switchTech() {
+  closeModal(); currentTech = null;
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("pinGate").classList.remove("hidden");
+  renderPinGate();
+}
+function clockOutTech() {
+  const dur = shiftDuration(currentTech.clockedInAt);
+  sendPacket("SHIFT_CLOCK", { techName: currentTech.name, action: `clocked out (${dur})` }, `${currentTech.name} Clock-Out (${dur})`);
+  currentTech.clockedInAt = null;
+  saveState(); switchTech();
+}
+function openSettingsModal() {
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:17px;">Tech App Settings</strong>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn btn-secondary" onclick="state.gloveMode=!state.gloveMode;saveState();renderApp();openSettingsModal()">Glove / Big-Tap Mode: ${state.gloveMode?'ON':'OFF'}</button>
+      <button class="btn btn-secondary" onclick="state.theme=state.theme==='dark'?'light':'dark';saveState();renderApp();openSettingsModal()">Theme: ${state.theme.toUpperCase()}</button>
+      <button class="btn btn-secondary" onclick="closeModal();simOfficeDispatch()">+ Simulate Office Dispatch</button>
+      <button class="btn btn-red" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();saveState();applyBrand();requestBrand();closeModal();switchTech();}">Reset Demo Data</button>
+    </div>
+  `);
+}
+
+applyBrand();
+renderPinGate();
+requestBrand();
+</script>
+</body>
+</html>

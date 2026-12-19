@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WrenchFlow Live Demo | Shop Management for Auto Repair Garages | HEX Digital Labs</title>
+  <meta name="description" content="Try WrenchFlow live in your browser: a local-first two-app system for independent garages, with a Windows Office Hub and an Android Tech App. One-time license, no per-seat cloud fees.">
+  <meta property="og:title" content="WrenchFlow | The Two-App Garage System">
+  <meta property="og:description" content="Test-drive the Office Hub and the Tech App right now. Digital inspections, crew dispatch, parts approvals, invoicing and payroll for independent auto repair shops.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0f14'/%3E%3Cpolygon points='16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Cpolygon points='16,10 21.5,13 21.5,19 16,22 10.5,19 10.5,13' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./wrenchflow.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#22d3ee" stroke-width="2.5"/>
+          <polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#22d3ee"/>
+        </svg>
+        HEX Digital Labs
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="/">&larr; Home</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#inside">What&rsquo;s Inside</a>
+        <a href="#packages">Packages</a>
+        <a href="/?ask=wrenchflow#quote" class="btn btn-primary btn-compact">Ask About WrenchFlow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Shop Management Suite &middot; Independent Auto Repair</span>
+        <h1>WrenchFlow: the two&#8209;app garage system</h1>
+        <p class="hero-sub">A fast, local-first shop system with a Windows Office Hub for the front desk and owner, and a glove-friendly Tech App for the bays. Your customer records, photos and ledgers stay on your own office computer, with no per-seat cloud subscription.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Try the Live Demo</a>
+          <a class="btn btn-secondary" href="./WrenchFlow-Client-Pitch-Guide.pdf" download>Download the Pitch Guide (PDF)</a>
+          <a class="btn btn-secondary" href="/?ask=wrenchflow#quote">Ask About WrenchFlow</a>
+        </div>
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">Two Apps, One Job</div>
+            <div class="metric-lbl">Office Hub (Windows) + Tech App (Android)</div>
+          </div>
+          <div>
+            <div class="metric-val">Local-First</div>
+            <div class="metric-lbl">Records and photos live on your office PC</div>
+          </div>
+          <div>
+            <div class="metric-val">Offline Bay Mode</div>
+            <div class="metric-lbl">Updates queue when shop Wi-Fi drops</div>
+          </div>
+          <div>
+            <div class="metric-val">One-Time License</div>
+            <div class="metric-lbl">Unlimited mechanics on your shop Wi-Fi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Live Demo &middot; No Install, No Sign-Up</span>
+            <h2>Test-drive both apps right here</h2>
+            <p>Both apps run in your browser with realistic demo data: vehicles, crews, parts requests and invoices. Anything you type stays on this device and is never uploaded.</p>
+          </div>
+        </div>
+
+        <div class="wf-toolbar">
+          <div class="wf-tabs" role="tablist" aria-label="Choose a demo view">
+            <button type="button" class="wf-tab" role="tab" id="tab-hub" data-view="hub" aria-selected="true" aria-controls="wf-stage">Office Hub <span>PC</span></button>
+            <button type="button" class="wf-tab" role="tab" id="tab-tech" data-view="tech" aria-selected="false" aria-controls="wf-stage">Tech App <span>Phone</span></button>
+            <button type="button" class="wf-tab" role="tab" id="tab-both" data-view="both" aria-selected="false" aria-controls="wf-stage">Side by Side <span>Live sync</span></button>
+          </div>
+          <div class="wf-tools">
+            <a class="btn btn-secondary btn-compact" href="/demos/wrenchflow/office-hub.html" target="_blank" rel="noopener">Office Hub full screen &#8599;</a>
+            <a class="btn btn-secondary btn-compact" href="/demos/wrenchflow/tech-app.html" target="_blank" rel="noopener">Tech App full screen &#8599;</a>
+            <button type="button" class="btn btn-secondary btn-compact" id="wf-reset">Reset demo data</button>
+          </div>
+        </div>
+
+        <p class="wf-hint" id="wf-hint" role="status" aria-live="polite"></p>
+
+        <div class="wf-stage" id="wf-stage" data-view="hub" data-launched="false">
+          <div class="wf-pane wf-pane-hub">
+            <div class="wf-winbar" aria-hidden="true"><i></i><i></i><i></i><span>WrenchFlow Office Hub &middot; Windows</span></div>
+            <iframe id="wf-frame-hub" class="wf-frame" title="WrenchFlow Office Hub live demo" data-src="/demos/wrenchflow/office-hub.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
+          </div>
+          <div class="wf-pane wf-pane-tech">
+            <div class="wf-phone">
+              <div class="wf-notch" aria-hidden="true"></div>
+              <iframe id="wf-frame-tech" class="wf-frame" title="WrenchFlow Tech App live demo" data-src="/demos/wrenchflow/tech-app.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
+            </div>
+          </div>
+
+          <div class="wf-launch" id="wf-launch">
+            <div class="wf-launch-card">
+              <span class="card-tag">Interactive Demo</span>
+              <h3>Launch WrenchFlow</h3>
+              <p>Starts both apps with demo data. Sign in as the shop owner with PIN <strong>0000</strong> to see revenue, margin and payroll, or as a mechanic with <strong>1111</strong>.</p>
+              <button type="button" class="btn btn-primary" id="wf-launch-btn">Launch the live demo</button>
+              <p class="help-text">On a phone, the full-screen links above give the best view.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wf-below">
+          <div class="card" id="pins">
+            <span class="card-tag">Demo Sign-In PINs</span>
+            <h3>Who to sign in as</h3>
+            <div class="wf-table-wrap">
+              <table class="wf-table">
+                <thead><tr><th>PIN</th><th>Person</th><th>What you will see</th></tr></thead>
+                <tbody>
+                  <tr><td><code>0000</code></td><td>Alex R.<br><small>Shop Owner</small></td><td>Everything: revenue, gross margin, parts markup, team payroll, Owner Settings and the Backup Vault.</td></tr>
+                  <tr><td><code>1111</code></td><td>Austin F.<br><small>Lead Tech</small></td><td>Employee view in the Office Hub (financials hidden, own pay only). In the Tech App: bay jobs, inspections, photos and handoff flags.</td></tr>
+                  <tr><td><code>2222</code></td><td>Jake M.<br><small>Master Mechanic</small></td><td>Second crew member on shared jobs. Good for trying Switch Tech on a shared bay device.</td></tr>
+                  <tr><td><code>3333</code></td><td>Sarah B.<br><small>Service Advisor</small></td><td>Front-desk intake, fleet clients and approvals without any owner financials.</td></tr>
+                  <tr><td><code>4444</code></td><td>Devon K.<br><small>Apprentice Tech</small></td><td>Another employee login, with the same privacy limits as any non-owner.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="card-tag">Try This</span>
+            <h3>A five-minute tour</h3>
+            <ol class="wf-steps">
+              <li>Pick <strong>Side by Side</strong>, then sign in to the Office Hub as <code>0000</code>.</li>
+              <li>Dispatch a new work order to Austin F. In the Tech App, sign in as <code>1111</code> and it is waiting under My Assigned.</li>
+              <li>In the Tech App, run the 8-point inspection and request a part.</li>
+              <li>Back in the Office Hub, open the approval queue, change the markup, and approve.</li>
+              <li>Open Owner Settings (the gear icon) and enter your own shop name, region, labor rate and brand colour to see it become your shop&rsquo;s system. The Tech App picks up the colour and name too.</li>
+            </ol>
+            <p class="help-text">The two apps talk to each other through your browser, so Side by Side (or two tabs) is where the live sync shows up.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="inside">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">What&rsquo;s Inside</span>
+            <h2>Front-office control, shop-floor speed</h2>
+            <p>Two purpose-built apps share the same live job data, employee PINs and bay assignments, so mechanics and service advisors never fight over one cluttered screen.</p>
+          </div>
+        </div>
+        <div class="grid-3 wf-grid-2">
+          <article class="card">
+            <span class="card-tag">Windows PC &middot; Owner &amp; Front Desk</span>
+            <h3>WrenchFlow Office Hub</h3>
+            <ul class="feature-list">
+              <li>Role-based PIN access: owners see profit and payroll, staff see only their own hours and pay</li>
+              <li>Auto-lock after a set idle time, with a 10-second warning</li>
+              <li>Fast client intake, plus retail and Net-30 fleet accounts with service reminders</li>
+              <li>Multi-mechanic crews with a lead tech and split billed hours</li>
+              <li>Live approval queue: adjust shop cost and markup before you approve</li>
+              <li>Clean invoices, SMS-ready summaries and print or save as PDF</li>
+              <li>Auto-calculated payroll with one-click CSV export</li>
+              <li>Master Backup Vault with Wi-Fi QR pairing and one-click JSON backup and restore</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-tag">Android Phones &amp; Tablets &middot; The Bays</span>
+            <h3>WrenchFlow Tech App</h3>
+            <ul class="feature-list">
+              <li>PIN clock-in, with My Assigned, All Shop Bays and Sent to Office job tabs</li>
+              <li>Step-by-step 8-point inspection with big PASS, ATTN and FAIL buttons and one-tap notes</li>
+              <li>Before and after photo albums tied to the work order, with undo on delete</li>
+              <li>Wrench Timer and pinned shift-handoff safety flags</li>
+              <li>Readiness gate: inspection, photos and parts requests checked before a job goes back</li>
+              <li>Offline Bay Mode queues updates and syncs when Wi-Fi returns</li>
+              <li>Shop profit and part markups stay hidden from the techs</li>
+              <li>iPhones and iPads can connect over local Wi-Fi and save it to the home screen</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">The Workflow</span>
+            <h2>From check-in to pickup</h2>
+          </div>
+        </div>
+        <div class="grid-3 wf-flow">
+          <article class="card"><span class="card-tag">Step 1 &middot; Office Hub</span><h3>Intake &amp; dispatch</h3><p>Book the vehicle, record the concern, pick a bay, assign one or more mechanics with labor splits, and dispatch the work order.</p></article>
+          <article class="card"><span class="card-tag">Step 2 &middot; Tech App</span><h3>Clock in &amp; inspect</h3><p>The mechanic signs in with a PIN, runs the 8-point inspection, snaps before photos and sends any parts to the approval queue.</p></article>
+          <article class="card"><span class="card-tag">Step 3 &middot; Office Hub</span><h3>Price &amp; approve</h3><p>The front desk sets the markup, gets the customer&rsquo;s approval and notifies the tech with one click.</p></article>
+          <article class="card"><span class="card-tag">Step 4 &middot; Tech App</span><h3>Repair &amp; return</h3><p>The crew finishes the work, adds after photos and notes, passes the readiness gate and sends the job back.</p></article>
+          <article class="card"><span class="card-tag">Step 5 &middot; Office Hub</span><h3>Invoice &amp; archive</h3><p>Print or send the invoice, mark it paid, and the whole job record, photos and shift hours included, is archived in the Backup Vault.</p></article>
+          <article class="card wf-flow-cta"><span class="card-tag">Your Data, Your PC</span><h3>No cloud lock-in</h3><p>One-click JSON backups and CSV payroll exports are ready whenever you or your accountant need them.</p><a class="btn btn-secondary btn-compact card-btn" href="#demo">Try it live &rarr;</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Packages &middot; One-Time, In CAD</span>
+            <h2>Pay once, own the system</h2>
+            <p>Cloud shop platforms often bill independent garages thousands of dollars every year and lock your history behind an active subscription. WrenchFlow is a one-time local-first license with unlimited mechanics on your shop Wi-Fi.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">Limited to the first 2&ndash;3 shops</span>
+            <h3>Founding Shop Deal</h3>
+            <div class="price-val">$1,500&ndash;$1,950</div>
+            <p>Full custom-branded Office Hub and Tech App plus installation, in exchange for real-world feedback and a shop reference.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Most popular</span>
+            <h3>Standard Shop Suite</h3>
+            <div class="price-val">$2,500&ndash;$3,500</div>
+            <p>Turnkey setup for 1&ndash;6 bay garages: your logo and colours, starting invoice number, local tax rules, unlimited employee devices, the Backup Vault and 30 days of onboarding support.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Larger or specialty shops</span>
+            <h3>Custom / Fleet Edition</h3>
+            <div class="price-val">$4,500+</div>
+            <p>Custom workflow modules, specialized accounting exports or multi-bay hardware configuration.</p>
+          </article>
+        </div>
+        <div class="grid-3 wf-extras">
+          <article class="card">
+            <span class="card-tag">Optional Care Plan</span>
+            <h3>$99&ndash;$149 / month</h3>
+            <p>Or $990 per year. Your license never expires. The plan covers new feature releases, Windows and Android compatibility updates, priority support, new inspection checklists and remote backup checkups.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Optional Add-Ons</span>
+            <ul class="feature-list">
+              <li>Seasonal Tire Storage Module (+$400)</li>
+              <li>On-Site Setup &amp; Device Pairing (+$300&ndash;$500)</li>
+              <li>Custom QuickBooks Export Layout (+$350)</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-tag">Next Step</span>
+            <h3>Want it for your shop?</h3>
+            <p>Tell us about your bays and crew. We will confirm scope and a written quote.</p>
+            <a class="btn btn-primary btn-compact card-btn" href="/?ask=wrenchflow#quote">Ask About WrenchFlow</a>
+          </article>
+        </div>
+        <p class="help-text wf-fine">All pricing is in CAD and subject to applicable taxes. Custom quotes are available for multi-location shops. The full details are in the <a href="./WrenchFlow-Client-Pitch-Guide.pdf" download>pitch guide (PDF)</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>HEX Digital Labs</strong> &middot; Custom Business Apps &middot; Moncton, New Brunswick</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#packages">Packages</a>
+        <a href="/#book">Book a Call</a>
+        <a href="/?ask=wrenchflow#quote">Get a Quote</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" aria-label="Quick mobile actions">
+    <a class="btn btn-primary btn-compact" href="#demo">Live Demo</a>
+    <a class="btn btn-secondary btn-compact" href="/?ask=wrenchflow#quote">Get a Quote</a>
+  </div>
+
+  <script src="./wrenchflow.js"></script>
+</body>
+</html>
