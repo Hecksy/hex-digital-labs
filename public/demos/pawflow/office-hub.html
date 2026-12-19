@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>PawFlow Office Hub v1.2.0 Polished</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --surface: #131a22;
+    --surface2: #1b2430;
+    --border: #273445;
+    --text: #f3f6f9;
+    --muted: #94a3b8;
+    --accent: #14b8a6;
+    --accent-fg: #042f2e;
+    --accent-rgb: 20,184,166;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --purple: #a855f7;
+    --radius: 14px;
+    --shadow: 0 10px 30px rgba(0,0,0,0.45);
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --shadow: 0 8px 24px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.45; min-height: 100vh; overflow-x: hidden;
+  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .hidden { display: none !important; }
+
+  /* PIN GATE & WIZARD */
+  .overlay-screen {
+    position: fixed; inset: 0; z-index: 900; background: var(--bg);
+    display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .gate-card {
+    width: 100%; margin: auto; max-width: 460px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
+  }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 12px; background: var(--accent); color: var(--accent-fg);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; flex-shrink: 0;
+  }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 16px 0; }
+  .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border); transition: all .15s; }
+  .pin-dot.filled { background: var(--accent); border-color: var(--accent); transform: scale(1.1); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+  .pin-key {
+    height: 52px; border-radius: 12px; background: var(--surface2);
+    border: 1px solid var(--border); font-size: 20px; font-weight: 800;
+  }
+  .pin-key:active { background: var(--accent); color: var(--accent-fg); }
+  .demo-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 10px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--border); margin-top: 7px; font-size: 13px;
+  }
+  .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .color-pick { width: 34px; height: 30px; padding: 0; border: 1px solid var(--border); border-radius: 8px; background: none; cursor: pointer; }
+  .mk-line { font-size: 12px; font-weight: 700; color: var(--green); margin-top: 2px; }
+  .rc-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 10px 0; }
+  .rc-photos figure { margin: 0; }
+  .rc-photos img { width: 100%; height: 84px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; display: block; }
+  .rc-photos figcaption { font-size: 11px; opacity: .8; margin-top: 2px; }
+  .swatch {
+    width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; cursor: pointer;
+  }
+  .swatch.active { border-color: var(--text); transform: scale(1.1); }
+
+  /* HEADER & STATUS STRIP */
+  .app-shell { max-width: 1280px; margin: 0 auto; padding-bottom: 64px; }
+  .top-header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .header-main { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 16px; flex-wrap: wrap; }
+  .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .shop-title-wrap { min-width: 0; }
+  .shop-title { font-size: 17px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .header-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+  .header-cta-row { display: none; padding: 0 16px 10px; }
+  .status-strip {
+    height: 28px; padding: 0 16px; background: var(--surface2); border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted);
+  }
+  .strip-btn {
+    font-size: 11px; font-weight: 700; color: var(--text); background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .strip-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+  /* NAV */
+  .nav-bar {
+    display: flex; gap: 8px; padding: 10px 16px; overflow-x: auto; scrollbar-width: none;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    white-space: nowrap; background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+  }
+  .nav-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* BUTTONS & BADGES */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; transition: transform .08s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-secondary { background: var(--surface2); border: 1px solid var(--border); color: var(--text); }
+  .btn-green { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.45); color: #34d399; }
+  .btn-danger { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.4); color: #f87171; }
+  [data-theme="light"] .btn-green { color: #047857; }
+  [data-theme="light"] .btn-danger { color: #b91c1c; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--surface2);
+    border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+    border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
+  }
+  .badge-accent { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.38); }
+  .badge-amber { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.38); }
+  .badge-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.38); }
+  .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.38); }
+  .badge-red { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.42); }
+  .badge-muted { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+  /* MAIN & CARDS */
+  .main { padding: 16px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .kpi-val { font-size: 24px; font-weight: 900; margin-top: 4px; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 16px 0 10px; }
+  .section-title { font-size: 17px; font-weight: 800; }
+  .section-sub { font-size: 12px; color: var(--muted); }
+  .search-bar {
+    width: 100%; max-width: 340px; padding: 8px 12px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border); font-size: 13px; outline: none;
+  }
+  .search-bar:focus { border-color: var(--accent); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .ticket-id { font-weight: 900; color: var(--accent); font-size: 14px; }
+  .pet-title { font-size: 16px; font-weight: 900; }
+  .meta-line { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .note-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin: 9px 0; font-size: 13px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .crew-pill { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); }
+  .crew-pill.lead { border-color: var(--accent); color: var(--accent); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; text-transform: uppercase; color: var(--muted); background: var(--surface2); }
+  tr:last-child td { border-bottom: none; }
+
+  /* MODALS & FORMS */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 14px;
+  }
+  .modal {
+    width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-title { font-size: 18px; font-weight: 800; }
+  .field { margin-bottom: 11px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  .input, select.input, textarea.input {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    background: var(--surface2); border: 1px solid var(--border); font-size: 14px; outline: none;
+  }
+  .input:focus { border-color: var(--accent); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .seg-btn {
+    flex: 1; min-width: 60px; padding: 8px 6px; border-radius: 9px; font-size: 12px; font-weight: 700;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .seg-btn.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  /* WARNING & TOAST */
+  .lock-warning {
+    position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 800;
+    background: #7c2d12; color: #ffedd5; border: 1px solid #f97316; border-radius: 12px;
+    padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; max-width: 94vw;
+  }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 850;
+    background: var(--surface2); border: 1px solid var(--accent); color: var(--text);
+    padding: 10px 16px; border-radius: 12px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; max-width: 92vw;
+  }
+
+  @media (max-width: 768px) {
+    .desktop-cta { display: none !important; }
+    .header-cta-row { display: block; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi-val { font-size: 20px; }
+    .row-2 { grid-template-columns: 1fr; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: fixed; inset: 0; background: #fff; color: #000; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lockWarning" class="lock-warning hidden">
+  <span id="lockWarningText">Session locking in 10s...</span>
+  <button class="btn btn-sm btn-primary" onclick="resetInactivity()">Stay Logged In</button>
+  <button class="btn btn-sm btn-secondary" onclick="lockSession(false)">Lock Now</button>
+</div>
+
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- FIRST-LAUNCH SETUP WIZARD / DEMO EXPLAINER -->
+<div id="wizardScreen" class="overlay-screen hidden">
+  <div class="gate-card" style="max-width:520px;" id="wizardCard"></div>
+</div>
+
+<!-- PIN LOGIN GATE -->
+<div id="pinGate" class="overlay-screen hidden">
+  <div class="gate-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div class="brand-mark">PF</div>
+      <div>
+        <div style="font-size:19px;font-weight:900;" id="gateShopName">Cedar Creek Paws</div>
+        <div style="font-size:12px;color:var(--muted);">PawFlow Office Hub · Role-Based Access</div>
+      </div>
+    </div>
+    <div id="autoLockBadge" class="badge badge-amber hidden" style="margin-bottom:10px;">Locked due to inactivity</div>
+    <div style="font-size:13px;color:var(--muted);text-align:center;">Enter your 4-digit PIN to unlock the Front Desk</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;">
+      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick Demo Logins</div>
+      <div id="demoPinList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="app-shell hidden">
+  <header class="top-header">
+    <div class="header-main">
+      <div class="header-left">
+        <div class="brand-mark" style="width:38px;height:38px;font-size:16px;">PF</div>
+        <div class="shop-title-wrap">
+          <div class="shop-title" id="hdrShopName">Cedar Creek Paws</div>
+          <div class="user-sub">
+            <span id="hdrRoleBadge" class="badge badge-accent">OWNER</span>
+            <span id="hdrUserName">Maya L. · Salon Owner</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-primary desktop-cta" onclick="openCheckinModal()">+ Pet Check-In &amp; Assign</button>
+        <button class="btn btn-secondary btn-sm" onclick="openSessionModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">☀</button>
+        <button id="ownerSettingsBtn" class="icon-btn" onclick="openSettingsModal()" title="Owner Settings">⚙</button>
+      </div>
+    </div>
+    <div class="header-cta-row">
+      <button class="btn btn-primary" style="width:100%;" onclick="openCheckinModal()">+ Pet Check-In &amp; Assign</button>
+    </div>
+    <div class="status-strip">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span class="dot dot-green"></span>
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FRONT-DESK-PC · Live Sync</span>
+        <button class="strip-btn" onclick="openQrModal()">📱 Pair Device (QR)</button>
+      </div>
+      <button class="strip-btn" onclick="openSessionModal()">
+        <span id="stripTimer">Auto-lock 5:00</span> ▾
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="navBar"></nav>
+  <main class="main" id="mainView"></main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+<div id="printArea" class="hidden"></div>
+
+<script>
+const STORAGE_KEY = "pawflow_office_hub_v110";
+const SYNC_CHANNEL = "pawflow_sync";
+let bc = null;
+try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
+
+const REGIONS = {
+  CA: { label: "Canada (CAD · 15% HST)", currency: "$", taxLabel: "HST/GST", taxRate: 0.15 },
+  US: { label: "United States (USD · 8% Tax)", currency: "$", taxLabel: "Sales Tax", taxRate: 0.08 },
+  UK: { label: "United Kingdom (GBP · 20% VAT)", currency: "£", taxLabel: "VAT", taxRate: 0.20 },
+  AU: { label: "Australia (AUD · 10% GST)", currency: "$", taxLabel: "GST", taxRate: 0.10 },
+  EU: { label: "European Union (EUR · 19% VAT)", currency: "€", taxLabel: "VAT", taxRate: 0.19 }
+};
+const ACCENTS = ["#14b8a6", "#f59e0b", "#3b82f6", "#ec4899", "#8b5cf6", "#10b981"];
+
+function makeSampleSvg(label, color) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#131a22"/><rect x="12" y="12" width="296" height="176" rx="14" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-width="2"/><circle cx="160" cy="84" r="32" fill="none" stroke="${color}" stroke-width="5"/><text x="160" y="156" fill="#f3f6f9" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+function createInitialState() {
+  return {
+    setupDone: false,
+    settings: {
+      shopName: "Cedar Creek Paws",
+      region: "CA",
+      currency: "$",
+      taxLabel: "HST/GST",
+      taxRate: 0.15,
+      accent: "#14b8a6",
+      nextTicketNum: 2045,
+      autoLockSec: 300,
+      theme: "dark",
+      pairCode: "482-910",
+      localUrl: "http://192.168.1.50:4849/staff"
+    },
+    stations: [
+      "Table 1 - Full Groom",
+      "Table 2 - Styling & Scissor",
+      "Tub 1 - Hydro-Bath",
+      "Daycare Run A (Small Dogs)",
+      "Daycare Run B (Large Dogs)"
+    ],
+    users: [
+      { id: "owner-1", name: "Maya L.", roleTitle: "Salon Owner", role: "owner", pin: "0000", payType: "owner", rate: 0, clockedHrs: 0, salesTotal: 0, tips: 0 },
+      { id: "staff-1", name: "Chloe R.", roleTitle: "Lead Groomer", role: "employee", pin: "1111", payType: "commission", rate: 50, clockedHrs: 32.0, salesTotal: 1840, tips: 215 },
+      { id: "staff-2", name: "Sam T.", roleTitle: "Bather & Prep", role: "employee", pin: "2222", payType: "hourly", rate: 21, clockedHrs: 30.5, salesTotal: 620, tips: 85 },
+      { id: "staff-3", name: "Riley M.", roleTitle: "Front Desk / Daycare", role: "employee", pin: "3333", payType: "hourly", rate: 20, clockedHrs: 28.0, salesTotal: 0, tips: 35 },
+      { id: "staff-4", name: "Taylor K.", roleTitle: "Daycare Lead", role: "employee", pin: "4444", payType: "hourly", rate: 22, clockedHrs: 31.0, salesTotal: 410, tips: 45 }
+    ],
+    families: [
+      { id: "fam-1", owner: "Hannah Brooks", phone: "555-0131", petName: "Milo", breed: "Golden Doodle (52 lbs)", vaccines: "Verified", flags: ["Oatmeal Shampoo Only"], notes: "Puppy cut 1/2 inch, loves belly rubs, hates high-velocity dryer near ears.", nextDue: "2027-02-02" },
+      { id: "fam-2", owner: "Derek Chen", phone: "555-0184", petName: "Bella", breed: "French Bulldog (24 lbs)", vaccines: "Expiring Soon", flags: ["Sensitive Skin", "Vaccines Expiring"], notes: "Full Daycare + Nail Grind. Wrinkle wipe required.", nextDue: "2027-01-15" },
+      { id: "fam-3", owner: "Claire Patel", phone: "555-0155", petName: "Cooper", breed: "Australian Shepherd (46 lbs)", vaccines: "Verified", flags: ["Escape Artist"], notes: "De-shed blowout + sanitary trim. Double-check kennel latch.", nextDue: "2027-02-12" },
+      { id: "fam-4", owner: "Trevor Walsh", phone: "555-0192", petName: "Luna", breed: "Shih Tzu (13 lbs)", vaccines: "Verified", flags: ["Senior Pet", "Bite Risk (Nails)"], notes: "Teddy bear face, short body. Needs extra table breaks.", nextDue: "2027-01-28" }
+    ],
+    tickets: [
+      {
+        id: "PF-2041", famId: "fam-1", owner: "Hannah Brooks", phone: "555-0131",
+        petName: "Milo", breed: "Golden Doodle", service: "Full Groom & De-Mat", basePrice: 95,
+        station: "Table 1 - Full Groom", status: "In Progress",
+        vaccines: "Verified", flags: ["Oatmeal Shampoo Only"], waiverSigned: true, waiverTime: "09:05 AM",
+        feedingNote: "", coatNotes: "1/2 inch puppy cut, round teddy head, keep tail fluffy.",
+        team: [{ staffId: "staff-1", name: "Chloe R.", sharePct: 70, lead: true }, { staffId: "staff-2", name: "Sam T.", sharePct: 30, lead: false }],
+        addons: [{ name: "Blueberry Facial", shopCost: 2.5, retailPrice: 15 }],
+        tip: 0, checklistSummary: "5/8 Done", photosCount: 3, behaviorRating: "Sweetheart"
+      },
+      {
+        id: "PF-2042", famId: "fam-2", owner: "Derek Chen", phone: "555-0184",
+        petName: "Bella", breed: "French Bulldog", service: "Full-Day Daycare + Nail Grind", basePrice: 52,
+        station: "Daycare Run A (Small Dogs)", status: "In Progress",
+        vaccines: "Expiring Soon", flags: ["Sensitive Skin", "Vaccines Expiring"], waiverSigned: false, waiverTime: "",
+        feedingNote: "12:00 PM — 1/2 cup kibble + 1 allergy chew", coatNotes: "Wipe facial folds after lunch.",
+        team: [{ staffId: "staff-4", name: "Taylor K.", sharePct: 100, lead: true }],
+        addons: [], tip: 0, checklistSummary: "3/8 Done", photosCount: 1, behaviorRating: "Playful"
+      },
+      {
+        id: "PF-2043", famId: "fam-3", owner: "Claire Patel", phone: "555-0155",
+        petName: "Cooper", breed: "Australian Shepherd", service: "De-Shed Spa & Blowout", basePrice: 82,
+        station: "Tub 1 - Hydro-Bath", status: "Ready for Pickup",
+        vaccines: "Verified", flags: ["Escape Artist"], waiverSigned: false, waiverTime: "",
+        feedingNote: "", coatNotes: "Heavy undercoat around haunches. Trim feathering.",
+        team: [{ staffId: "staff-1", name: "Chloe R.", sharePct: 60, lead: true }, { staffId: "staff-2", name: "Sam T.", sharePct: 40, lead: false }],
+        addons: [{ name: "Paw Balm Treatment", shopCost: 2, retailPrice: 12 }],
+        tip: 15, checklistSummary: "8/8 Done", photosCount: 4, behaviorRating: "Energetic & Friendly",
+        photos: [
+          { type: "before", caption: "Before - Heavy Undercoat", src: makeSampleSvg("Before Groom", "#f59e0b") },
+          { type: "after", caption: "After - Fresh Blowout", src: makeSampleSvg("Fresh Blowout", "#14b8a6") }
+        ]
+      },
+      {
+        id: "PF-2044", famId: "fam-4", owner: "Trevor Walsh", phone: "555-0192",
+        petName: "Luna", breed: "Shih Tzu", service: "Senior Comfort Groom", basePrice: 78,
+        station: "Table 2 - Styling & Scissor", status: "In Progress",
+        vaccines: "Verified", flags: ["Senior Pet", "Bite Risk (Nails)"], waiverSigned: true, waiverTime: "09:40 AM",
+        feedingNote: "", coatNotes: "Short 5F body, gentle drying, slow nail clip.",
+        team: [{ staffId: "staff-1", name: "Chloe R.", sharePct: 100, lead: true }],
+        addons: [], tip: 0, checklistSummary: "2/8 Done", photosCount: 0, behaviorRating: "Calm"
+      }
+    ],
+    approvals: [
+      {
+        id: "ADD-301", ticketId: "PF-2041", petName: "Milo", staffName: "Chloe R.",
+        item: "Heavy De-Matting Behind Ears (20 min)", note: "Tight felt mats behind both ears; needs extra conditioning & brush-out.",
+        shopCost: 4, retailPrice: 25, status: "Pending"
+      }
+    ],
+    inventory: [
+      { sku: "SHP-101", name: "Oatmeal Soothing Shampoo (1 Gal)", shopCost: 28, retailPrice: 54, stock: 3 },
+      { sku: "CND-204", name: "De-Matting Silk Spray (16oz)", shopCost: 11, retailPrice: 26, stock: 2 },
+      { sku: "TRT-305", name: "Freeze-Dried Salmon Treats", shopCost: 6.5, retailPrice: 16, stock: 14 },
+      { sku: "BAL-410", name: "Organic Nose & Paw Balm", shopCost: 5, retailPrice: 18, stock: 9 },
+      { sku: "COL-512", name: "Lavender Grooming Mist", shopCost: 9, retailPrice: 22, stock: 4 }
+    ],
+    devices: [
+      { id: "dev-1", name: "Tub Room Android Tablet", staff: "Sam T.", lastSync: "1m ago", packets: 18, status: "Online" },
+      { id: "dev-2", name: "Chloe's Android Phone", staff: "Chloe R.", lastSync: "3m ago", packets: 12, status: "Online" },
+      { id: "dev-3", name: "Daycare iPhone (Safari PWA)", staff: "Taylor K.", lastSync: "6m ago", packets: 7, status: "Online" }
+    ],
+    auditLog: [
+      { time: "09:02 AM", text: "FRONT-DESK-PC local backup snapshot verified (1.8 MB)" },
+      { time: "09:05 AM", text: "Milo checked in with Matting Waiver signed" },
+      { time: "09:44 AM", text: "Cooper marked Ready for Pickup with 4 Before/After photos" }
+    ]
+  };
+}
+
+let state = loadState();
+let currentUser = null;
+let activeTab = "dashboard";
+let searchQuery = "";
+let pinBuffer = "";
+let idleLeft = state.settings.autoLockSec;
+let idleInterval = null;
+let undoStack = null;
+let toastTimeout = null;
+let wizStep = 0;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  return createInitialState();
+}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {} }
+function fmtMoney(n) { return state.settings.currency + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
+function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+function addAudit(text) { state.auditLog.unshift({ time: nowStr(), text }); if (state.auditLog.length > 30) state.auditLog.pop(); }
+function showToast(msg, undoFn) {
+  document.getElementById("toastMsg").textContent = msg;
+  undoStack = undoFn || null;
+  document.getElementById("toastUndoBtn").classList.toggle("hidden", !undoFn);
+  const el = document.getElementById("toast");
+  el.classList.remove("hidden");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => { el.classList.add("hidden"); undoStack = null; }, 5000);
+}
+function runUndo() { if (undoStack) { undoStack(); undoStack = null; } document.getElementById("toast").classList.add("hidden"); }
+
+function calcTicketTotals(t) {
+  const addonsRetail = (t.addons || []).reduce((s, a) => s + Number(a.retailPrice || 0), 0);
+  const addonsCost = (t.addons || []).reduce((s, a) => s + Number(a.shopCost || 0), 0);
+  const subtotal = Number(t.basePrice || 0) + addonsRetail;
+  const tax = subtotal * state.settings.taxRate;
+  const tip = Number(t.tip || 0);
+  const total = subtotal + tax + tip;
+  const profit = subtotal - addonsCost;
+  return { subtotal, addonsRetail, addonsCost, tax, tip, total, profit };
+}
+
+/* LIVE SYNC */
+function broadcast(type, payload) {
+  if (!bc) return;
+  try { bc.postMessage({ source: "office", type, payload, ts: Date.now() }); } catch(e) {}
+}
+/* Push brand (accent colour + salon name) and the staff roster/PINs to paired Staff Apps. */
+function broadcastBrand() {
+  broadcast("BRAND", {
+    accent: cleanAccent(state.settings.accent),
+    shopName: state.settings.shopName || "",
+    staff: state.users.filter(u => u.role === "employee").map(u => ({ id: u.id, name: u.name, role: u.roleTitle, pin: u.pin }))
+  });
+}
+if (bc) {
+  bc.onmessage = (ev) => {
+    const msg = ev.data || {};
+    if (msg.source !== "staff") return;
+    if (msg.type === "BRAND_REQUEST") {
+      broadcastBrand();
+    } else if (msg.type === "ADDON_REQUEST") {
+      const p = msg.payload;
+      state.approvals.unshift({
+        id: "ADD-" + Math.floor(310 + Math.random()*600),
+        ticketId: /^PF-\d+$/.test(String(p.ticketId)) ? p.ticketId : "PF-0", petName: clean(p.petName, 40), staffName: clean(p.staffName, 40),
+        item: clean(p.item, 80), note: clean(p.note, 160) || "Requested from grooming floor",
+        shopCost: 4, retailPrice: Number(p.estPrice || 20), status: "Pending"
+      });
+      addAudit(`Live Add-On Request from ${p.staffName} for ${p.petName}: ${p.item}`);
+      saveState(); renderApp();
+      showToast(`Live Add-On Request: ${p.item} (${p.petName})`);
+    } else if (msg.type === "PET_READY") {
+      const p = msg.payload;
+      const t = state.tickets.find(x => x.id === p.ticketId);
+      if (t) {
+        t.status = "Ready for Pickup";
+        t.checklistSummary = p.checklistSummary || "8/8 Done";
+        t.photosCount = p.photosCount ?? t.photosCount;
+        if (Array.isArray(p.photos)) {
+          t.photos = p.photos.slice(0, 6)
+            .filter(ph => ph && typeof ph.src === "string" && /^data:image\/(jpeg|png|webp|gif|svg\+xml)/.test(ph.src) && ph.src.length < 400000)
+            .map(ph => ({ type: ph.type === "after" ? "after" : "before", caption: clean(ph.caption, 40), src: ph.src }));
+          t.photosCount = t.photos.length || t.photosCount;
+        }
+      }
+      addAudit(`${p.staffName} marked ${p.petName} (${p.ticketId}) Ready for Pickup`);
+      saveState(); renderApp();
+      showToast(`${p.petName} is Ready for Pickup! Photos & report synced.`);
+    } else if (msg.type === "SHIFT_CLOCK") {
+      addAudit(`${msg.payload.staffName} ${msg.payload.action} via Staff App`);
+      saveState(); renderApp();
+      showToast(`${msg.payload.staffName} ${msg.payload.action}`);
+    }
+  };
+}
+
+/* FIRST-LAUNCH SETUP WIZARD */
+function openWizard(step = 0) {
+  wizStep = step;
+  document.getElementById("pinGate").classList.add("hidden");
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("wizardScreen").classList.remove("hidden");
+  renderWizardStep();
+}
+function renderWizardStep() {
+  const box = document.getElementById("wizardCard");
+  if (wizStep === 0) {
+    box.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+        <div class="brand-mark">PF</div>
+        <div>
+          <div style="font-size:20px;font-weight:900;">Welcome to PawFlow Studio</div>
+          <div style="font-size:12px;color:var(--muted);">First-Launch Salon Setup &amp; Live Demo</div>
+        </div>
+      </div>
+      <div class="note-box" style="line-height:1.6;">
+        When a real grooming salon or doggy daycare installs <strong>PawFlow Office Hub (.exe)</strong>, this 60-second wizard configures their salon branding, tax rate, starting ticket #, grooming tables/runs, and staff pay models—100% locally with zero monthly cloud fees.
+      </div>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px;">
+        <button class="btn btn-primary" onclick="wizStep=1;renderWizardStep()">Test-Drive Setup Wizard →</button>
+        <button class="btn btn-secondary" onclick="finishWizard()">Jump Straight Into Demo (PIN: 0000)</button>
+      </div>
+    `;
+  } else if (wizStep === 1) {
+    box.innerHTML = `
+      <div class="badge badge-accent" style="margin-bottom:8px;">Step 1 of 3 · Salon Identity</div>
+      <div style="font-size:19px;font-weight:900;margin-bottom:12px;">Studio Name, Region &amp; Branding</div>
+      <div class="field"><label>Salon / Daycare Name</label><input id="wName" class="input" value="${esc(state.settings.shopName)}"></div>
+      <div class="row-2">
+        <div class="field"><label>Region &amp; Tax Preset</label>
+          <select id="wRegion" class="input">
+            ${Object.entries(REGIONS).map(([k,v]) => `<option value="${k}" ${state.settings.region===k?'selected':''}>${v.label}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field"><label>Starting Ticket / Receipt #</label><input id="wTicket" class="input" type="number" value="${state.settings.nextTicketNum}"></div>
+      </div>
+      <div class="field"><label>Accent Color</label>
+        <div class="swatch-row">
+          ${ACCENTS.map(c => `<div class="swatch ${state.settings.accent===c?'active':''}" style="background:${c};" onclick="setAccent('${c}');renderWizardStep()"></div>`).join("")}
+          <input type="color" class="color-pick" title="Custom colour" value="${cleanAccent(state.settings.accent)}" onchange="setAccent(this.value);renderWizardStep()">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px;">
+        <button class="btn btn-secondary" onclick="wizStep=0;renderWizardStep()">← Back</button>
+        <button class="btn btn-primary" onclick="saveWiz1()">Next: Stations &amp; Runs →</button>
+      </div>
+    `;
+  } else if (wizStep === 2) {
+    box.innerHTML = `
+      <div class="badge badge-accent" style="margin-bottom:8px;">Step 2 of 3 · Floor Layout</div>
+      <div style="font-size:19px;font-weight:900;margin-bottom:10px;">Grooming Tables, Tubs &amp; Daycare Runs</div>
+      <div style="margin-bottom:10px;">
+        ${state.stations.map((s, i) => `
+          <div class="demo-row"><span>${esc(s)}</span><button class="btn btn-sm btn-danger" onclick="state.stations.splice(${i},1);renderWizardStep()">Remove</button></div>
+        `).join("")}
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input id="wNewStation" class="input" placeholder="e.g. Table 3 - Cat Grooming">
+        <button class="btn btn-secondary" onclick="addWizStation()">+ Add</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <button class="btn btn-secondary" onclick="wizStep=1;renderWizardStep()">← Back</button>
+        <button class="btn btn-primary" onclick="wizStep=3;renderWizardStep()">Next: Staff &amp; Pay →</button>
+      </div>
+    `;
+  } else if (wizStep === 3) {
+    box.innerHTML = `
+      <div class="badge badge-accent" style="margin-bottom:8px;">Step 3 of 3 &middot; Team &amp; Pay Models</div>
+      <div style="font-size:19px;font-weight:900;margin-bottom:4px;">Staff PINs (Hourly or Commission %)</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Edit names, 4-digit PINs and pay models. Changes sync to every paired Staff App.</div>
+      <div style="max-height:300px;overflow-y:auto;margin-bottom:12px;">
+        ${state.users.map(u => `
+          <div class="demo-row" style="display:block;">
+            <div class="row-2">
+              <div class="field" style="margin-bottom:6px;"><label>Name</label><input class="input" value="${esc(u.name)}" onchange="wizSetUser('${u.id}','name',this.value)"></div>
+              <div class="field" style="margin-bottom:6px;"><label>Role title</label><input class="input" value="${esc(u.roleTitle)}" onchange="wizSetUser('${u.id}','roleTitle',this.value)"></div>
+            </div>
+            <div class="row-2">
+              <div class="field" style="margin-bottom:6px;"><label>PIN</label><input class="input" inputmode="numeric" maxlength="4" value="${esc(u.pin)}" onchange="wizSetUser('${u.id}','pin',this.value)"></div>
+              ${u.role === 'owner' ? `<div class="field" style="margin-bottom:6px;"><label>Account</label><div class="badge badge-accent" style="margin-top:6px;">Owner &middot; full access</div></div>` : `
+              <div class="field" style="margin-bottom:6px;"><label>Pay model &amp; rate</label>
+                <div style="display:flex;gap:6px;">
+                  <select class="input" onchange="wizSetUser('${u.id}','payType',this.value)"><option value="hourly" ${u.payType==='hourly'?'selected':''}>Hourly</option><option value="commission" ${u.payType==='commission'?'selected':''}>Commission %</option></select>
+                  <input class="input" type="number" min="0" step="0.5" style="width:84px;" value="${u.rate}" title="${u.payType==='commission'?'Commission %':'Hourly rate'}" onchange="wizSetUser('${u.id}','rate',this.value)">
+                </div>
+              </div>`}
+            </div>
+            ${u.role === 'owner' ? '' : `<button class="btn btn-sm btn-danger" onclick="wizRemoveStaff('${u.id}')">Remove</button>`}
+          </div>
+        `).join("")}
+      </div>
+      <button class="btn btn-secondary btn-sm" style="margin-bottom:12px;" onclick="wizAddStaff()">+ Add Staff Member</button>
+      <div style="display:flex;justify-content:space-between;">
+        <button class="btn btn-secondary" onclick="wizStep=2;renderWizardStep()">&larr; Back</button>
+        <button class="btn btn-primary" onclick="finishWizard()">${currentUser ? 'Save &amp; Return &check;' : 'Launch PawFlow Office Hub &check;'}</button>
+      </div>
+    `;
+  }
+}
+function wizSetUser(id, f, v) {
+  const u = state.users.find(x => x.id === id); if (!u) return;
+  if (f === "pin") {
+    v = String(v).trim();
+    if (!/^\d{4}$/.test(v) || state.users.some(x => x.id !== id && x.pin === v)) { showToast("PIN must be 4 digits and unique"); renderWizardStep(); return; }
+    u.pin = v;
+  } else if (f === "rate") {
+    u.rate = Math.min(u.payType === "commission" ? 100 : 500, Math.max(0, Number(v) || 0));
+  } else if (f === "payType") {
+    u.payType = v === "commission" ? "commission" : "hourly";
+    u.rate = u.payType === "commission" ? 50 : 20;
+  } else if (f === "name" || f === "roleTitle") {
+    v = clean(v, 30); if (v) u[f] = v;
+  }
+  saveState(); renderWizardStep();
+}
+function wizAddStaff() {
+  let pin = 5555; while (state.users.some(x => x.pin === String(pin))) pin++;
+  state.users.push({ id: "staff-" + Date.now(), name: "New Staff", roleTitle: "Groomer", role: "employee", pin: String(pin), payType: "hourly", rate: 20, clockedHrs: 0, salesTotal: 0, tips: 0 });
+  saveState(); renderWizardStep();
+}
+function wizRemoveStaff(id) {
+  if (state.users.filter(u => u.role === "employee").length <= 1) { showToast("Keep at least one staff member"); return; }
+  state.users = state.users.filter(x => x.id !== id); saveState(); renderWizardStep();
+}
+function saveWiz1() {
+  state.settings.shopName = clean(document.getElementById("wName").value, 40) || "Cedar Creek Paws";
+  const rk = document.getElementById("wRegion").value;
+  const r = REGIONS[rk] || REGIONS.CA;
+  state.settings.region = rk; state.settings.currency = r.currency; state.settings.taxLabel = r.taxLabel; state.settings.taxRate = r.taxRate;
+  state.settings.nextTicketNum = Number(document.getElementById("wTicket").value) || 2045;
+  saveState(); wizStep = 2; renderWizardStep();
+}
+function addWizStation() {
+  const v = clean(document.getElementById("wNewStation").value, 40);
+  if (v) { state.stations.push(v); saveState(); renderWizardStep(); }
+}
+function finishWizard() {
+  state.setupDone = true; saveState();
+  document.getElementById("wizardScreen").classList.add("hidden");
+  broadcastBrand();
+  if (currentUser) {
+    document.getElementById("appShell").classList.remove("hidden");
+    renderApp();
+  } else {
+    document.getElementById("pinGate").classList.remove("hidden");
+    renderPinGate();
+  }
+}
+
+/* THEME & ACCENT */
+const DEFAULT_ACCENT = "#14b8a6";
+function cleanAccent(v) { return (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : DEFAULT_ACCENT; }
+function accentTextColor(hex) {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.6 ? "#0b0f14" : "#ffffff";
+}
+function applyAccent(hex) {
+  const c = cleanAccent(hex), root = document.documentElement.style, n = parseInt(c.slice(1), 16);
+  root.setProperty("--accent", c);
+  root.setProperty("--accent-fg", accentTextColor(c));
+  root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
+}
+function setAccent(hex) {
+  state.settings.accent = cleanAccent(hex);
+  applyAccent(state.settings.accent);
+  saveState(); broadcastBrand();
+}
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", state.settings.theme || "dark");
+  applyAccent(state.settings.accent);
+}
+function toggleTheme() { state.settings.theme = state.settings.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); }
+
+/* PIN GATE */
+function renderPinGate() {
+  document.getElementById("gateShopName").textContent = state.settings.shopName;
+  document.getElementById("demoPinList").innerHTML = state.users.map(u => `
+    <div class="demo-row">
+      <div>
+        <strong>${esc(u.name)}</strong> <span style="color:var(--muted);">(${esc(u.roleTitle)})</span>
+        <div style="font-size:11px;color:var(--muted);">PIN: <strong>${esc(u.pin)}</strong> · ${u.role==='owner'?'Full Financials & Vault':'Check-In & Personal Pay Only'}</div>
+      </div>
+      <button class="btn btn-sm btn-primary" onclick="loginWithPin('${u.pin}')">Login</button>
+    </div>
+  `).join("");
+  updatePinDots();
+}
+function updatePinDots() { document.querySelectorAll("#pinDots .pin-dot").forEach((d,i) => d.classList.toggle("filled", i < pinBuffer.length)); }
+function pinPress(d) { if (pinBuffer.length >= 4) return; pinBuffer += d; updatePinDots(); if (pinBuffer.length === 4) loginWithPin(pinBuffer); }
+function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
+function pinBack() { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
+function loginWithPin(pin) {
+  const user = state.users.find(u => u.pin === pin);
+  if (!user) { document.getElementById("pinError").textContent = "Invalid PIN. Try 0000 (Owner) or 1111 (Staff)."; pinBuffer=""; updatePinDots(); return; }
+  currentUser = user; pinBuffer = ""; activeTab = "dashboard";
+  document.getElementById("pinGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  addAudit(`${user.name} (${user.role.toUpperCase()}) unlocked Office Hub`);
+  saveState(); startIdleTimer(); renderApp();
+}
+
+/* AUTO-LOCK */
+function startIdleTimer() {
+  clearInterval(idleInterval);
+  idleLeft = state.settings.autoLockSec;
+  updateTimerUI();
+  idleInterval = setInterval(() => {
+    if (!currentUser || state.settings.autoLockSec <= 0) return;
+    idleLeft--; updateTimerUI();
+    const w = document.getElementById("lockWarning");
+    if (idleLeft > 0 && idleLeft <= 10) {
+      w.classList.remove("hidden");
+      document.getElementById("lockWarningText").textContent = `Session locking in ${idleLeft}s...`;
+    } else { w.classList.add("hidden"); }
+    if (idleLeft <= 0) lockSession(true);
+  }, 1000);
+}
+function resetInactivity() { if (!currentUser) return; idleLeft = state.settings.autoLockSec; document.getElementById("lockWarning").classList.add("hidden"); updateTimerUI(); }
+["click","keydown","touchstart"].forEach(ev => document.addEventListener(ev, resetInactivity, { passive: true }));
+function updateTimerUI() {
+  const el = document.getElementById("stripTimer");
+  if (!el) return;
+  if (state.settings.autoLockSec <= 0) { el.textContent = "Auto-lock Off"; return; }
+  el.textContent = `Auto-lock ${Math.floor(idleLeft/60)}:${String(idleLeft%60).padStart(2,"0")}`;
+}
+function lockSession(dueToIdle) {
+  clearInterval(idleInterval);
+  document.getElementById("lockWarning").classList.add("hidden");
+  closeModal();
+  if (currentUser && !dueToIdle) addAudit(`${currentUser.name} locked Office Hub`);
+  currentUser = null; saveState();
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("pinGate").classList.remove("hidden");
+  document.getElementById("autoLockBadge").classList.toggle("hidden", !dueToIdle);
+  renderPinGate();
+}
+
+/* RENDER APP */
+function renderApp() {
+  if (!currentUser) return;
+  const isOwner = currentUser.role === "owner";
+  document.getElementById("hdrShopName").textContent = state.settings.shopName;
+  const rb = document.getElementById("hdrRoleBadge");
+  rb.textContent = isOwner ? "OWNER" : "EMPLOYEE";
+  rb.className = "badge " + (isOwner ? "badge-accent" : "badge-blue");
+  document.getElementById("hdrUserName").textContent = `${currentUser.name} · ${currentUser.roleTitle}`;
+  document.getElementById("ownerSettingsBtn").classList.toggle("hidden", !isOwner);
+
+  const pendingAddons = state.approvals.filter(a => a.status === "Pending").length;
+  const readyCount = state.tickets.filter(t => t.status === "Ready for Pickup").length;
+  const lowStock = state.inventory.filter(i => i.stock < 5).length;
+
+  const tabs = [
+    { id: "dashboard", label: "Floor & Check-In" },
+    { id: "approvals", label: `Add-Ons & Pickups (${pendingAddons + readyCount})` },
+    { id: "families", label: "Pets & Families" },
+    { id: "retail", label: isOwner ? `Retail & Supplies (${lowStock} Low)` : "Retail Catalog" },
+    { id: "payroll", label: isOwner ? "Team & Payroll" : "My Pay & Tips" }
+  ];
+  if (isOwner) tabs.push({ id: "backup", label: "Backup Vault" });
+  if (!tabs.some(t => t.id === activeTab)) activeTab = "dashboard";
+
+  document.getElementById("navBar").innerHTML = tabs.map(t => `<button class="nav-pill ${t.id===activeTab?'active':''}" onclick="activeTab='${t.id}';renderApp()">${t.label}</button>`).join("");
+
+  const main = document.getElementById("mainView");
+  if (activeTab === "dashboard") main.innerHTML = renderDashboard(isOwner);
+  else if (activeTab === "approvals") main.innerHTML = renderApprovals(isOwner);
+  else if (activeTab === "families") main.innerHTML = renderFamilies();
+  else if (activeTab === "retail") main.innerHTML = renderRetail(isOwner);
+  else if (activeTab === "payroll") main.innerHTML = renderPayroll(isOwner);
+  else if (activeTab === "backup" && isOwner) main.innerHTML = renderBackup();
+}
+
+function flagClass(f) {
+  const l = f.toLowerCase();
+  if (l.includes("bite") || l.includes("escape") || l.includes("expir")) return "badge-red";
+  return "badge-amber";
+}
+
+/* 1. DASHBOARD */
+function renderDashboard(isOwner) {
+  const active = state.tickets.filter(t => t.status !== "Picked Up");
+  const pendingAdd = state.approvals.filter(a => a.status === "Pending").length;
+  let rev = 0, profit = 0, tips = 0;
+  state.tickets.forEach(t => { const c = calcTicketTotals(t); rev += c.subtotal; profit += c.profit; tips += c.tip; });
+  const margin = rev > 0 ? Math.round((profit / rev) * 100) : 0;
+  const myPets = active.filter(t => (t.team || []).some(m => m.staffId === currentUser.id)).length;
+
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = state.tickets.filter(t => !q || `${esc(t.petName)} ${esc(t.owner)} ${esc(t.breed)} ${t.id} ${esc(t.phone)}`.toLowerCase().includes(q));
+
+  const kpis = isOwner ? `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Today's Revenue</div><div class="kpi-val" style="color:var(--accent);">${fmtMoney(rev)}</div><div class="kpi-sub">${active.length} pets on floor</div></div>
+      <div class="kpi-card"><div class="kpi-label">Gross Margin</div><div class="kpi-val" style="color:var(--green);">${margin}%</div><div class="kpi-sub">Tips Logged: ${fmtMoney(tips)}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Add-Ons</div><div class="kpi-val" style="color:${pendingAdd?'var(--red)':'var(--green)'};">${pendingAdd}</div><div class="kpi-sub">Waiting on front desk</div></div>
+      <div class="kpi-card"><div class="kpi-label">Ready for Pickup</div><div class="kpi-val" style="color:var(--blue);">${state.tickets.filter(t=>t.status==='Ready for Pickup').length}</div><div class="kpi-sub">Report cards ready</div></div>
+    </div>
+  ` : `
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-label">Pets on Floor</div><div class="kpi-val" style="color:var(--accent);">${active.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Open Stations</div><div class="kpi-val" style="color:var(--green);">${Math.max(0, state.stations.length - new Set(active.map(t=>t.station)).size)} / ${state.stations.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pending Add-Ons</div><div class="kpi-val" style="color:${pendingAdd?'var(--red)':'var(--green)'};">${pendingAdd}</div></div>
+      <div class="kpi-card"><div class="kpi-label">My Assigned Pets</div><div class="kpi-val" style="color:var(--blue);">${myPets}</div></div>
+    </div>
+  `;
+
+  return `
+    ${kpis}
+    <div class="section-head">
+      <div>
+        <div class="section-title">Live Salon &amp; Daycare Floor</div>
+        <div class="section-sub">Multi-staff assignments synced live with PawFlow Staff App.</div>
+      </div>
+      <input class="search-bar" placeholder="Search pet, family, breed, phone..." value="${searchQuery}" oninput="searchQuery=this.value;renderApp()">
+    </div>
+    <div class="card-grid">
+      ${filtered.map(t => {
+        const c = calcTicketTotals(t);
+        const stCls = t.status === "Ready for Pickup" ? "badge-green" : t.status === "Picked Up" ? "badge-muted" : "badge-accent";
+        return `
+          <div class="card">
+            <div class="top-row">
+              <div><span class="ticket-id">${t.id}</span> <span class="badge ${stCls}">${t.status}</span></div>
+              <strong style="color:var(--accent);">${fmtMoney(c.total)}</strong>
+            </div>
+            <div class="pet-title">${esc(t.petName)} <span style="font-weight:500;font-size:13px;color:var(--muted);">(${esc(t.breed)})</span></div>
+            <div class="meta-line">${esc(t.owner)} · ${esc(t.station)} · Vaccines: <strong>${esc(t.vaccines)}</strong>${t.waiverSigned ? ` · Waiver ✓${t.waiverTime ? ' ' + esc(t.waiverTime) : ''}` : ''}</div>
+            <div class="chip-row">
+              ${(t.flags || []).map(f => `<span class="badge ${flagClass(f)}">⚠ ${esc(f)}</span>`).join("")}
+              ${t.feedingNote ? `<span class="badge badge-blue">🍽 ${esc(t.feedingNote)}</span>` : ""}
+            </div>
+            <div class="note-box"><strong>${esc(t.service)}:</strong> ${esc(t.coatNotes)}</div>
+            <div class="chip-row">
+              ${(t.team || []).map(m => `<span class="crew-pill ${m.lead?'lead':''}">${esc(m.name)}${m.lead?' (Lead)':''} · ${m.sharePct}%</span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-secondary btn-sm" onclick="openEditTeamModal('${t.id}')">+ Edit Team</button>
+              <button class="btn btn-secondary btn-sm" onclick="openReportCardModal('${t.id}')">Pup Report Card</button>
+              <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${t.id}')">Receipt</button>
+              ${t.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="simStaffReady('${t.id}')">Sim Staff Ready</button>` : ""}
+              ${t.status === "Ready for Pickup" ? `<button class="btn btn-green btn-sm" onclick="openCheckoutModal('${t.id}')">Checkout &amp; Rebook ✓</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+/* 2. APPROVALS & PICKUPS */
+function renderApprovals(isOwner) {
+  const pending = state.approvals.filter(a => a.status === "Pending");
+  const ready = state.tickets.filter(t => t.status === "Ready for Pickup");
+  return `
+    <div class="section-head">
+      <div><div class="section-title">Floor Add-On Requests</div><div class="section-sub">De-matting, flea baths, and extra treatments sent from the Staff App.</div></div>
+    </div>
+    ${pending.length === 0 ? `<div class="card" style="color:var(--muted);">No pending add-on requests from the floor.</div>` : pending.map(a => `
+      <div class="card">
+        <div class="top-row">
+          <div><span class="ticket-id">${a.ticketId}</span> <span class="badge badge-red">Needs Front Desk OK</span></div>
+          <span style="font-size:12px;color:var(--muted);">From ${esc(a.staffName)}</span>
+        </div>
+        <div class="pet-title">${esc(a.petName)} — ${esc(a.item)}</div>
+        <div class="meta-line">"${esc(a.note)}"</div>
+        <div class="row-2" style="margin-top:10px;">
+          ${isOwner ? `<div class="field"><label>Supply Cost (${state.settings.currency})</label><input id="cost-${a.id}" class="input" type="number" min="0" step="0.5" value="${a.shopCost}" oninput="liveMarkup('${a.id}')" onchange="updApp('${a.id}','shopCost',this.value)"></div>` : ""}
+          <div class="field"><label>Customer Price (${state.settings.currency})</label><input id="price-${a.id}" class="input" type="number" min="0" step="0.5" value="${a.retailPrice}" oninput="liveMarkup('${a.id}')" onchange="updApp('${a.id}','retailPrice',this.value)"></div>
+        </div>
+        ${isOwner ? `<div class="mk-line" id="mk-${a.id}">${markupText(a.shopCost, a.retailPrice)}</div>` : ""}
+        <div class="card-actions">
+          <button class="btn btn-primary btn-sm" onclick="approveAddon('${a.id}')">Approve &amp; Notify Groomer ✓</button>
+          <button class="btn btn-danger btn-sm" onclick="declineAddon('${a.id}')">Decline</button>
+        </div>
+      </div>
+    `).join("")}
+
+    <div class="section-head" style="margin-top:22px;">
+      <div><div class="section-title">Ready for Pickup</div><div class="section-sub">Send Pickup SMS, print Pup Report Card, and log tips + rebooking.</div></div>
+    </div>
+    ${ready.length === 0 ? `<div class="card" style="color:var(--muted);">No pets waiting for pickup right now.</div>` : ready.map(t => `
+      <div class="card">
+        <div class="top-row">
+          <div><span class="ticket-id">${t.id}</span> <span class="badge badge-green">Ready for Pickup</span></div>
+          <strong>${fmtMoney(calcTicketTotals(t).total)}</strong>
+        </div>
+        <div class="pet-title">${esc(t.petName)} (${esc(t.breed)}) — ${esc(t.owner)}</div>
+        <div class="meta-line">Checklist: ${esc(t.checklistSummary)} · ${t.photosCount} Photos · Behavior: ${esc(t.behaviorRating)}</div>
+        <div class="card-actions">
+          <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${t.id}')">Copy Pickup SMS</button>
+          <button class="btn btn-secondary btn-sm" onclick="openReportCardModal('${t.id}')">Pup Report Card</button>
+          <button class="btn btn-green btn-sm" onclick="openCheckoutModal('${t.id}')">Checkout &amp; Rebook ✓</button>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+/* 3. FAMILIES CRM */
+function renderFamilies() {
+  const q = searchQuery.trim().toLowerCase();
+  const list = state.families.filter(f => !q || `${esc(f.petName)} ${esc(f.owner)} ${esc(f.breed)} ${esc(f.phone)}`.toLowerCase().includes(q));
+  return `
+    <div class="section-head">
+      <div><div class="section-title">Pets &amp; Families CRM</div><div class="section-sub">Vaccination status, allergy/behavior flags, coat notes, and rebooking reminders.</div></div>
+      <input class="search-bar" placeholder="Search pets or owners..." value="${searchQuery}" oninput="searchQuery=this.value;renderApp()">
+    </div>
+    <div class="card-grid">
+      ${list.map(f => `
+        <div class="card">
+          <div class="top-row">
+            <div class="pet-title">${esc(f.petName)} <span style="font-size:13px;font-weight:500;color:var(--muted);">(${esc(f.breed)})</span></div>
+            <span class="badge ${f.vaccines==='Verified'?'badge-green':'badge-red'}">Vaccines: ${esc(f.vaccines)}</span>
+          </div>
+          <div class="meta-line">${esc(f.owner)} · ${esc(f.phone)} · Next Groom Due: <strong>${f.nextDue}</strong></div>
+          <div class="chip-row">${(f.flags||[]).map(fl => `<span class="badge ${flagClass(fl)}">⚠ ${esc(fl)}</span>`).join("")}</div>
+          <div class="note-box">${esc(f.notes)}</div>
+          <div class="card-actions">
+            <button class="btn btn-primary btn-sm" onclick="openCheckinModal('${f.id}')">Check In →</button>
+            <button class="btn btn-secondary btn-sm" onclick="openEditFamilyModal('${f.id}')">Edit Profile</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${f.id}')">Reminder SMS</button>
+          </div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+/* 4. RETAIL & SUPPLIES */
+function renderRetail(isOwner) {
+  const lowItems = state.inventory.filter(i => i.stock < 5);
+  return `
+    <div class="section-head">
+      <div><div class="section-title">${isOwner ? "Retail & Grooming Supplies" : "Retail Price Catalog"}</div><div class="section-sub">${isOwner ? "Automatic low-stock alerts (< 5 units) with 1-tap restock list." : "Customer-facing retail pricing (wholesale costs hidden)."}</div></div>
+      ${isOwner && lowItems.length ? `<button class="btn btn-primary btn-sm" onclick="copyRestockList()">Copy Restock List (${lowItems.length})</button>` : ""}
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>SKU</th><th>Product</th><th>Stock</th>${isOwner?"<th>Wholesale</th>":""}<th>Retail</th>${isOwner?"<th>Margin</th>":""}</tr></thead>
+        <tbody>
+          ${state.inventory.map(i => `
+            <tr>
+              <td><strong>${i.sku}</strong></td>
+              <td>${esc(i.name)}</td>
+              <td>${i.stock < 5 ? `<span class="badge badge-red">Low: ${i.stock}</span>` : i.stock}</td>
+              ${isOwner ? `<td>${fmtMoney(i.shopCost)}</td>` : ""}
+              <td><strong>${fmtMoney(i.retailPrice)}</strong></td>
+              ${isOwner ? `<td style="color:var(--green);font-weight:700;">+${fmtMoney(i.retailPrice - i.shopCost)}</td>` : ""}
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* 5. PAYROLL (HOURLY + COMMISSION + TIPS) */
+function renderPayroll(isOwner) {
+  const list = isOwner ? state.users.filter(u => u.role === "employee") : state.users.filter(u => u.id === currentUser.id);
+  return `
+    <div class="section-head">
+      <div><div class="section-title">${isOwner ? "Team Commission, Hourly & Tips Payroll" : "My Pay & Tips"}</div><div class="section-sub">${isOwner ? "Supports both Hourly and Commission % groomers plus automatic tip splits." : "Your personal earnings & tips (other staff hidden)."}</div></div>
+      ${isOwner ? `<button class="btn btn-primary btn-sm" onclick="exportPayrollCsv()">Export Payroll CSV</button>` : ""}
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Staff Member</th><th>Model</th><th>Hours / Sales</th><th>Base Pay</th><th>Tips</th><th>Total Pay</th></tr></thead>
+        <tbody>
+          ${list.map(u => {
+            const base = u.payType === "commission" ? u.salesTotal * (u.rate / 100) : u.clockedHrs * u.rate;
+            const total = base + u.tips;
+            return `
+              <tr>
+                <td><strong>${esc(u.name)}</strong><div style="font-size:11px;color:var(--muted);">${esc(u.roleTitle)}</div></td>
+                <td><span class="badge ${u.payType==='commission'?'badge-accent':'badge-blue'}">${u.payType==='commission'? u.rate+'% Comm' : fmtMoney(u.rate)+'/hr'}</span></td>
+                <td>${u.payType==='commission' ? fmtMoney(u.salesTotal)+' grooms' : u.clockedHrs.toFixed(1)+'h clocked'}</td>
+                <td>${fmtMoney(base)}</td>
+                <td style="color:var(--green);font-weight:700;">+${fmtMoney(u.tips)}</td>
+                <td><strong>${fmtMoney(total)}</strong></td>
+              </tr>
+            `;
+          }).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+/* 6. BACKUP VAULT */
+function renderBackup() {
+  return `
+    <div class="section-head">
+      <div><div class="section-title">Master PC Backup Vault (FRONT-DESK-PC)</div><div class="section-sub">All employee Android phones, tablets, and iPhones sync locally over shop Wi-Fi.</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="openQrModal()">Show Wi-Fi Pairing QR</button>
+        <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">Export JSON Snapshot</button>
+      </div>
+    </div>
+    <div class="card-grid">
+      ${state.devices.map(d => `
+        <div class="card">
+          <div class="top-row"><div class="pet-title">${esc(d.name)}</div><span class="badge badge-green">${d.status}</span></div>
+          <div class="meta-line">Assigned: ${d.staff} · Last Backup: <strong>${d.lastSync}</strong></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">${d.packets} incremental packets saved to <code>Documents/PawFlow/Backups/</code></div>
+        </div>
+      `).join("")}
+    </div>
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px;">Live Sync &amp; Security Audit Log</div>
+      ${state.auditLog.slice(0,10).map(a => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span style="color:var(--accent);font-weight:700;min-width:66px;">${esc(a.time)}</span><span>${esc(a.text)}</span></div>`).join("")}
+    </div>
+  `;
+}
+
+/* ACTIONS */
+function markupText(cost, price) {
+  cost = Number(cost) || 0; price = Number(price) || 0;
+  const profit = price - cost;
+  const markup = cost > 0 ? Math.round((profit / cost) * 100) + "%" : "n/a";
+  const margin = price > 0 ? Math.round((profit / price) * 100) + "%" : "0%";
+  return `Profit ${profit < 0 ? "-" : "+"}${fmtMoney(Math.abs(profit))} \u00b7 Markup ${markup} \u00b7 Margin ${margin}`;
+}
+function liveMarkup(id) {
+  const c = document.getElementById("cost-" + id), p = document.getElementById("price-" + id), el = document.getElementById("mk-" + id);
+  if (c && p && el) el.textContent = markupText(c.value, p.value);
+}
+function updApp(id, f, v) { const a = state.approvals.find(x => x.id === id); if (a) { a[f] = Number(v)||0; saveState(); renderApp(); } }
+function approveAddon(id) {
+  const a = state.approvals.find(x => x.id === id); if (!a) return;
+  a.status = "Approved";
+  const t = state.tickets.find(x => x.id === a.ticketId);
+  if (t) t.addons.push({ name: a.item, shopCost: a.shopCost, retailPrice: a.retailPrice });
+  addAudit(`${currentUser.name} approved "${a.item}" for ${a.petName}`);
+  broadcast("ADDON_APPROVED", { ticketId: a.ticketId, item: a.item });
+  saveState(); renderApp(); showToast(`Approved "${a.item}" & notified Staff App!`);
+}
+function declineAddon(id) {
+  const a = state.approvals.find(x => x.id === id); if (!a) return;
+  a.status = "Declined";
+  broadcast("ADDON_DECLINED", { ticketId: a.ticketId, item: a.item });
+  saveState(); renderApp();
+  showToast(`Declined "${a.item}"`, () => { a.status = "Pending"; saveState(); renderApp(); });
+}
+function simStaffReady(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const prev = t.status;
+  t.status = "Ready for Pickup"; t.checklistSummary = "8/8 Done"; t.photosCount = Math.max(t.photosCount, 4);
+  addAudit(`Simulated Staff Ready for ${t.petName} (${t.id})`);
+  saveState(); renderApp();
+  showToast(`${t.petName} is Ready for Pickup!`, () => { t.status = prev; saveState(); renderApp(); });
+}
+function copyText(txt, msg) { navigator.clipboard?.writeText(txt).catch(()=>{}); showToast(msg || "Copied!"); }
+function copyPickupSms(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  copyText(`Hi ${t.owner}! ${t.petName} is fresh, fluffy, and ready for pickup at ${state.settings.shopName}! Total: ${fmtMoney(calcTicketTotals(t).total)}.`, "Pickup SMS copied!");
+}
+function copyReminderSms(id) {
+  const f = state.families.find(x => x.id === id); if (!f) return;
+  copyText(`Hi ${f.owner}, ${f.petName} is due for a spa visit at ${state.settings.shopName}! Reply to grab a table.`, "Reminder SMS copied!");
+}
+function copyReportText(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  copyText(`\u{1F43E} ${t.petName} Report Card from ${state.settings.shopName}: Behavior: ${t.behaviorRating}. Service: ${t.service}. Notes: ${t.coatNotes}`, "Report Card text copied!");
+}
+function copyRestockList() {
+  const lines = state.inventory.filter(i => i.stock < 5).map(i => `- ${esc(i.name)} (${i.sku}) — Only ${i.stock} left`);
+  copyText("PawFlow Restock List:\n" + lines.join("\n"), "Restock list copied!");
+}
+function exportPayrollCsv() {
+  const rows = [["Staff","Role","Pay Model","Rate","Hours","Sales","Tips","Total Pay"]];
+  state.users.filter(u => u.role === "employee").forEach(u => {
+    const base = u.payType === "commission" ? u.salesTotal*(u.rate/100) : u.clockedHrs*u.rate;
+    rows.push([u.name, u.roleTitle, u.payType, u.rate, u.clockedHrs, u.salesTotal, u.tips, (base+u.tips).toFixed(2)]);
+  });
+  downloadFile("pawflow-payroll.csv", rows.map(r=>r.join(",")).join("\n"), "text/csv");
+  showToast("Payroll CSV downloaded!");
+}
+function exportJsonBackup() { downloadFile("pawflow-office-backup.json", JSON.stringify(state, null, 2), "application/json"); showToast("Backup JSON exported!"); }
+function downloadFile(name, content, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; a.click(); }
+
+/* MODALS */
+function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.remove("hidden"); }
+function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
+
+function openQrModal() {
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">Pair Employee Phone / Tablet</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div style="text-align:center;">
+      <svg width="164" height="164" viewBox="0 0 100 100" style="background:#fff;padding:10px;border-radius:12px;">
+        <rect x="6" y="6" width="26" height="26" fill="#0b0f14"/><rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="15" y="15" width="8" height="8" fill="#0b0f14"/>
+        <rect x="68" y="6" width="26" height="26" fill="#0b0f14"/><rect x="73" y="11" width="16" height="16" fill="#fff"/><rect x="77" y="15" width="8" height="8" fill="#0b0f14"/>
+        <rect x="6" y="68" width="26" height="26" fill="#0b0f14"/><rect x="11" y="73" width="16" height="16" fill="#fff"/><rect x="15" y="77" width="8" height="8" fill="#0b0f14"/>
+        <rect x="40" y="12" width="8" height="8" fill="#0b0f14"/><rect x="52" y="20" width="8" height="8" fill="#0b0f14"/><rect x="40" y="40" width="20" height="20" fill="${state.settings.accent}"/>
+        <rect x="68" y="46" width="10" height="10" fill="#0b0f14"/><rect x="42" y="70" width="12" height="12" fill="#0b0f14"/><rect x="72" y="72" width="16" height="16" fill="#0b0f14"/>
+      </svg>
+      <div style="font-size:18px;font-weight:900;margin-top:10px;letter-spacing:0.08em;color:var(--accent);">CODE: ${state.settings.pairCode}</div>
+      <div style="font-size:13px;font-weight:700;margin-top:4px;">${state.settings.localUrl}</div>
+      <button class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="copyText('${state.settings.localUrl}','Local Wi-Fi URL copied!')">Copy Local Wi-Fi Link</button>
+    </div>
+    <div class="note-box" style="margin-top:14px;font-size:12px;line-height:1.6;">
+      <strong>Android Phones &amp; Tablets (.apk):</strong> Open PawFlow Staff App → Tap <em>Pair</em> → Scan QR or enter code.<br>
+      <strong>iPhone / iPad (iOS Fallback):</strong> Scan QR with Camera → Open in Safari → Tap <em>Share → Add to Home Screen</em>. Runs 100% on local salon Wi-Fi with zero cloud fees.
+    </div>
+  `);
+}
+
+function openSessionModal() {
+  const opts = [{l:"30s (Demo)",s:30},{l:"2m",s:120},{l:"5m",s:300},{l:"15m",s:900},{l:"Off",s:0}];
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Session &amp; Lock Out</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="note-box"><strong>${currentUser.name}</strong> · ${currentUser.roleTitle} (${currentUser.role.toUpperCase()})</div>
+    <div class="field"><label>Auto-Lock Inactivity Timeout</label>
+      <div class="seg-bar">${opts.map(o => `<button class="seg-btn ${state.settings.autoLockSec===o.s?'active':''}" onclick="state.settings.autoLockSec=${o.s};saveState();startIdleTimer();openSessionModal()">${o.l}</button>`).join("")}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+      <button class="btn btn-primary" onclick="lockSession(false)">Lock Screen Now</button>
+      <button class="btn btn-secondary" onclick="lockSession(false)">Switch User / PIN</button>
+      <button class="btn btn-danger" onclick="addAudit('${currentUser.name} signed out');lockSession(false)">Sign Out &amp; End Session</button>
+    </div>
+  `);
+}
+
+function openCheckinModal(preFamId) {
+  const staff = state.users.filter(u => u.role === "employee");
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Pet Check-In &amp; Floor Dispatch</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Pet / Family</label>
+      <select id="ciFam" class="input" onchange="document.getElementById('ciNewWrap').classList.toggle('hidden',this.value!=='__new__')">
+        ${state.families.map(f => `<option value="${f.id}" ${f.id===preFamId?'selected':''}>${esc(f.petName)} (${esc(f.breed)}) — ${esc(f.owner)}</option>`).join("")}
+        <option value="__new__">+ New Pet &amp; Family</option>
+      </select>
+    </div>
+    <div id="ciNewWrap" class="hidden">
+      <div class="row-2">
+        <div class="field"><label>Pet Name</label><input id="ciPet" class="input" placeholder="e.g. Daisy"></div>
+        <div class="field"><label>Breed &amp; Weight</label><input id="ciBreed" class="input" placeholder="Corgi (26 lbs)"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Owner Name</label><input id="ciOwner" class="input" placeholder="Alex Morgan"></div>
+        <div class="field"><label>Phone</label><input id="ciPhone" class="input" placeholder="555-0190"></div>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Service Package</label><input id="ciSvc" class="input" value="Full Groom & Spa"></div>
+      <div class="field"><label>Base Price (${state.settings.currency})</label><input id="ciPrice" class="input" type="number" value="85"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Station / Daycare Run</label><select id="ciStation" class="input">${state.stations.map(s=>`<option>${esc(s)}</option>`).join("")}</select></div>
+      <div class="field"><label>Vaccines Status</label><select id="ciVax" class="input"><option>Verified</option><option>Expiring Soon</option></select></div>
+    </div>
+    <div class="field"><label>Daycare Feeding / Medication Timer (Optional)</label><input id="ciFeed" class="input" placeholder="e.g. 12:30 PM — 1 cup kibble + hip chew"></div>
+    <div class="field"><label>Coat / Grooming Notes</label><textarea id="ciNotes" class="input" rows="2" placeholder="Cut length, shampoo preference..."></textarea></div>
+    <div class="field">
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+        <input type="checkbox" id="ciWaiver"> <strong>Matting / Senior Pet Waiver Signed by Owner</strong>
+      </label>
+    </div>
+    <div class="field"><label>Assign Staff Team (Revenue &amp; tips split evenly)</label>
+      <div style="display:flex;flex-wrap:wrap;gap:7px;">
+        ${staff.map((s,i) => `<label style="display:inline-flex;align-items:center;gap:5px;padding:6px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;"><input type="checkbox" class="ciStaff" value="${s.id}" data-name="${esc(s.name)}" ${i===0?'checked':''}> ${esc(s.name)}</label>`).join("")}
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;" onclick="submitCheckin()">Check In &amp; Send to Floor →</button>
+  `);
+}
+function submitCheckin() {
+  let famId = document.getElementById("ciFam").value;
+  let fam = state.families.find(f => f.id === famId);
+  if (!fam) {
+    fam = {
+      id: "fam-" + Date.now(),
+      owner: clean(document.getElementById("ciOwner").value, 40) || "Walk-In Owner",
+      phone: clean(document.getElementById("ciPhone").value, 20) || "555-0100",
+      petName: clean(document.getElementById("ciPet").value, 40) || "Daisy",
+      breed: clean(document.getElementById("ciBreed").value, 50) || "Mixed Breed",
+      vaccines: document.getElementById("ciVax").value,
+      flags: [], notes: clean(document.getElementById("ciNotes").value, 200) || "Standard groom",
+      nextDue: "2027-03-01"
+    };
+    state.families.unshift(fam);
+  }
+  const chks = [...document.querySelectorAll(".ciStaff:checked")];
+  const chosen = chks.length ? chks : [{ value: "staff-1", dataset: { name: "Chloe R." } }];
+  const pct = Math.round(100 / chosen.length);
+  const team = chosen.map((c,i) => ({ staffId: c.value, name: c.dataset.name, sharePct: pct, lead: i===0 }));
+  const waiver = document.getElementById("ciWaiver").checked;
+  const ticket = {
+    id: "PF-" + state.settings.nextTicketNum++,
+    famId: fam.id, owner: fam.owner, phone: fam.phone, petName: fam.petName, breed: fam.breed,
+    service: clean(document.getElementById("ciSvc").value, 60) || "Full Groom",
+    basePrice: Number(document.getElementById("ciPrice").value) || 80,
+    station: document.getElementById("ciStation").value, status: "In Progress",
+    vaccines: document.getElementById("ciVax").value,
+    flags: [...(fam.flags || [])],
+    waiverSigned: waiver, waiverTime: waiver ? nowStr() : "",
+    feedingNote: clean(document.getElementById("ciFeed").value, 120),
+    coatNotes: clean(document.getElementById("ciNotes").value, 200) || fam.notes,
+    team, addons: [], tip: 0, checklistSummary: "0/8 Done", photosCount: 0, behaviorRating: "Good"
+  };
+  state.tickets.unshift(ticket);
+  addAudit(`${currentUser.name} checked in ${ticket.petName} (${ticket.id}) → ${ticket.station}`);
+  broadcast("NEW_CHECKIN", ticket);
+  saveState(); closeModal(); renderApp();
+  showToast(`Checked in ${ticket.petName} & synced to Staff App!`, () => {
+    state.tickets = state.tickets.filter(x => x.id !== ticket.id); saveState(); renderApp();
+  });
+}
+
+function openEditTeamModal(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const staff = state.users.filter(u => u.role === "employee");
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Edit Team Split — ${esc(t.petName)}</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    ${staff.map(s => {
+      const ex = (t.team || []).find(m => m.staffId === s.id);
+      return `<div class="demo-row"><label style="display:flex;align-items:center;gap:8px;font-weight:700;"><input type="checkbox" class="etChk" value="${s.id}" data-name="${esc(s.name)}" ${ex?'checked':''}> ${esc(s.name)}</label><input type="number" class="input etPct" data-id="${s.id}" value="${ex?ex.sharePct:50}" style="width:82px;">%</div>`;
+    }).join("")}
+    <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="saveTeam('${t.id}')">Save &amp; Sync Team</button>
+  `);
+}
+function saveTeam(id) {
+  const t = state.tickets.find(x => x.id === id);
+  const chks = [...document.querySelectorAll(".etChk:checked")];
+  if (!chks.length) return;
+  t.team = chks.map((c,i) => ({ staffId: c.value, name: c.dataset.name, sharePct: Number(document.querySelector(`.etPct[data-id="${c.value}"]`).value)||50, lead: i===0 }));
+  broadcast("TEAM_UPDATED", { ticketId: t.id, team: t.team });
+  saveState(); closeModal(); renderApp(); showToast(`Team updated & synced for ${t.petName}`);
+}
+
+function openEditFamilyModal(id) {
+  const f = state.families.find(x => x.id === id); if (!f) return;
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Edit Profile — ${esc(f.petName)}</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="row-2">
+      <div class="field"><label>Pet Name</label><input id="efPet" class="input" value="${esc(f.petName)}"></div>
+      <div class="field"><label>Breed</label><input id="efBreed" class="input" value="${esc(f.breed)}"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Vaccines</label><select id="efVax" class="input"><option ${f.vaccines==='Verified'?'selected':''}>Verified</option><option ${f.vaccines==='Expiring Soon'?'selected':''}>Expiring Soon</option></select></div>
+      <div class="field"><label>Next Due Date</label><input id="efDue" class="input" value="${f.nextDue}"></div>
+    </div>
+    <div class="field"><label>Safety / Allergy Flags (comma separated)</label><input id="efFlags" class="input" value="${esc((f.flags||[]).join(', '))}"></div>
+    <div class="field"><label>Coat &amp; Care Notes</label><textarea id="efNotes" class="input" rows="2">${esc(f.notes)}</textarea></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="saveFamily('${f.id}')">Save Pet Profile</button>
+  `);
+}
+function saveFamily(id) {
+  const f = state.families.find(x => x.id === id);
+  f.petName = clean(document.getElementById("efPet").value, 40) || f.petName;
+  f.breed = clean(document.getElementById("efBreed").value, 50) || f.breed;
+  f.vaccines = document.getElementById("efVax").value;
+  f.nextDue = clean(document.getElementById("efDue").value, 12) || f.nextDue;
+  f.flags = document.getElementById("efFlags").value.split(",").map(s=>clean(s, 30)).filter(Boolean).slice(0, 8);
+  f.notes = clean(document.getElementById("efNotes").value, 300);
+  saveState(); closeModal(); renderApp(); showToast(`Updated ${f.petName}'s profile!`);
+}
+
+function openCheckoutModal(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const c = calcTicketTotals(t);
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Checkout &amp; Rebook — ${esc(t.petName)}</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="note-box">
+      Service &amp; Add-Ons: <strong>${fmtMoney(c.subtotal)}</strong> · ${state.settings.taxLabel}: <strong>${fmtMoney(c.tax)}</strong><br>
+      Team Split: ${(t.team||[]).map(m => `${esc(m.name)} (${m.sharePct}%)`).join(" + ")}
+    </div>
+    <div class="field"><label>Add Tip (${state.settings.currency}) — Splits automatically across assigned staff</label><input id="coTip" class="input" type="number" value="${t.tip || 15}"></div>
+    <div class="field"><label>1-Tap Rebooking Cycle (Auto-updates CRM &amp; copies confirmation SMS)</label>
+      <div class="seg-bar">
+        <button class="seg-btn active" id="rb6" onclick="setRebook(6)">+6 Weeks</button>
+        <button class="seg-btn" id="rb8" onclick="setRebook(8)">+8 Weeks</button>
+        <button class="seg-btn" id="rb0" onclick="setRebook(0)">Skip</button>
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="completeCheckout('${t.id}')">Complete Payment &amp; Close Ticket ✓</button>
+  `);
+  window._rebookWks = 6;
+}
+function setRebook(wks) {
+  window._rebookWks = wks;
+  [6,8,0].forEach(n => document.getElementById("rb"+n)?.classList.toggle("active", n===wks));
+}
+function completeCheckout(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const tip = Number(document.getElementById("coTip").value) || 0;
+  t.tip = tip; t.status = "Picked Up";
+  const c = calcTicketTotals(t);
+  (t.team || []).forEach(m => {
+    const u = state.users.find(x => x.id === m.staffId);
+    if (u) { u.salesTotal += c.subtotal * (m.sharePct/100); u.tips += tip * (m.sharePct/100); }
+  });
+  let rebookMsg = "";
+  if (window._rebookWks > 0) {
+    const d = new Date(Date.now() + window._rebookWks * 7 * 86400000).toISOString().slice(0,10);
+    const fam = state.families.find(f => f.id === t.famId);
+    if (fam) fam.nextDue = d;
+    rebookMsg = ` · Rebooked for ${d}`;
+    copyText(`Thanks ${t.owner}! ${t.petName} is booked for their next spa visit on ${d} at ${state.settings.shopName}.`, `Paid & closed! Rebook SMS copied (${d}).`);
+  } else {
+    showToast(`${t.petName} checked out & tips split!`);
+  }
+  addAudit(`${currentUser.name} closed ${t.id} (${fmtMoney(c.total)} incl. ${fmtMoney(tip)} tip)${rebookMsg}`);
+  broadcast("TICKET_CLOSED", { ticketId: t.id });
+  saveState(); closeModal(); renderApp();
+}
+
+function openReportCardModal(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const html = `
+    <div style="border-bottom:2px solid #cbd5e1;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;">
+      <div><div style="font-size:20px;font-weight:900;">${esc(state.settings.shopName)}</div><div style="font-size:12px;opacity:.75;">Digital Pup Report Card</div></div>
+      <div style="text-align:right;font-size:12px;"><strong>${t.id}</strong><br>${new Date().toLocaleDateString()}</div>
+    </div>
+    <div style="font-size:16px;font-weight:900;margin-bottom:6px;">🐾 ${esc(t.petName)} (${esc(t.breed)})</div>
+    <div style="font-size:13px;line-height:1.8;margin-bottom:12px;">
+      <strong>Service:</strong> ${esc(t.service)}<br>
+      <strong>Grooming Team:</strong> ${esc((t.team||[]).map(m=>m.name).join(", "))}<br>
+      <strong>Behavior Today:</strong> ⭐ ${esc(t.behaviorRating)}<br>
+      <strong>Checklist:</strong> ${esc(t.checklistSummary)} · <strong>Photos Attached:</strong> ${t.photosCount}<br>
+      <strong>Coat &amp; Skin Notes:</strong> ${esc(t.coatNotes)}
+    </div>
+    ${(t.photos || []).length ? `<div class="rc-photos">${t.photos.map(ph => `<figure><img src="${ph.src}" alt="${esc(ph.caption)}"><figcaption>${ph.type === 'after' ? 'After' : 'Before'}: ${esc(ph.caption)}</figcaption></figure>`).join("")}</div>` : ""}
+    <div style="font-size:12px;padding:10px;border:1px solid #94a3b8;border-radius:8px;">
+      Thank you for trusting <strong>${esc(state.settings.shopName)}</strong> with ${esc(t.petName)}! Recommended next visit: 6–8 weeks.
+    </div>
+  `;
+  document.getElementById("printArea").innerHTML = html;
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Pup Report Card — ${esc(t.petName)}</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="note-box">${html}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="copyReportText('${t.id}')">Copy Text</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  `);
+}
+
+function openReceiptModal(id) {
+  const t = state.tickets.find(x => x.id === id); if (!t) return;
+  const c = calcTicketTotals(t);
+  const html = `
+    <div style="border-bottom:2px solid #cbd5e1;padding-bottom:10px;margin-bottom:12px;display:flex;justify-content:space-between;">
+      <div><div style="font-size:19px;font-weight:900;">${esc(state.settings.shopName)}</div><div style="font-size:12px;opacity:.75;">Customer Receipt</div></div>
+      <div style="text-align:right;"><strong>${t.id}</strong><br><span style="font-size:12px;">${new Date().toLocaleDateString()}</span></div>
+    </div>
+    <div style="font-size:13px;margin-bottom:10px;"><strong>Family:</strong> ${esc(t.owner)} (${esc(t.phone)})<br><strong>Pet:</strong> ${esc(t.petName)} (${esc(t.breed)})</div>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px;">
+      <tr><td style="padding:6px 0;border-bottom:1px solid #cbd5e1;">${esc(t.service)}</td><td style="text-align:right;border-bottom:1px solid #cbd5e1;">${fmtMoney(t.basePrice)}</td></tr>
+      ${(t.addons||[]).map(a=>`<tr><td style="padding:6px 0;border-bottom:1px solid #cbd5e1;">${esc(a.name)}</td><td style="text-align:right;border-bottom:1px solid #cbd5e1;">${fmtMoney(a.retailPrice)}</td></tr>`).join("")}
+    </table>
+    <div style="text-align:right;font-size:13px;line-height:1.8;">
+      <div>Subtotal: <strong>${fmtMoney(c.subtotal)}</strong></div>
+      <div>${state.settings.taxLabel} (${Math.round(state.settings.taxRate*100)}%): <strong>${fmtMoney(c.tax)}</strong></div>
+      ${c.tip ? `<div>Staff Tip: <strong>${fmtMoney(c.tip)}</strong></div>` : ""}
+      <div style="font-size:17px;font-weight:900;">Total: ${fmtMoney(c.total)}</div>
+    </div>
+  `;
+  document.getElementById("printArea").innerHTML = html;
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Receipt — ${t.id}</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="note-box">${html}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  `);
+}
+
+function openSettingsModal() {
+  openModal(`
+    <div class="modal-head"><div class="modal-title">Owner Salon Settings</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="field"><label>Salon Name</label><input id="stName" class="input" value="${esc(state.settings.shopName)}"></div>
+    <div class="row-2">
+      <div class="field"><label>Region &amp; Tax</label><select id="stReg" class="input">${Object.entries(REGIONS).map(([k,v])=>`<option value="${k}" ${state.settings.region===k?'selected':''}>${v.label}</option>`).join("")}</select></div>
+      <div class="field"><label>Next Ticket #</label><input id="stNum" class="input" type="number" value="${state.settings.nextTicketNum}"></div>
+    </div>
+    <div class="field"><label>Brand Accent</label><div class="swatch-row">${ACCENTS.map(c=>`<div class="swatch ${state.settings.accent===c?'active':''}" style="background:${c};" onclick="setAccent('${c}');openSettingsModal()"></div>`).join("")}<input type="color" class="color-pick" title="Custom colour" value="${cleanAccent(state.settings.accent)}" onchange="setAccent(this.value);openSettingsModal()"></div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+      <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
+      <button class="btn btn-secondary" onclick="closeModal();openWizard(3)">Edit Staff, PINs &amp; Pay Models</button>
+      <button class="btn btn-secondary" onclick="closeModal();openWizard(1)">Re-run First-Launch Setup Wizard</button>
+      <button class="btn btn-danger" onclick="if(confirm('Reset all PawFlow demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();currentUser=null;saveState();applyTheme();broadcastBrand();closeModal();openWizard(0);}">Reset Demo Data</button>
+    </div>
+  `);
+}
+function saveSettings() {
+  state.settings.shopName = clean(document.getElementById("stName").value, 40) || "Cedar Creek Paws";
+  const rk = document.getElementById("stReg").value; const r = REGIONS[rk] || REGIONS.CA;
+  state.settings.region = rk; state.settings.currency = r.currency; state.settings.taxLabel = r.taxLabel; state.settings.taxRate = r.taxRate;
+  state.settings.nextTicketNum = Number(document.getElementById("stNum").value) || 2045;
+  saveState(); closeModal(); renderApp(); broadcastBrand(); showToast("Salon settings saved!");
+}
+
+applyTheme();
+broadcastBrand();
+if (!state.setupDone) openWizard(0);
+else { document.getElementById("pinGate").classList.remove("hidden"); renderPinGate(); }
+</script>
+</body>
+</html>

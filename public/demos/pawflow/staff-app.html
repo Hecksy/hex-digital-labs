@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>PawFlow Staff App v1.2.0 Polished</title>
+<style>
+  :root {
+    --bg: #0b0f14;
+    --surface: #131a22;
+    --surface2: #1b2430;
+    --border: #273445;
+    --text: #f3f6f9;
+    --muted: #94a3b8;
+    --accent: #14b8a6;
+    --accent-fg: #042f2e;
+    --accent-rgb: 20,184,166;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --radius: 14px;
+    --tap-pad: 10px 14px;
+    --base-font: 14px;
+  }
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface2: #f8fafc;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  body.wet-mode { --tap-pad: 15px 18px; --base-font: 16px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); font-size: var(--base-font);
+    line-height: 1.45; min-height: 100vh; padding-bottom: 84px;
+  }
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+  .hidden { display: none !important; }
+
+  /* PIN CLOCK-IN GATE */
+  .pin-gate {
+    position: fixed; inset: 0; z-index: 900; background: var(--bg);
+    display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .pin-card { width: 100%; margin: auto; max-width: 410px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px; }
+  .brand-mark {
+    width: 40px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--accent-fg);
+    display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; flex-shrink: 0;
+  }
+  .pin-dots { display: flex; justify-content: center; gap: 12px; margin: 16px 0; }
+  .pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border); }
+  .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+  .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+  .pin-key { height: 52px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--border); font-size: 20px; font-weight: 800; }
+  .pin-key:active { background: var(--accent); color: var(--accent-fg); }
+  .demo-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); margin-top: 7px; font-size: 13px; }
+
+  /* HEADER & 3-TAB BAR */
+  .top-header {
+    position: sticky; top: 0; z-index: 100; height: 56px; background: var(--surface);
+    border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 12px; gap: 8px;
+  }
+  .staff-pill {
+    display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px;
+    background: var(--surface2); border: 1px solid var(--border); font-size: 13px; font-weight: 700;
+    max-width: 58vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--green); }
+  .sync-pill {
+    padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+  }
+  .sync-pill.offline { background: rgba(245,158,11,0.16); color: var(--amber); border-color: rgba(245,158,11,0.4); }
+  .icon-btn { width: 36px; height: 36px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  .tab-bar { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 56px; z-index: 95; }
+  .tab-btn { padding: 12px 6px; font-size: 13px; font-weight: 800; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .main { max-width: 720px; margin: 0 auto; padding: 14px; }
+  .pill-row { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+  .filter-pill { padding: 8px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; background: var(--surface); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
+  .filter-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; }
+  .pet-card { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pet-card:hover { border-color: var(--accent); }
+  .chevron { font-size: 22px; color: var(--muted); font-weight: 700; }
+
+  .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .badge-accent { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.38); }
+  .badge-amber { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.38); }
+  .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.38); }
+  .badge-red { background: rgba(239,68,68,0.18); color: #f87171; border: 1px solid rgba(239,68,68,0.42); }
+  .badge-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.38); }
+  .badge-muted { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: var(--tap-pad); border-radius: 10px; font-weight: 800; font-size: 13px; }
+  .btn-primary { background: var(--accent); color: var(--accent-fg); }
+  .btn-secondary { background: var(--surface2); border: 1px solid var(--border); }
+  .btn-green { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.45); color: #34d399; }
+  .btn-red { background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.45); color: #f87171; }
+  .btn-sm { padding: 6px 10px; font-size: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--surface2); border: 1px solid var(--border); }
+
+  .alert-banner {
+    background: rgba(239,68,68,0.13); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5;
+    border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 700; margin-top: 8px;
+  }
+  .feed-banner {
+    background: rgba(59,130,246,0.14); border: 1px solid rgba(59,130,246,0.42); color: #93c5fd;
+    border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 700; margin-top: 6px;
+  }
+
+  .sub-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .sub-pill { padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 800; background: var(--surface); border: 1px solid var(--border); color: var(--muted); text-align: center; }
+  .sub-pill.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+
+  .chk-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 7px; flex-wrap: wrap; }
+  .chk-b { padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+  .chk-b.done { background: var(--green); color: #052e16; border-color: var(--green); }
+  .chk-b.note { background: var(--amber); color: #0b0f14; border-color: var(--amber); }
+  .chk-b.skip { background: var(--muted); color: #0b0f14; border-color: var(--muted); }
+
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; margin-top: 8px; }
+  .photo-tile { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; }
+  .photo-tile img { width: 100%; height: 92px; object-fit: cover; display: block; }
+  .photo-cap { font-size: 11px; padding: 5px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .photo-del { position: absolute; top: 5px; right: 5px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.75); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+
+  .sticky-finish { position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: var(--surface); border-top: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: center; }
+  .sticky-finish .btn { width: 100%; max-width: 720px; }
+
+  .input { width: 100%; padding: 10px 12px; border-radius: 10px; background: var(--surface2); border: 1px solid var(--border); font-size: 14px; outline: none; }
+  .input:focus { border-color: var(--accent); }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .modal { width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+  .toast { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%); z-index: 850; background: var(--surface2); border: 1px solid var(--accent); padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; max-width: 92vw; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- PIN LOGIN GATE -->
+<div id="pinGate" class="pin-gate">
+  <div class="pin-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div class="brand-mark">PF</div>
+      <div>
+        <div id="brandTitle" style="font-size:18px;font-weight:900;">PawFlow Staff App</div>
+        <div id="brandSub" style="font-size:12px;color:var(--muted);">Employee PIN Clock-In · Paired to FRONT-DESK-PC</div>
+      </div>
+    </div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:16px;margin-bottom:6px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+    <div style="border-top:1px solid var(--border);padding-top:12px;">
+      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Demo Staff PINs</div>
+      <div id="demoStaffList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="hidden">
+  <header class="top-header">
+    <button class="staff-pill" onclick="openShiftModal()">
+      <span class="dot"></span>
+      <span id="hdrStaffText">Chloe R. · 0h 00m</span> ▾
+    </button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button id="syncPill" class="sync-pill" onclick="toggleOfflineMode()">● Online</button>
+      <button class="icon-btn" onclick="openSettingsModal()">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" id="tab-pets" onclick="setTab('pets')">Pets</button>
+    <button class="tab-btn" id="tab-active" onclick="setTab('active')">Active Pet</button>
+    <button class="tab-btn" id="tab-sync" onclick="setTab('sync')">Add-Ons &amp; Sync</button>
+  </nav>
+
+  <main class="main" id="mainView"></main>
+
+  <div id="stickyFinish" class="sticky-finish hidden">
+    <button class="btn btn-primary" onclick="openReadinessGate()">Mark Ready for Pickup ✓</button>
+  </div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "pawflow_staff_app_v110";
+const SYNC_CHANNEL = "pawflow_sync";
+let bc = null;
+try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
+
+const CARE_POINTS = [
+  "Bath & Coat Wash",
+  "Conditioner & Blow-Dry",
+  "Brush-Out & De-Mat Check",
+  "Haircut / Styling Trim",
+  "Nail Clip & Grind",
+  "Ear Cleaning & Plucking",
+  "Sanitary & Paw Pad Trim",
+  "Final Spritz, Bandana & Kennel Check"
+];
+const CANNED_NOTES = ["Mild Matting", "Dry Skin", "Great for Dryer", "Sensitive Paws", "Nails Trimmed OK", "Ate All Lunch"];
+const QUICK_LOGS = ["Bath Complete", "Potty Break OK", "Lunch Fed", "Bandana On & Ready"];
+
+function makeSampleSvg(label, color) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#131a22"/><rect x="12" y="12" width="296" height="176" rx="14" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-width="2"/><circle cx="160" cy="84" r="32" fill="none" stroke="${color}" stroke-width="5"/><text x="160" y="156" fill="#f3f6f9" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+function createInitialState() {
+  return {
+    theme: "dark",
+    wetMode: false,
+    offlineMode: false,
+    staff: [
+      { id: "staff-1", name: "Chloe R.", role: "Lead Groomer", pin: "1111", clockedInAt: null },
+      { id: "staff-2", name: "Sam T.", role: "Bather & Prep", pin: "2222", clockedInAt: Date.now() - 3200000 },
+      { id: "staff-3", name: "Riley M.", role: "Front Desk", pin: "3333", clockedInAt: null },
+      { id: "staff-4", name: "Taylor K.", role: "Daycare Lead", pin: "4444", clockedInAt: Date.now() - 2100000 }
+    ],
+    pets: [
+      {
+        id: "PF-2041", petName: "Milo", breed: "Golden Doodle", owner: "Hannah Brooks",
+        station: "Table 1 - Full Groom", service: "Full Groom & De-Mat", status: "Active",
+        vaccines: "Verified", flags: ["Oatmeal Shampoo Only"], feedingNote: "",
+        coatNotes: "1/2 inch puppy cut, round teddy head, keep tail fluffy.",
+        team: [{ staffId: "staff-1", name: "Chloe R.", sharePct: 70, lead: true }, { staffId: "staff-2", name: "Sam T.", sharePct: 30, lead: false }],
+        checklist: { 0:{st:"done",note:""}, 1:{st:"done",note:"Great for Dryer"}, 2:{st:"note",note:"Mild Matting"} },
+        photos: [
+          { id: "p1", type: "before", caption: "Before — Shaggy Coat", src: makeSampleSvg("Before Groom", "#f59e0b") },
+          { id: "p2", type: "after", caption: "Fresh Blow-Dry Fluff", src: makeSampleSvg("Fluffy Coat", "#14b8a6") }
+        ],
+        addons: [{ id: "a1", item: "Heavy De-Matting Behind Ears", note: "Needs extra 20 min", status: "Pending Desk" }],
+        logs: [{ time: "09:12 AM", by: "Sam T.", text: "Oatmeal bath & blow-dry complete. Very sweet boy." }]
+      },
+      {
+        id: "PF-2042", petName: "Bella", breed: "French Bulldog", owner: "Derek Chen",
+        station: "Daycare Run A (Small Dogs)", service: "Full-Day Daycare + Nail Grind", status: "Active",
+        vaccines: "Expiring Soon", flags: ["Sensitive Skin", "Vaccines Expiring"],
+        feedingNote: "12:00 PM — 1/2 cup kibble + 1 allergy chew",
+        coatNotes: "Wipe facial folds after lunch.",
+        team: [{ staffId: "staff-4", name: "Taylor K.", sharePct: 100, lead: true }],
+        checklist: { 4:{st:"done",note:"Nails Trimmed OK"} },
+        photos: [], addons: [], logs: [{ time: "09:30 AM", by: "Taylor K.", text: "Playing happily in Run A with small group." }]
+      },
+      {
+        id: "PF-2044", petName: "Luna", breed: "Shih Tzu", owner: "Trevor Walsh",
+        station: "Table 2 - Styling & Scissor", service: "Senior Comfort Groom", status: "Active",
+        vaccines: "Verified", flags: ["Senior Pet", "Bite Risk (Nails)"], feedingNote: "",
+        coatNotes: "Short 5F body, gentle drying, slow nail clip.",
+        team: [{ staffId: "staff-1", name: "Chloe R.", sharePct: 100, lead: true }],
+        checklist: {}, photos: [], addons: [], logs: []
+      }
+    ],
+    syncQueue: [],
+    syncLog: [{ time: "09:05 AM", text: "Paired to FRONT-DESK-PC (192.168.1.50:4849)" }]
+  };
+}
+
+let state = loadState();
+let currentStaff = null;
+let activeTab = "pets";
+let petFilter = "mine";
+let selectedPetId = state.pets[0]?.id || null;
+let subTab = "check";
+let pinBuffer = "";
+let timerRunning = false;
+let timerSec = 0;
+let timerInt = null;
+let undoRef = null;
+let toastTmr = null;
+
+function loadState() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) return JSON.parse(r); } catch(e){} return createInitialState(); }
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e){} }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
+
+/* BRAND (accent colour + salon name) and staff roster, pushed from the Office Hub's Owner Settings */
+const DEFAULT_ACCENT = "#14b8a6";
+function cleanAccent(v) { return (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : DEFAULT_ACCENT; }
+function accentTextColor(hex) {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.6 ? "#0b0f14" : "#ffffff";
+}
+function applyBrand() {
+  const b = (state && state.brand) || {};
+  const c = cleanAccent(b.accent), root = document.documentElement.style, n = parseInt(c.slice(1), 16);
+  root.setProperty("--accent", c);
+  root.setProperty("--accent-fg", accentTextColor(c));
+  root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
+  const name = typeof b.shopName === "string" ? b.shopName.trim().slice(0, 60) : "";
+  const t = document.getElementById("brandTitle"); if (t) t.textContent = name || "PawFlow Staff App";
+  const sub = document.getElementById("brandSub"); if (sub) sub.textContent = (name ? "Staff App · " : "") + "Employee PIN Clock-In · Paired to FRONT-DESK-PC";
+}
+function requestBrand() {
+  if (!bc) return;
+  try { bc.postMessage({ source: "staff", type: "BRAND_REQUEST", payload: {}, ts: Date.now() }); } catch(e) {}
+}
+function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+function showToast(msg, undoFn) {
+  document.getElementById("toastMsg").textContent = msg;
+  undoRef = undoFn || null;
+  document.getElementById("toastUndoBtn").classList.toggle("hidden", !undoFn);
+  const el = document.getElementById("toast"); el.classList.remove("hidden");
+  clearTimeout(toastTmr); toastTmr = setTimeout(() => { el.classList.add("hidden"); undoRef = null; }, 5000);
+}
+function runUndo() { if (undoRef) { undoRef(); undoRef = null; } document.getElementById("toast").classList.add("hidden"); }
+
+/* SYNC */
+function sendPacket(type, payload, label) {
+  const pkt = { id: "PKT-"+Date.now(), time: nowStr(), type, payload, label };
+  if (state.offlineMode) {
+    state.syncQueue.push(pkt); saveState(); renderApp();
+    showToast(`Queued offline (${state.syncQueue.length} waiting)`); return;
+  }
+  try { if (bc) bc.postMessage({ source: "staff", type, payload, ts: Date.now() }); } catch(e) {}
+  state.syncLog.unshift({ time: pkt.time, text: `Synced → FRONT-DESK-PC: ${label}` });
+  saveState();
+}
+function toggleOfflineMode() {
+  state.offlineMode = !state.offlineMode;
+  if (!state.offlineMode && state.syncQueue.length) {
+    const n = state.syncQueue.length;
+    state.syncQueue.forEach(p => {
+      try { if (bc) bc.postMessage({ source: "staff", type: p.type, payload: p.payload, ts: Date.now() }); } catch(e) {}
+      state.syncLog.unshift({ time: nowStr(), text: `Flushed → FRONT-DESK-PC: ${p.label}` });
+    });
+    state.syncQueue = [];
+    showToast(`Back online! Flushed ${n} packet(s) to Front Desk.`);
+  } else {
+    showToast(state.offlineMode ? "Offline Floor Mode ON — Saving locally" : "Online — Syncing live");
+  }
+  saveState(); renderApp();
+}
+
+if (bc) {
+  bc.onmessage = (ev) => {
+    const msg = ev.data || {};
+    if (msg.source !== "office") return;
+    if (msg.type === "BRAND") {
+      const b = msg.payload || {};
+      state.brand = { accent: cleanAccent(b.accent), shopName: clean(b.shopName, 60) };
+      if (Array.isArray(b.staff)) {
+        const old = Object.fromEntries(state.staff.map(x => [x.id, x]));
+        state.staff = b.staff.slice(0, 20)
+          .filter(x => x && /^\d{4}$/.test(String(x.pin)) && /^[\w-]{1,40}$/.test(String(x.id)))
+          .map(x => ({ id: String(x.id), name: clean(x.name, 30) || "Staff", role: clean(x.role, 30), pin: String(x.pin), clockedInAt: old[x.id] ? old[x.id].clockedInAt : null }));
+        if (currentStaff) currentStaff = state.staff.find(x => x.id === currentStaff.id) || null;
+      }
+      saveState(); applyBrand();
+      if (!document.getElementById("pinGate").classList.contains("hidden")) renderPinGate();
+      if (currentStaff) renderApp(); else if (document.getElementById("appShell").classList.contains("hidden") === false) switchStaff();
+    } else if (msg.type === "TICKET_CLOSED") {
+      const pet = state.pets.find(p => p.id === (msg.payload || {}).ticketId);
+      if (pet) { pet.status = "Picked Up"; saveState(); renderApp(); }
+    } else if (msg.type === "NEW_CHECKIN") {
+      const t = msg.payload;
+      if (/^PF-\d+$/.test(String(t.id)) && !state.pets.some(p => p.id === t.id)) {
+        state.pets.unshift({
+          id: t.id, petName: clean(t.petName, 40), breed: clean(t.breed, 50), owner: clean(t.owner, 40),
+          station: clean(t.station, 40), service: clean(t.service, 60), status: "Active",
+          vaccines: clean(t.vaccines, 20) || "Verified", flags: (Array.isArray(t.flags) ? t.flags : []).slice(0, 8).map(f => clean(f, 30)),
+          feedingNote: clean(t.feedingNote, 120), coatNotes: clean(t.coatNotes, 200),
+          team: (Array.isArray(t.team) ? t.team : []).slice(0, 8).map(m => ({ staffId: String(m.staffId || ""), name: clean(m.name, 30), sharePct: Number(m.sharePct) || 0, lead: !!m.lead })),
+          checklist: {}, photos: [], addons: [], logs: []
+        });
+        state.syncLog.unshift({ time: nowStr(), text: `New check-in received: ${t.petName} (${t.id})` });
+        saveState(); renderApp(); showToast(`New Check-In: ${t.petName} → ${t.station}`);
+      }
+    } else if (msg.type === "ADDON_APPROVED" || msg.type === "ADDON_DECLINED") {
+      const pet = state.pets.find(p => p.id === msg.payload.ticketId);
+      if (pet) {
+        const a = pet.addons.find(x => x.item === msg.payload.item);
+        if (a) a.status = msg.type === "ADDON_APPROVED" ? "Approved" : "Declined";
+      }
+      const st = msg.type === "ADDON_APPROVED" ? "Approved" : "Declined";
+      state.syncLog.unshift({ time: nowStr(), text: `Front Desk ${st}: ${msg.payload.item}` });
+      saveState(); renderApp(); showToast(`Front Desk ${st}: ${msg.payload.item}`);
+    } else if (msg.type === "TEAM_UPDATED") {
+      const pet = state.pets.find(p => p.id === msg.payload.ticketId);
+      if (pet && Array.isArray(msg.payload.team)) pet.team = msg.payload.team.slice(0, 8).map(m => ({ staffId: String(m.staffId || ""), name: clean(m.name, 30), sharePct: Number(m.sharePct) || 0, lead: !!m.lead }));
+      saveState(); renderApp(); showToast(`Team assignment updated for ${pet?.petName || msg.payload.ticketId}`);
+    }
+  };
+}
+
+/* PIN GATE */
+function renderPinGate() {
+  document.getElementById("demoStaffList").innerHTML = state.staff.map(s => `
+    <div class="demo-row">
+      <div><strong>${esc(s.name)}</strong> <span style="color:var(--muted);">· ${esc(s.role)} (PIN: ${s.pin})</span></div>
+      <button class="btn btn-sm btn-primary" onclick="clockInWithPin('${s.pin}')">Login</button>
+    </div>
+  `).join("");
+  updatePinDots();
+}
+function updatePinDots() { document.querySelectorAll("#pinDots .pin-dot").forEach((d,i) => d.classList.toggle("filled", i < pinBuffer.length)); }
+function pinPress(d) { if (pinBuffer.length >= 4) return; pinBuffer += d; updatePinDots(); if (pinBuffer.length === 4) clockInWithPin(pinBuffer); }
+function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
+function pinBack() { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
+function clockInWithPin(pin) {
+  const s = state.staff.find(x => x.pin === pin);
+  if (!s) { document.getElementById("pinError").textContent = "Invalid PIN. Try 1111, 2222, 3333, or 4444."; pinBuffer=""; updatePinDots(); return; }
+  currentStaff = s;
+  if (!s.clockedInAt) { s.clockedInAt = Date.now(); sendPacket("SHIFT_CLOCK", { staffName: s.name, action: "clocked in" }, `${s.name} Clock-In`); }
+  pinBuffer = ""; activeTab = "pets"; petFilter = "mine";
+  document.getElementById("pinGate").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  saveState(); renderApp();
+}
+function shiftDur(ts) { if (!ts) return "0h 00m"; const m = Math.floor((Date.now()-ts)/60000); return `${Math.floor(m/60)}h ${String(m%60).padStart(2,"0")}m`; }
+setInterval(() => { if (currentStaff) document.getElementById("hdrStaffText").textContent = `${currentStaff.name} · ${shiftDur(currentStaff.clockedInAt)}`; }, 15000);
+
+/* RENDER */
+function renderApp() {
+  if (!currentStaff) return;
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.body.classList.toggle("wet-mode", !!state.wetMode);
+  document.getElementById("hdrStaffText").textContent = `${currentStaff.name} · ${shiftDur(currentStaff.clockedInAt)}`;
+  const sp = document.getElementById("syncPill");
+  sp.className = "sync-pill" + (state.offlineMode ? " offline" : "");
+  sp.textContent = state.offlineMode ? `● Offline (${state.syncQueue.length})` : "● Online";
+
+  ["pets","active","sync"].forEach(t => document.getElementById("tab-"+t).classList.toggle("active", activeTab === t));
+  const pet = state.pets.find(p => p.id === selectedPetId);
+  document.getElementById("stickyFinish").classList.toggle("hidden", !(activeTab === "active" && pet && pet.status === "Active"));
+
+  const main = document.getElementById("mainView");
+  if (activeTab === "pets") main.innerHTML = renderPetsTab();
+  else if (activeTab === "active") main.innerHTML = renderActivePetTab();
+  else main.innerHTML = renderSyncTab();
+}
+function setTab(t) { activeTab = t; renderApp(); }
+
+function renderPetsTab() {
+  const list = state.pets.filter(p => {
+    if (petFilter === "ready") return p.status === "Ready for Pickup";
+    if (petFilter === "mine") return p.status === "Active" && (p.team||[]).some(m => m.staffId === currentStaff.id);
+    return p.status === "Active";
+  });
+  return `
+    <div class="pill-row">
+      <button class="filter-pill ${petFilter==='mine'?'active':''}" onclick="petFilter='mine';renderApp()">My Assigned</button>
+      <button class="filter-pill ${petFilter==='all'?'active':''}" onclick="petFilter='all';renderApp()">All Floor Stations</button>
+      <button class="filter-pill ${petFilter==='ready'?'active':''}" onclick="petFilter='ready';renderApp()">Ready for Pickup</button>
+    </div>
+    ${list.length === 0 ? `<div class="card" style="color:var(--muted);">No pets in this view. Tap "All Floor Stations" to help another table or daycare run.</div>` : list.map(p => {
+      const done = Object.keys(p.checklist||{}).length;
+      return `
+        <div class="card pet-card" onclick="selectedPetId='${p.id}';activeTab='active';renderApp()">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong style="color:var(--accent);">${p.id}</strong>
+              <span class="badge badge-muted">${esc(p.station)}</span>
+              <span class="badge ${done>=CARE_POINTS.length?'badge-green':'badge-accent'}">${done}/${CARE_POINTS.length} Care</span>
+            </div>
+            <div style="font-size:16px;font-weight:900;">${esc(p.petName)} <span style="font-weight:500;font-size:13px;color:var(--muted);">(${esc(p.breed)})</span></div>
+            <div style="font-size:13px;margin-top:4px;"><strong>${esc(p.service)}</strong> — ${esc(p.coatNotes)}</div>
+            ${(p.flags||[]).length ? `<div class="alert-banner">⚠ ${esc(p.flags.join(" · "))}</div>` : ""}
+            ${p.feedingNote ? `<div class="feed-banner">🍽 ${esc(p.feedingNote)}</div>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
+              ${(p.team||[]).map(m => `<span class="chip">${esc(m.name)}${m.lead?' (Lead)':''}</span>`).join("")}
+            </div>
+          </div>
+          <div class="chevron">›</div>
+        </div>
+      `;
+    }).join("")}
+  `;
+}
+
+function renderActivePetTab() {
+  const p = state.pets.find(x => x.id === selectedPetId);
+  if (!p) return `<div class="card">Select a pet from the Pets tab.</div>`;
+  const m = String(Math.floor(timerSec/60)).padStart(2,"0"), s = String(timerSec%60).padStart(2,"0");
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div>
+          <strong style="color:var(--accent);">${p.id}</strong> · <span style="font-size:12px;color:var(--muted);">${esc(p.station)}</span>
+          <div style="font-size:17px;font-weight:900;">${esc(p.petName)} (${esc(p.breed)})</div>
+          <div style="font-size:12px;color:var(--muted);">Owner: ${esc(p.owner)} · Vaccines: ${esc(p.vaccines)}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-family:monospace;font-weight:800;">${m}:${s}</span>
+          <button class="btn btn-sm ${timerRunning?'btn-red':'btn-green'}" onclick="toggleTimer()">${timerRunning?'Pause & Log':'▶ Timer'}</button>
+        </div>
+      </div>
+      ${(p.flags||[]).length ? `<div class="alert-banner">⚠ SAFETY / ALLERGY: ${esc(p.flags.join(" · "))}</div>` : ""}
+      ${p.feedingNote ? `<div class="feed-banner">🍽 FEEDING / MEDS: ${esc(p.feedingNote)}</div>` : ""}
+    </div>
+
+    <div class="sub-nav">
+      <button class="sub-pill ${subTab==='check'?'active':''}" onclick="subTab='check';renderApp()">Checklist</button>
+      <button class="sub-pill ${subTab==='photos'?'active':''}" onclick="subTab='photos';renderApp()">Photos (${p.photos.length})</button>
+      <button class="sub-pill ${subTab==='addons'?'active':''}" onclick="subTab='addons';renderApp()">Add-Ons (${p.addons.length})</button>
+      <button class="sub-pill ${subTab==='log'?'active':''}" onclick="subTab='log';renderApp()">Team &amp; Log</button>
+    </div>
+
+    ${subTab==='check' ? renderCheckSub(p) : ""}
+    ${subTab==='photos' ? renderPhotosSub(p) : ""}
+    ${subTab==='addons' ? renderAddonsSub(p) : ""}
+    ${subTab==='log' ? renderLogSub(p) : ""}
+  `;
+}
+
+function renderCheckSub(p) {
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong>8-Point Groom &amp; Care Checklist</strong>
+        <button class="btn btn-sm btn-green" onclick="markRemainingDone('${p.id}')">Mark Remaining Done</button>
+      </div>
+      ${CARE_POINTS.map((pt, i) => {
+        const rec = p.checklist[i] || { st: "", note: "" };
+        return `
+          <div class="chk-row">
+            <div style="flex:1;min-width:150px;">
+              <div style="font-weight:700;font-size:13px;">${i+1}. ${pt}</div>
+              ${rec.note ? `<div style="font-size:11px;color:var(--amber);margin-top:2px;">Note: ${esc(rec.note)}</div>` : ""}
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="chk-b ${rec.st==='done'?'done':''}" onclick="setChk('${p.id}',${i},'done')">Done ✓</button>
+              <button class="chk-b ${rec.st==='note'?'note':''}" onclick="setChk('${p.id}',${i},'note')">Flag</button>
+              <button class="chk-b ${rec.st==='skip'?'skip':''}" onclick="setChk('${p.id}',${i},'skip')">Skip</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+      <div style="margin-top:10px;">
+        <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">1-TAP GROOMER NOTES</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">${CANNED_NOTES.map(n=>`<button class="chip" onclick="applyCanned('${p.id}','${n}')">+ ${n}</button>`).join("")}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderPhotosSub(p) {
+  const before = p.photos.filter(x => x.type === "before");
+  const after = p.photos.filter(x => x.type === "after");
+  const block = (title, type, arr) => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <strong>${title} (${arr.length})</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-secondary" onclick="addSamplePhoto('${p.id}','${type}')">+ Sample</button>
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${p.id}','${type}')"></label>
+        </div>
+      </div>
+      <div class="photo-grid">
+        ${arr.map(ph => `
+          <div class="photo-tile" onclick="openLightbox('${p.id}','${ph.id}')">
+            <img src="${ph.src}" alt="${esc(ph.caption)}">
+            <button class="photo-del" onclick="event.stopPropagation();delPhoto('${p.id}','${ph.id}')">×</button>
+            <div class="photo-cap">${esc(ph.caption)}</div>
+          </div>
+        `).join("") || `<div style="font-size:12px;color:var(--muted);">No ${type} photos yet.</div>`}
+      </div>
+    </div>
+  `;
+  return block("Before Photos", "before", before) + block("After Photos (For Pup Report Card)", "after", after);
+}
+
+function renderAddonsSub(p) {
+  return `
+    <div class="card">
+      <strong>Request Add-On / Extra Treatment</strong>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+        <input id="aoItem" class="input" placeholder="e.g. Flea & Tick Bath or Heavy De-Matting">
+        <input id="aoNote" class="input" placeholder="Short note for Front Desk (optional)">
+        <button class="btn btn-primary" onclick="requestAddon('${p.id}')">Send to Front Desk Approval →</button>
+      </div>
+    </div>
+    ${p.addons.map(a => `
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><strong>${esc(a.item)}</strong><div style="font-size:12px;color:var(--muted);">${a.note || "Sent to Front Desk"}</div></div>
+        <span class="badge ${a.status==='Approved'?'badge-green':a.status==='Declined'?'badge-red':'badge-amber'}">${a.status}</span>
+      </div>
+    `).join("")}
+  `;
+}
+
+function renderLogSub(p) {
+  return `
+    <div class="card">
+      <strong>Assigned Team</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${(p.team||[]).map(m=>`<span class="chip">${esc(m.name)}${m.lead?' (Lead)':''} · ${m.sharePct}%</span>`).join("")}</div>
+    </div>
+    <div class="card">
+      <strong>Care &amp; Behavior Log</strong>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">${QUICK_LOGS.map(q=>`<button class="chip" onclick="addLog('${p.id}','${q}')">+ ${q}</button>`).join("")}</div>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input id="cLogInp" class="input" placeholder="Add care note...">
+        <button class="btn btn-primary btn-sm" onclick="addCustomLog('${p.id}')">Add</button>
+      </div>
+      ${p.logs.map(l => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><strong style="color:var(--accent);">${esc(l.time)}</strong> · <strong>${esc(l.by)}:</strong> ${esc(l.text)}</div>`).join("") || `<div style="font-size:12px;color:var(--muted);">No logs yet.</div>`}
+    </div>
+  `;
+}
+
+function renderSyncTab() {
+  return `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><strong>Offline Floor Mode</strong><div style="font-size:12px;color:var(--muted);">Queues checklists &amp; photos locally in back bathing rooms.</div></div>
+        <button class="btn btn-sm ${state.offlineMode?'btn-primary':'btn-secondary'}" onclick="toggleOfflineMode()">${state.offlineMode?'ON ('+state.syncQueue.length+' queued)':'OFF (Live)'}</button>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Active Shift Roster</strong>
+      ${state.staff.map(s => `<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;"><div><strong>${esc(s.name)}</strong> <span style="color:var(--muted);">· ${esc(s.role)}</span></div><span class="badge ${s.clockedInAt?'badge-green':'badge-muted'}">${s.clockedInAt?'Clocked In · '+shiftDur(s.clockedInAt):'Off Shift'}</span></div>`).join("")}
+    </div>
+    <div class="card">
+      <strong>FRONT-DESK-PC Sync Log</strong>
+      ${state.syncLog.slice(0,12).map(s => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);"><strong style="color:var(--accent);">${esc(s.time)}</strong> · ${esc(s.text)}</div>`).join("")}
+    </div>
+  `;
+}
+
+/* ACTIONS */
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInt); timerRunning = false;
+    const mins = Math.max(1, Math.round(timerSec/60));
+    if (selectedPetId) addLog(selectedPetId, `Logged ${mins}m active groom/care time`);
+    timerSec = 0;
+  } else { timerRunning = true; timerInt = setInterval(() => { timerSec++; renderApp(); }, 1000); }
+  renderApp();
+}
+function setChk(pid, idx, st) { const p = state.pets.find(x=>x.id===pid); p.checklist[idx] = { st, note: p.checklist[idx]?.note || "" }; saveState(); renderApp(); }
+function markRemainingDone(pid) { const p = state.pets.find(x=>x.id===pid); CARE_POINTS.forEach((_,i)=>{ if(!p.checklist[i]) p.checklist[i]={st:"done",note:""}; }); saveState(); renderApp(); showToast("All remaining care items marked Done!"); }
+function applyCanned(pid, note) {
+  const p = state.pets.find(x=>x.id===pid);
+  const keys = Object.keys(p.checklist).reverse();
+  const target = keys[0] || "0";
+  if (!p.checklist[target]) p.checklist[target] = { st: "note", note: "" };
+  p.checklist[target].note = note; saveState(); renderApp(); showToast(`Added note "${note}"`);
+}
+function addSamplePhoto(pid, type) {
+  const p = state.pets.find(x=>x.id===pid);
+  const cap = type === "before" ? "Before Bath" : "Fresh & Fluffy After";
+  p.photos.push({ id: "ph-"+Date.now(), type, caption: cap, src: makeSampleSvg(cap, type==="before"?"#f59e0b":"#14b8a6") });
+  saveState(); renderApp();
+}
+function uploadPhoto(ev, pid, type) {
+  const f = ev.target.files?.[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    const finish = (src) => { const p = state.pets.find(x=>x.id===pid); if (!p) return; p.photos.push({ id: "ph-"+Date.now(), type, caption: clean(f.name.replace(/\.[^.]+$/, ""), 22) || "Photo", src }); saveState(); renderApp(); };
+    // Compress before saving: longest side 900px, JPEG 0.7 (keeps phone photos small and sync fast).
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const k = Math.min(1, 900 / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        finish(c.toDataURL("image/jpeg", 0.7));
+      } catch(e) { showToast("Could not read that photo"); }
+    };
+    img.onerror = () => showToast("That file is not a readable image");
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
+}
+function delPhoto(pid, phid) {
+  const p = state.pets.find(x=>x.id===pid);
+  const idx = p.photos.findIndex(x=>x.id===phid); if (idx < 0) return;
+  const rem = p.photos.splice(idx, 1)[0]; saveState(); renderApp();
+  showToast("Photo removed", () => { p.photos.splice(idx, 0, rem); saveState(); renderApp(); });
+}
+function openLightbox(pid, phid) {
+  const p = state.pets.find(x=>x.id===pid), ph = p.photos.find(x=>x.id===phid);
+  openModal(`<div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong>Photo Caption</strong><button class="icon-btn" onclick="closeModal()">✕</button></div><img src="${ph.src}" style="width:100%;border-radius:12px;margin-bottom:10px;"><input id="lbC" class="input" value="${esc(ph.caption)}" style="margin-bottom:10px;"><button class="btn btn-primary" style="width:100%;" onclick="saveCap('${pid}','${phid}')">Save Caption</button>`);
+}
+function saveCap(pid, phid) { const p = state.pets.find(x=>x.id===pid), ph = p.photos.find(x=>x.id===phid); ph.caption = clean(document.getElementById("lbC").value, 40) || ph.caption; saveState(); closeModal(); renderApp(); }
+function requestAddon(pid) {
+  const item = clean(document.getElementById("aoItem").value, 80); if (!item) return;
+  const note = clean(document.getElementById("aoNote").value, 160);
+  const p = state.pets.find(x=>x.id===pid);
+  p.addons.unshift({ id: "ao-"+Date.now(), item, note, status: "Pending Desk" });
+  sendPacket("ADDON_REQUEST", { ticketId: p.id, petName: p.petName, staffName: currentStaff.name, item, note }, `Add-On Request: ${item}`);
+  saveState(); renderApp(); showToast("Sent add-on request to Front Desk!");
+}
+function addLog(pid, text) { const p = state.pets.find(x=>x.id===pid); p.logs.unshift({ time: nowStr(), by: currentStaff.name, text }); saveState(); renderApp(); }
+function addCustomLog(pid) { const i = document.getElementById("cLogInp"); const v = clean(i.value, 160); if (!v) return; addLog(pid, v); i.value = ""; }
+
+function openReadinessGate() {
+  const p = state.pets.find(x=>x.id===selectedPetId); if (!p) return;
+  const done = Object.keys(p.checklist).length;
+  const hasPhoto = p.photos.length > 0;
+  const pending = p.addons.filter(a => a.status === "Pending Desk").length;
+  openModal(`
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><strong style="font-size:17px;">Pre-Pickup Readiness Gate</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="card" style="background:var(--surface2);font-size:13px;line-height:1.9;">
+      <div>${done>=CARE_POINTS.length?'✅':'⚠️'} Care Checklist (${done}/${CARE_POINTS.length})</div>
+      <div>${hasPhoto?'✅':'⚠️'} Before/After Photos for Report Card (${p.photos.length})</div>
+      <div>${pending===0?'✅':'⚠️'} Pending Front Desk Add-Ons (${pending})</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+      <button class="btn btn-primary" onclick="markPetReady('${p.id}')">Confirm &amp; Notify Front Desk ✓</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Go Back</button>
+    </div>
+  `);
+}
+function markPetReady(pid) {
+  const p = state.pets.find(x=>x.id===pid);
+  p.status = "Ready for Pickup";
+  sendPacket("PET_READY", { ticketId: p.id, petName: p.petName, staffName: currentStaff.name, checklistSummary: `${Object.keys(p.checklist).length}/${CARE_POINTS.length} Done`, photosCount: p.photos.length, photos: p.photos.slice(0, 6).map(ph => ({ type: ph.type, caption: ph.caption, src: ph.src })) }, `${p.petName} Ready for Pickup`);
+  saveState(); closeModal(); activeTab = "pets"; petFilter = "ready"; renderApp();
+  showToast(`${p.petName} sent to Front Desk for Pickup!`, () => { p.status = "Active"; saveState(); renderApp(); });
+}
+
+function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.remove("hidden"); }
+function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
+function openShiftModal() {
+  openModal(`
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><strong style="font-size:17px;">Shift &amp; Switch Staff</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="card" style="background:var(--surface2);"><strong>${currentStaff.name}</strong> · ${currentStaff.role}<br><span style="font-size:12px;color:var(--green);">Clocked In: ${shiftDur(currentStaff.clockedInAt)}</span></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-primary" onclick="switchStaff()">Switch Staff (Stay Clocked In)</button>
+      <button class="btn btn-red" onclick="clockOutStaff()">Clock Out &amp; End Shift</button>
+    </div>
+  `);
+}
+function switchStaff() { closeModal(); currentStaff = null; document.getElementById("appShell").classList.add("hidden"); document.getElementById("pinGate").classList.remove("hidden"); renderPinGate(); }
+function clockOutStaff() {
+  const d = shiftDur(currentStaff.clockedInAt);
+  sendPacket("SHIFT_CLOCK", { staffName: currentStaff.name, action: `clocked out (${d})` }, `${currentStaff.name} Clock-Out (${d})`);
+  currentStaff.clockedInAt = null; saveState(); switchStaff();
+}
+function openSettingsModal() {
+  openModal(`
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px;"><strong style="font-size:17px;">Staff App Settings</strong><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <button class="btn btn-secondary" onclick="state.wetMode=!state.wetMode;saveState();renderApp();openSettingsModal()">Wet-Hands / Big-Tap Mode: ${state.wetMode?'ON':'OFF'}</button>
+      <button class="btn btn-secondary" onclick="state.theme=state.theme==='dark'?'light':'dark';saveState();renderApp();openSettingsModal()">Theme: ${state.theme.toUpperCase()}</button>
+      <button class="btn btn-red" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();saveState();applyBrand();requestBrand();closeModal();switchStaff();}">Reset Demo Data</button>
+    </div>
+  `);
+}
+
+applyBrand();
+renderPinGate();
+requestBrand();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>WrenchFlow Tech App v1.3.1 Polished</title>
+<title>WrenchFlow Tech App v1.3.2 Polished</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -47,10 +47,10 @@
   /* PIN CLOCK-IN GATE */
   .pin-gate {
     position: fixed; inset: 0; z-index: 900; background: var(--bg);
-    display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+    display: flex; align-items: flex-start; justify-content: center; padding: 16px; overflow-y: auto;
   }
   .pin-card {
-    width: 100%; max-width: 410px; background: var(--surface);
+    width: 100%; margin: auto; max-width: 410px; background: var(--surface);
     border: 1px solid var(--border); border-radius: 20px; padding: 22px;
   }
   .brand-mark {
@@ -428,6 +428,8 @@ function requestBrand() {
   if (!bc) return;
   try { bc.postMessage({ source: "tech", type: "BRAND_REQUEST", payload: {}, ts: Date.now() }); } catch(e) {}
 }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
 function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
 function showToast(msg, undoFn) {
   document.getElementById("toastMsg").textContent = msg;
@@ -506,7 +508,7 @@ if (bc) {
 function renderPinGate() {
   document.getElementById("demoTechList").innerHTML = state.techs.map(t => `
     <div class="demo-row">
-      <div><strong>${t.name}</strong> <span style="color:var(--muted);">· ${t.role} (PIN: ${t.pin})</span></div>
+      <div><strong>${esc(t.name)}</strong> <span style="color:var(--muted);">· ${esc(t.role)} (PIN: ${t.pin})</span></div>
       <button class="btn btn-sm btn-primary" onclick="clockInWithPin('${t.pin}')">Login</button>
     </div>
   `).join("");
@@ -544,7 +546,7 @@ function shiftDuration(ts) {
   return `${Math.floor(mins/60)}h ${String(mins%60).padStart(2,"0")}m`;
 }
 setInterval(() => {
-  if (currentTech) document.getElementById("hdrTechText").textContent = `${currentTech.name} · ${shiftDuration(currentTech.clockedInAt)}`;
+  if (currentTech) document.getElementById("hdrTechText").textContent = `${esc(currentTech.name)} · ${shiftDuration(currentTech.clockedInAt)}`;
 }, 15000);
 
 /* RENDER APP */
@@ -552,7 +554,7 @@ function renderApp() {
   if (!currentTech) return;
   document.documentElement.setAttribute("data-theme", state.theme);
   document.body.classList.toggle("glove-mode", !!state.gloveMode);
-  document.getElementById("hdrTechText").textContent = `${currentTech.name} · ${shiftDuration(currentTech.clockedInAt)}`;
+  document.getElementById("hdrTechText").textContent = `${esc(currentTech.name)} · ${shiftDuration(currentTech.clockedInAt)}`;
 
   const sp = document.getElementById("syncPill");
   sp.className = "sync-pill" + (state.offlineMode ? " offline" : "");
@@ -596,15 +598,15 @@ function renderJobsTab() {
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
               <strong style="color:var(--accent);">${j.id}</strong>
-              <span class="badge badge-muted">${j.bay}</span>
+              <span class="badge badge-muted">${esc(j.bay)}</span>
               <span class="badge ${dp.cls}">${dp.label}</span>
             </div>
-            <div style="font-size:16px;font-weight:800;">${j.vehicle}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${j.plate} · ${j.mileage}</div>
-            <div style="font-size:13px;margin-top:6px;">${j.concern}</div>
-            ${j.handoff ? `<div class="handoff-bar"><span>⚠ ${j.handoff}</span></div>` : ""}
+            <div style="font-size:16px;font-weight:800;">${esc(j.vehicle)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(j.plate)} · ${esc(j.mileage)}</div>
+            <div style="font-size:13px;margin-top:6px;">${esc(j.concern)}</div>
+            ${j.handoff ? `<div class="handoff-bar"><span>⚠ ${esc(j.handoff)}</span></div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
-              ${(j.crew||[]).map(c => `<span class="chip">${c.name}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
+              ${(j.crew||[]).map(c => `<span class="chip">${esc(c.name)}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
             </div>
           </div>
           <div class="chevron">›</div>
@@ -629,8 +631,8 @@ function renderActiveJobTab() {
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
-          <strong style="color:var(--accent);">${j.id}</strong> · <span style="font-size:12px;color:var(--muted);">${j.bay}</span>
-          <div style="font-size:17px;font-weight:900;">${j.vehicle}</div>
+          <strong style="color:var(--accent);">${j.id}</strong> · <span style="font-size:12px;color:var(--muted);">${esc(j.bay)}</span>
+          <div style="font-size:17px;font-weight:900;">${esc(j.vehicle)}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <span style="font-family:monospace;font-weight:800;font-size:14px;">${m}:${s}</span>
@@ -638,8 +640,8 @@ function renderActiveJobTab() {
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-        <button class="chip" onclick="copyChip('${j.plate}','Plate copied!')">Plate: ${j.plate} ⧉</button>
-        <button class="chip" onclick="copyChip('${j.vin}','VIN copied!')">VIN: ${j.vin.slice(-8)} ⧉</button>
+        <button class="chip" onclick="copyChip('${esc(j.plate)}','Plate copied!')">Plate: ${esc(j.plate)} ⧉</button>
+        <button class="chip" onclick="copyChip('${esc(j.vin)}','VIN copied!')">VIN: ${j.vin.slice(-8)} ⧉</button>
       </div>
       <div class="handoff-bar">
         <span>⚠ ${j.handoff || "No shift handoff warning set."}</span>
@@ -674,7 +676,7 @@ function renderDviSub(j) {
           <div class="dvi-row">
             <div style="flex:1;min-width:160px;">
               <div style="font-weight:700;font-size:13px;">${idx+1}. ${pt}</div>
-              ${rec.note ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Note: ${rec.note}</div>` : ""}
+              ${rec.note ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Note: ${esc(rec.note)}</div>` : ""}
             </div>
             <div class="dvi-btns">
               <button class="dvi-b ${rec.st==='pass'?'pass':''}" onclick="setDvi('${j.id}',${idx},'pass')">Pass</button>
@@ -709,9 +711,9 @@ function renderPhotosSub(j) {
       <div class="photo-grid">
         ${before.map(p => `
           <div class="photo-tile" onclick="openLightbox('${j.id}','${p.id}')">
-            <img src="${p.src}" alt="${p.caption}">
+            <img src="${p.src}" alt="${esc(p.caption)}">
             <button class="photo-del" onclick="event.stopPropagation();deletePhoto('${j.id}','${p.id}')">×</button>
-            <div class="photo-cap">${p.caption}</div>
+            <div class="photo-cap">${esc(p.caption)}</div>
           </div>
         `).join("") || `<div style="font-size:12px;color:var(--muted);">No before photos yet.</div>`}
       </div>
@@ -727,9 +729,9 @@ function renderPhotosSub(j) {
       <div class="photo-grid">
         ${after.map(p => `
           <div class="photo-tile" onclick="openLightbox('${j.id}','${p.id}')">
-            <img src="${p.src}" alt="${p.caption}">
+            <img src="${p.src}" alt="${esc(p.caption)}">
             <button class="photo-del" onclick="event.stopPropagation();deletePhoto('${j.id}','${p.id}')">×</button>
-            <div class="photo-cap">${p.caption}</div>
+            <div class="photo-cap">${esc(p.caption)}</div>
           </div>
         `).join("") || `<div style="font-size:12px;color:var(--muted);">No after photos yet.</div>`}
       </div>
@@ -750,7 +752,7 @@ function renderPartsSub(j) {
     ${j.parts.map(p => `
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
-          <strong>${p.item}</strong>
+          <strong>${esc(p.item)}</strong>
           <div style="font-size:12px;color:var(--muted);">${p.note || "Sent to front desk"}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
@@ -767,7 +769,7 @@ function renderCrewSub(j) {
     <div class="card">
       <strong>Assigned Crew</strong>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-        ${(j.crew||[]).map(c => `<span class="chip">${c.name}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
+        ${(j.crew||[]).map(c => `<span class="chip">${esc(c.name)}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
       </div>
     </div>
     <div class="card">
@@ -781,7 +783,7 @@ function renderCrewSub(j) {
       </div>
       ${j.logs.map(l => `
         <div style="font-size:12px;padding:7px 0;border-bottom:1px solid var(--border);">
-          <strong style="color:var(--accent);">${l.time}</strong> · <strong>${l.by}:</strong> ${l.text}
+          <strong style="color:var(--accent);">${l.time}</strong> · <strong>${esc(l.by)}:</strong> ${esc(l.text)}
         </div>
       `).join("") || `<div style="font-size:12px;color:var(--muted);">No work notes logged yet.</div>`}
     </div>
@@ -804,7 +806,7 @@ function renderSyncTab() {
       <strong>Active Shift Roster</strong>
       ${state.techs.map(t => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
-          <div><strong>${t.name}</strong> <span style="color:var(--muted);">· ${t.role}</span></div>
+          <div><strong>${esc(t.name)}</strong> <span style="color:var(--muted);">· ${esc(t.role)}</span></div>
           <span class="badge ${t.clockedInAt?'badge-green':'badge-muted'}">${t.clockedInAt ? 'Clocked In · ' + shiftDuration(t.clockedInAt) : 'Off Shift'}</span>
         </div>
       `).join("")}
@@ -813,7 +815,7 @@ function renderSyncTab() {
       <strong>OFFICE-DESK-PC Sync Log</strong>
       ${state.syncLog.slice(0,12).map(s => `
         <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);">
-          <strong style="color:var(--accent);">${s.time}</strong> · ${s.text}
+          <strong style="color:var(--accent);">${s.time}</strong> · ${esc(s.text)}
         </div>
       `).join("")}
     </div>
@@ -897,20 +899,20 @@ function openLightbox(jobId, pid) {
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
     <img src="${p.src}" style="width:100%;border-radius:12px;margin-bottom:10px;">
-    <input id="lbCap" class="input" value="${p.caption}" style="margin-bottom:10px;">
+    <input id="lbCap" class="input" value="${esc(p.caption)}" style="margin-bottom:10px;">
     <button class="btn btn-primary" style="width:100%;" onclick="saveCaption('${jobId}','${pid}')">Save Caption</button>
   `);
 }
 function saveCaption(jobId, pid) {
   const j = state.jobs.find(x => x.id === jobId);
   const p = j.photos.find(x => x.id === pid);
-  p.caption = document.getElementById("lbCap").value.trim() || p.caption;
+  p.caption = clean(document.getElementById("lbCap").value, 40) || p.caption;
   saveState(); closeModal(); renderApp();
 }
 function requestPart(jobId) {
-  const item = document.getElementById("prItem").value.trim();
+  const item = clean(document.getElementById("prItem").value, 80);
   if (!item) return;
-  const note = document.getElementById("prNote").value.trim();
+  const note = clean(document.getElementById("prNote").value, 160);
   const j = state.jobs.find(x => x.id === jobId);
   j.parts.unshift({ id: "pr-" + Date.now(), item, note, status: "Pending Office" });
   sendPacket("PARTS_REQUEST", { woId: j.id, vehicle: j.vehicle, techName: currentTech.name, item, note }, `Parts Request: ${item}`);
@@ -931,8 +933,8 @@ function addLog(jobId, text) {
 }
 function addCustomLog(jobId) {
   const inp = document.getElementById("customLogInp");
-  if (!inp.value.trim()) return;
-  addLog(jobId, inp.value.trim());
+  if (!clean(inp.value, 160)) return;
+  addLog(jobId, clean(inp.value, 160));
   inp.value = "";
 }
 function simOfficeDispatch() {
@@ -996,7 +998,7 @@ function openShiftModal() {
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
     <div class="card" style="background:var(--surface2);">
-      <strong>${currentTech.name}</strong> · ${currentTech.role}<br>
+      <strong>${esc(currentTech.name)}</strong> · ${esc(currentTech.role)}<br>
       <span style="font-size:12px;color:var(--green);">Clocked In: ${shiftDuration(currentTech.clockedInAt)}</span>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">

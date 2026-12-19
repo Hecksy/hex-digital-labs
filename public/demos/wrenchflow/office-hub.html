@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>WrenchFlow Office Hub v1.2.4 Polished</title>
+<title>WrenchFlow Office Hub v1.2.5 Polished</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -48,11 +48,11 @@
   .pin-gate {
     position: fixed; inset: 0; z-index: 900;
     background: var(--bg);
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: flex-start; justify-content: center;
     padding: 16px; overflow-y: auto;
   }
   .pin-card {
-    width: 100%; max-width: 420px;
+    width: 100%; margin: auto; max-width: 420px;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: 20px; padding: 24px; box-shadow: var(--shadow);
   }
@@ -525,6 +525,8 @@ function calcWoTotals(wo) {
   const profit = laborTotal + (partsRetail - partsCost);
   return { laborHrs, laborTotal, partsRetail, partsCost, subtotal, tax, total, profit };
 }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
 function nowStr() {
   return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 }
@@ -595,7 +597,7 @@ function renderPinGate() {
   list.innerHTML = state.users.filter(u => u.pin !== "4444").map(u => `
     <div class="demo-pin-row">
       <div>
-        <strong>${u.name}</strong> <span style="color:var(--muted);">(${u.roleTitle})</span>
+        <strong>${esc(u.name)}</strong> <span style="color:var(--muted);">(${esc(u.roleTitle)})</span>
         <div style="font-size:11px;color:var(--muted);">PIN: <strong>${u.pin}</strong> · ${u.role === "owner" ? "Full Business Access" : "Intake & Personal Pay Only"}</div>
       </div>
       <button class="demo-pin-btn" onclick="loginWithPin('${u.pin}')">Login</button>
@@ -723,7 +725,7 @@ function renderApp() {
   const rBadge = document.getElementById("hdrRoleBadge");
   rBadge.textContent = isOwner ? "OWNER" : "EMPLOYEE";
   rBadge.className = "badge " + (isOwner ? "badge-amber" : "badge-blue");
-  document.getElementById("hdrUserName").textContent = `${currentUser.name} · ${currentUser.roleTitle}`;
+  document.getElementById("hdrUserName").textContent = `${esc(currentUser.name)} · ${esc(currentUser.roleTitle)}`;
   document.getElementById("ownerSettingsBtn").classList.toggle("hidden", !isOwner);
 
   const pendingApprovals = state.approvals.filter(a => a.status === "Pending").length;
@@ -804,11 +806,11 @@ function renderDashboard(isOwner) {
               <div><span class="wo-id">${wo.id}</span> <span class="badge ${stBadge}">${wo.status}</span></div>
               <strong style="color:var(--accent);font-size:15px;">${fmtMoney(t.total)}</strong>
             </div>
-            <div class="wo-veh">${wo.vehicle}</div>
-            <div class="wo-meta">${wo.clientName} · ${wo.plate} · ${wo.bay}</div>
-            <div class="concern-box">${wo.concern}</div>
+            <div class="wo-veh">${esc(wo.vehicle)}</div>
+            <div class="wo-meta">${esc(wo.clientName)} · ${esc(wo.plate)} · ${esc(wo.bay)}</div>
+            <div class="concern-box">${esc(wo.concern)}</div>
             <div class="crew-row">
-              ${(wo.crew || []).map(c => `<span class="crew-pill ${c.lead ? 'lead' : ''}">${c.name}${c.lead ? ' (Lead)' : ''} · ${c.hours}h</span>`).join("")}
+              ${(wo.crew || []).map(c => `<span class="crew-pill ${c.lead ? 'lead' : ''}">${esc(c.name)}${c.lead ? ' (Lead)' : ''} · ${c.hours}h</span>`).join("")}
             </div>
             <div class="card-actions">
               <button class="btn btn-secondary btn-sm" onclick="openEditCrewModal('${wo.id}')">+ Edit Crew</button>
@@ -843,10 +845,10 @@ function renderApprovals(isOwner) {
         <div class="card">
           <div class="wo-top">
             <div><span class="wo-id">${a.woId}</span> <span class="badge badge-red">Awaiting Approval</span></div>
-            <span style="font-size:12px;color:var(--muted);">From ${a.techName}</span>
+            <span style="font-size:12px;color:var(--muted);">From ${esc(a.techName)}</span>
           </div>
-          <div class="wo-veh">${a.item}</div>
-          <div class="wo-meta">${a.vehicle} · "${a.note}"</div>
+          <div class="wo-veh">${esc(a.item)}</div>
+          <div class="wo-meta">${esc(a.vehicle)} · "${esc(a.note)}"</div>
           ${isOwner ? `
             <div class="row-2" style="margin-top:12px;">
               <div class="field"><label>Shop Cost (${state.settings.currency})</label><input class="input" type="number" value="${a.shopCost}" onchange="updateApprovalField('${a.id}','shopCost',this.value)"></div>
@@ -884,8 +886,8 @@ function renderApprovals(isOwner) {
           <div><span class="wo-id">${w.id}</span> <span class="badge badge-green">Tech Completed</span></div>
           <strong>${fmtMoney(calcWoTotals(w).total)}</strong>
         </div>
-        <div class="wo-veh">${w.vehicle} — ${w.clientName}</div>
-        <div class="wo-meta">DVI: ${w.dviSummary} · ${w.photosCount} Photos Synced</div>
+        <div class="wo-veh">${esc(w.vehicle)} — ${esc(w.clientName)}</div>
+        <div class="wo-meta">DVI: ${esc(w.dviSummary)} · ${w.photosCount} Photos Synced</div>
         <div class="card-actions" style="margin-top:12px;">
           <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${w.id}')">Copy Pickup SMS</button>
           <button class="btn btn-secondary btn-sm" onclick="openInvoiceModal('${w.id}')">Invoice / Print</button>
@@ -910,14 +912,14 @@ function renderClients() {
       ${state.clients.map(c => `
         <div class="card">
           <div class="wo-top">
-            <div class="wo-veh">${c.name}</div>
+            <div class="wo-veh">${esc(c.name)}</div>
             <span class="badge ${c.type.includes('Fleet') ? 'badge-blue' : 'badge-muted'}">${c.type}</span>
           </div>
-          <div class="wo-meta">${c.phone} · Terms: <strong>${c.terms}</strong> · Next Due: ${c.nextService}</div>
+          <div class="wo-meta">${esc(c.phone)} · Terms: <strong>${esc(c.terms)}</strong> · Next Due: ${c.nextService}</div>
           <div class="concern-box">${c.vehicles.join("<br>")}</div>
           <div class="card-actions">
             <button class="btn btn-primary btn-sm" onclick="openIntakeModal('${c.id}')">Start Intake →</button>
-            <button class="btn btn-secondary btn-sm" onclick="copyText('Hi ${c.name}, this is ${state.settings.shopName}. Your vehicle is due for scheduled service soon—reply to book a bay!','Reminder SMS copied!')">Copy Reminder SMS</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${c.id}')">Copy Reminder SMS</button>
           </div>
         </div>
       `).join("")}
@@ -951,7 +953,7 @@ function renderParts(isOwner) {
             return `
               <tr>
                 <td><strong>${p.sku}</strong></td>
-                <td>${p.name}</td>
+                <td>${esc(p.name)}</td>
                 <td>${p.stock}</td>
                 ${isOwner ? `<td>${fmtMoney(p.shopCost)}</td><td>${p.markupPct}%</td>` : ""}
                 <td><strong>${fmtMoney(retail)}</strong></td>
@@ -989,8 +991,8 @@ function renderPayroll(isOwner) {
             const pay = u.clockedHrs * u.hourlyRate;
             return `
               <tr>
-                <td><strong>${u.name}</strong></td>
-                <td>${u.roleTitle}</td>
+                <td><strong>${esc(u.name)}</strong></td>
+                <td>${esc(u.roleTitle)}</td>
                 <td>${u.clockedHrs.toFixed(1)}h</td>
                 <td>${u.billedHrs.toFixed(1)}h</td>
                 <td><span class="badge ${parseInt(eff)>=100 ? 'badge-green' : 'badge-muted'}">${eff}</span></td>
@@ -1023,10 +1025,10 @@ function renderBackup() {
       ${state.devices.map(d => `
         <div class="card">
           <div class="wo-top">
-            <div class="wo-veh">${d.name}</div>
+            <div class="wo-veh">${esc(d.name)}</div>
             <span class="badge badge-green">${d.status}</span>
           </div>
-          <div class="wo-meta">Assigned: ${d.tech} · Last Backup: <strong>${d.lastSync}</strong></div>
+          <div class="wo-meta">Assigned: ${esc(d.tech)} · Last Backup: <strong>${d.lastSync}</strong></div>
           <div style="font-size:12px;color:var(--muted);margin-top:8px;">${d.packets} incremental packets stored in <code>Documents/WrenchFlow/Backups/</code></div>
         </div>
       `).join("")}
@@ -1036,7 +1038,7 @@ function renderBackup() {
       ${state.auditLog.slice(0, 10).map(a => `
         <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;">
           <span style="color:var(--accent);font-weight:700;min-width:68px;">${a.time}</span>
-          <span>${a.text}</span>
+          <span>${esc(a.text)}</span>
         </div>
       `).join("")}
     </div>
@@ -1095,6 +1097,10 @@ function completeWo(woId) {
   addAudit(`${currentUser.name} closed & marked paid: ${wo.id}`);
   saveState(); renderApp();
   showToast(`${wo.id} marked Paid & Closed`, () => { wo.status = prev; saveState(); renderApp(); });
+}
+function copyReminderSms(id) {
+  const c = state.clients.find(x => x.id === id); if (!c) return;
+  copyText(`Hi ${c.name}, this is ${state.settings.shopName}. Your vehicle is due for scheduled service soon—reply to book a bay!`, "Reminder SMS copied!");
 }
 function copyText(txt, msg) {
   navigator.clipboard?.writeText(txt).catch(()=>{});
@@ -1184,8 +1190,8 @@ function openSessionModal() {
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
     <div class="card" style="background:var(--surface2);">
-      <div style="font-weight:800;font-size:16px;">${currentUser.name}</div>
-      <div style="font-size:12px;color:var(--muted);">${currentUser.roleTitle} · ${currentUser.role.toUpperCase()}</div>
+      <div style="font-weight:800;font-size:16px;">${esc(currentUser.name)}</div>
+      <div style="font-size:12px;color:var(--muted);">${esc(currentUser.roleTitle)} · ${currentUser.role.toUpperCase()}</div>
     </div>
     <div class="field">
       <label>Auto-Lock Inactivity Timeout</label>
@@ -1215,7 +1221,7 @@ function openIntakeModal(preClientId) {
     <div class="field">
       <label>Client</label>
       <select id="inClient" class="input" onchange="toggleNewClientRow()">
-        ${state.clients.map(c => `<option value="${c.id}" ${c.id === preClientId ? 'selected' : ''}>${c.name} (${c.type})</option>`).join("")}
+        ${state.clients.map(c => `<option value="${c.id}" ${c.id === preClientId ? 'selected' : ''}>${esc(c.name)} (${c.type})</option>`).join("")}
         <option value="__new__">+ New Client</option>
       </select>
     </div>
@@ -1242,7 +1248,7 @@ function openIntakeModal(preClientId) {
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         ${techs.map((t, idx) => `
           <label style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer;">
-            <input type="checkbox" class="inTechChk" value="${t.id}" data-name="${t.name}" ${idx === 0 ? 'checked' : ''}> ${t.name}
+            <input type="checkbox" class="inTechChk" value="${t.id}" data-name="${esc(t.name)}" ${idx === 0 ? 'checked' : ''}> ${esc(t.name)}
           </label>
         `).join("")}
       </div>
@@ -1257,19 +1263,19 @@ function submitIntake() {
   let clientId = document.getElementById("inClient").value;
   let clientName = "", phone = "";
   if (clientId === "__new__") {
-    clientName = document.getElementById("inNewName").value.trim() || "Walk-In Customer";
-    phone = document.getElementById("inNewPhone").value.trim() || "555-0100";
+    clientName = clean(document.getElementById("inNewName").value, 40) || "Walk-In Customer";
+    phone = clean(document.getElementById("inNewPhone").value, 20) || "555-0100";
     clientId = "cli-" + Date.now();
-    state.clients.unshift({ id: clientId, name: clientName, phone, type: "Retail", terms: "Due on Pickup", vehicles: [document.getElementById("inVeh").value.trim() || "Customer Vehicle"], nextService: "2027-06-01" });
+    state.clients.unshift({ id: clientId, name: clientName, phone, type: "Retail", terms: "Due on Pickup", vehicles: [clean(document.getElementById("inVeh").value, 50) || "Customer Vehicle"], nextService: "2027-06-01" });
   } else {
     const c = state.clients.find(x => x.id === clientId);
     clientName = c.name; phone = c.phone;
   }
-  const vehicle = document.getElementById("inVeh").value.trim() || "2020 Toyota RAV4";
-  const plate = document.getElementById("inPlate").value.trim() || "NEW-101";
+  const vehicle = clean(document.getElementById("inVeh").value, 50) || "2020 Toyota RAV4";
+  const plate = clean(document.getElementById("inPlate").value, 16) || "NEW-101";
   const bay = document.getElementById("inBay").value;
   const totalHrs = Math.max(0.5, Number(document.getElementById("inHrs").value) || 1.5);
-  const concern = document.getElementById("inConcern").value.trim() || "General inspection & diagnostics";
+  const concern = clean(document.getElementById("inConcern").value, 200) || "General inspection & diagnostics";
   const checked = [...document.querySelectorAll(".inTechChk:checked")];
   const chosen = checked.length ? checked : [{ value: "tech-1", dataset: { name: "Austin F." } }];
   const splitHrs = Number((totalHrs / chosen.length).toFixed(2));
@@ -1306,7 +1312,7 @@ function openEditCrewModal(woId) {
       return `
         <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
           <label style="display:flex;align-items:center;gap:8px;font-weight:700;">
-            <input type="checkbox" class="ecChk" value="${t.id}" data-name="${t.name}" ${existing ? 'checked' : ''}> ${t.name}
+            <input type="checkbox" class="ecChk" value="${t.id}" data-name="${esc(t.name)}" ${existing ? 'checked' : ''}> ${esc(t.name)}
           </label>
           <input type="number" step="0.5" class="input ecHrs" data-id="${t.id}" value="${existing ? existing.hours : 1.0}" style="width:90px;">
         </div>
@@ -1334,7 +1340,7 @@ function openInvoiceModal(woId) {
   const html = `
     <div style="display:flex;justify-content:space-between;border-bottom:2px solid #cbd5e1;padding-bottom:12px;margin-bottom:14px;">
       <div>
-        <div style="font-size:20px;font-weight:900;">${state.settings.shopName}</div>
+        <div style="font-size:20px;font-weight:900;">${esc(state.settings.shopName)}</div>
         <div style="font-size:12px;opacity:.75;">Work Order / Customer Invoice</div>
       </div>
       <div style="text-align:right;">
@@ -1343,15 +1349,15 @@ function openInvoiceModal(woId) {
       </div>
     </div>
     <div style="margin-bottom:12px;font-size:13px;">
-      <strong>Customer:</strong> ${wo.clientName} (${wo.phone})<br>
-      <strong>Vehicle:</strong> ${wo.vehicle} · Plate: ${wo.plate} · ${wo.mileage} ${state.settings.unit}<br>
-      <strong>Concern:</strong> ${wo.concern}
+      <strong>Customer:</strong> ${esc(wo.clientName)} (${esc(wo.phone)})<br>
+      <strong>Vehicle:</strong> ${esc(wo.vehicle)} · Plate: ${esc(wo.plate)} · ${esc(wo.mileage)} ${state.settings.unit}<br>
+      <strong>Concern:</strong> ${esc(wo.concern)}
     </div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
       <thead><tr><th style="text-align:left;border-bottom:1px solid #94a3b8;padding:6px 0;">Description</th><th style="text-align:right;border-bottom:1px solid #94a3b8;padding:6px 0;">Amount</th></tr></thead>
       <tbody>
         <tr><td style="padding:7px 0;">Shop Labor (${t.laborHrs} hrs @ ${fmtMoney(state.settings.laborRate)}/hr)</td><td style="text-align:right;">${fmtMoney(t.laborTotal)}</td></tr>
-        ${wo.parts.map(p => `<tr><td style="padding:7px 0;">${p.name} (x${p.qty})</td><td style="text-align:right;">${fmtMoney(calcPartPrice(p)*p.qty)}</td></tr>`).join("")}
+        ${wo.parts.map(p => `<tr><td style="padding:7px 0;">${esc(p.name)} (x${p.qty})</td><td style="text-align:right;">${fmtMoney(calcPartPrice(p)*p.qty)}</td></tr>`).join("")}
       </tbody>
     </table>
     <div style="text-align:right;font-size:13px;line-height:1.8;">
@@ -1400,7 +1406,7 @@ function openSettingsModal() {
       <div class="modal-title">Owner Shop Settings</div>
       <button class="icon-btn" onclick="closeModal()">✕</button>
     </div>
-    <div class="field"><label>Shop Name</label><input id="setShopName" class="input" value="${state.settings.shopName}"></div>
+    <div class="field"><label>Shop Name</label><input id="setShopName" class="input" value="${esc(state.settings.shopName)}"></div>
     <div class="row-2">
       <div class="field"><label>Region / Tax Preset</label>
         <select id="setRegion" class="input">
@@ -1434,7 +1440,7 @@ function pickAccent(c) {
   root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
 }
 function saveSettings() {
-  state.settings.shopName = document.getElementById("setShopName").value.trim() || "Apex Auto Works";
+  state.settings.shopName = clean(document.getElementById("setShopName").value, 40) || "Apex Auto Works";
   const rk = document.getElementById("setRegion").value;
   const r = REGIONS[rk] || REGIONS.US;
   state.settings.region = rk;

@@ -191,9 +191,33 @@ textarea.input { min-height: 105px; resize: vertical; }
 }
 
 /* WrenchFlow feature banner and quote-form note */
-.wf-feature { border-left-color: #f59e0b; }
-.wf-feature h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 12px; }
-.wf-feature p { color: var(--muted); }
-.wf-feature-actions { margin-top: 20px; }
+
 .ask-note { border-left: 3px solid var(--warning); background: rgba(251, 191, 36, 0.08); padding: 10px 12px; border-radius: 3px; }
 .site-footer .nav-links { flex-wrap: wrap; row-gap: 8px; }
+
+/* Demos + Why HEX sections */
+.demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 6px; }
+.why-table-wrap { overflow-x: auto; border: 1px solid var(--border-strong); border-radius: var(--radius-card); background: var(--surface); }
+.why-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 640px; }
+.why-table th, .why-table td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.why-table thead th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: var(--surface-alt); }
+.why-table thead th.why-hex-col { color: var(--primary); }
+.why-table tbody th { color: var(--fg); font-weight: 600; width: 20%; }
+.why-table td { color: var(--muted); width: 36%; }
+.why-table td:last-child { color: var(--fg); background: rgba(34, 211, 238, 0.05); border-left: 2px solid var(--primary); }
+.why-table tbody tr:last-child th, .why-table tbody tr:last-child td { border-bottom: 0; }
+.why-math { margin-top: 24px; }
+.why-fine { margin-top: 16px; }
+@media (max-width: 700px) {
+  .why-table-wrap { overflow: visible; border: 0; background: none; }
+  .why-table, .why-table tbody, .why-table tr, .why-table th, .why-table td { display: block; width: auto !important; min-width: 0; }
+  .why-table { min-width: 0; }
+  .why-table thead { display: none; }
+  .why-table tbody tr { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-card); margin-bottom: 12px; overflow: hidden; }
+  .why-table tbody th { padding: 12px 16px 4px; border: 0; }
+  .why-table td { padding: 8px 16px; border: 0; }
+  .why-table td::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 2px; }
+  .why-table td:last-child { border-left: 2px solid var(--primary); margin-top: 6px; }
+  .why-table td:last-child::before { color: var(--primary); }
+  .why-table tbody tr:last-child th, .why-table tbody tr:last-child td { border-bottom: 0; }
+}

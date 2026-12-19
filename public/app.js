@@ -570,17 +570,36 @@ adminForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Arriving from the WrenchFlow page (/?ask=wrenchflow#quote): show a short note and
-// start the notes box with a prompt. A note the visitor already typed is never replaced.
+// Arriving from a demo page (/?ask=wrenchflow#quote or /?ask=pawflow#quote): show a short
+// note and start the notes box with a prompt. A note the visitor already typed is never replaced.
+const ASK_PRODUCTS = {
+  wrenchflow: {
+    name: "WrenchFlow",
+    link: "/wrenchflow/#packages",
+    notes: "I'd like a quote for WrenchFlow (garage shop management).\nNumber of bays: \nNumber of mechanics: \nAnything else: "
+  },
+  pawflow: {
+    name: "PawFlow",
+    link: "/pawflow/#packages",
+    notes: "I'd like a quote for PawFlow (grooming salon / daycare management).\nNumber of grooming tables or daycare runs: \nNumber of staff: \nAnything else: "
+  }
+};
 function applyAskParam() {
   let ask = "";
   try { ask = new URLSearchParams(location.search).get("ask") || ""; } catch (e) {}
-  if (ask !== "wrenchflow") return;
+  const info = Object.prototype.hasOwnProperty.call(ASK_PRODUCTS, ask) ? ASK_PRODUCTS[ask] : null;
+  if (!info) return;
   const note = document.getElementById("ask-note");
-  if (note) note.hidden = false;
+  if (note) {
+    const nm = document.getElementById("ask-name");
+    const lk = document.getElementById("ask-link");
+    if (nm) nm.textContent = info.name;
+    if (lk) { lk.href = info.link; lk.textContent = info.name + " packages"; }
+    note.hidden = false;
+  }
   const notes = document.getElementById("q-notes");
   if (notes && !notes.value.trim()) {
-    notes.value = "I'd like a quote for WrenchFlow (garage shop management).\nNumber of bays: \nNumber of mechanics: \nAnything else: ";
+    notes.value = info.notes;
     saveDraft();
   }
   try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
