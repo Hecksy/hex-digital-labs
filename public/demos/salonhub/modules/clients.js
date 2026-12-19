@@ -11,7 +11,7 @@ window.SHClients = (function () {
   function addClient() {
     var name = prompt("Client Full Name:");
     if (!name || !name.trim()) return;
-    var phone = prompt("Phone Number:", "506-555-");
+    var phone = prompt("Phone Number:", "555-555-");
     var alerts = prompt("Allergy / Scalp / Chair Preference Alert (optional):", "");
     var st = window.SHApp.state;
     var cl = {

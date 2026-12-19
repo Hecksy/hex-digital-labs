@@ -63,7 +63,7 @@ window.SHStorage = (function () {
       ],
       clients: [
         {
-          id: "cl-1", name: "Chloe Tremblay", phone: "506-555-0142", preferredStylistId: "st-1",
+          id: "cl-1", name: "Chloe Tremblay", phone: "555-555-0142", preferredStylistId: "st-1",
           alerts: "Sensitive scalp — ammonia-free color only. Prefers quiet chair.",
           formulas: [
             { date: "2026-11-14", mix: "Root: 6N + 6G (1:1) w/ 20vol (30m) | Gloss: 9V + Clear (15m)", stylist: "Maya Lin" },
@@ -72,13 +72,13 @@ window.SHStorage = (function () {
           visits: [{ date: "2026-11-14", summary: "Root Touch-Up, Blowout & Waves", total: 164.45, stylist: "Maya Lin" }]
         },
         {
-          id: "cl-2", name: "Marcus Bell", phone: "506-555-0188", preferredStylistId: "st-2",
+          id: "cl-2", name: "Marcus Bell", phone: "555-555-0188", preferredStylistId: "st-2",
           alerts: "Low skin fade, leave 1.5 inches textured on top.",
           formulas: [],
           visits: [{ date: "2026-12-01", summary: "Men's Cut & Fade", total: 43.70, stylist: "Jordan Vance" }]
         },
         {
-          id: "cl-3", name: "Hannah Brooks", phone: "506-555-0194", preferredStylistId: "st-1",
+          id: "cl-3", name: "Hannah Brooks", phone: "555-555-0194", preferredStylistId: "st-1",
           alerts: "Allergic to lavender essential oil.",
           formulas: [{ date: "2026-10-28", mix: "Partial Highlights: 20vol BlondeMe | Root Smudge: 7NA", stylist: "Maya Lin" }],
           visits: [{ date: "2026-10-28", summary: "Partial Highlights, Deep Bond Repair Mask", total: 212.75, stylist: "Maya Lin" }]

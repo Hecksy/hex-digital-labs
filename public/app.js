@@ -618,3 +618,9 @@ applyAskParam();
 applySiteConfig(siteConfig);
 loadSiteConfig();
 checkAdminHash();
+
+// Footer "Email Us" link (uses CONTACT_EMAIL defined at the top of this file).
+(function showContact() {
+  const el = document.getElementById("footer-contact");
+  if (el && CONTACT_EMAIL) { el.href = "mailto:" + CONTACT_EMAIL; el.hidden = false; }
+})();
