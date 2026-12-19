@@ -816,7 +816,7 @@ function renderDashboard(isOwner) {
               <button class="btn btn-secondary btn-sm" onclick="openEditCrewModal('${wo.id}')">+ Edit Crew</button>
               <button class="btn btn-secondary btn-sm" onclick="openInvoiceModal('${wo.id}')">Invoice / Print</button>
               ${wo.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="simulateTechReturn('${wo.id}')">Simulate Tech Return</button>` : ""}
-              ${wo.status === "Returned from Tech" ? `<button class="btn btn-green btn-sm" onclick="completeWo('${wo.id}')">Mark Paid &amp; Close ✓</button>` : ""}
+              ${wo.status === "Returned from Tech" ? `<button class="btn btn-green btn-sm" onclick="completeWo('${wo.id}')">Log Payment &amp; Close ✓</button>` : ""}
             </div>
           </div>
         `;
@@ -889,9 +889,9 @@ function renderApprovals(isOwner) {
         <div class="wo-veh">${esc(w.vehicle)} — ${esc(w.clientName)}</div>
         <div class="wo-meta">DVI: ${esc(w.dviSummary)} · ${w.photosCount} Photos Synced</div>
         <div class="card-actions" style="margin-top:12px;">
-          <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${w.id}')">Copy Pickup SMS</button>
+          <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${w.id}')">Copy Pickup Text</button>
           <button class="btn btn-secondary btn-sm" onclick="openInvoiceModal('${w.id}')">Invoice / Print</button>
-          <button class="btn btn-green btn-sm" onclick="completeWo('${w.id}')">Mark Paid &amp; Close ✓</button>
+          <button class="btn btn-green btn-sm" onclick="completeWo('${w.id}')">Log Payment &amp; Close ✓</button>
         </div>
       </div>
     `).join("")}
@@ -919,7 +919,7 @@ function renderClients() {
           <div class="concern-box">${c.vehicles.join("<br>")}</div>
           <div class="card-actions">
             <button class="btn btn-primary btn-sm" onclick="openIntakeModal('${c.id}')">Start Intake →</button>
-            <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${c.id}')">Copy Reminder SMS</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${c.id}')">Copy Reminder Text</button>
           </div>
         </div>
       `).join("")}
@@ -1100,7 +1100,7 @@ function completeWo(woId) {
 }
 function copyReminderSms(id) {
   const c = state.clients.find(x => x.id === id); if (!c) return;
-  copyText(`Hi ${c.name}, this is ${state.settings.shopName}. Your vehicle is due for scheduled service soon—reply to book a bay!`, "Reminder SMS copied!");
+  copyText(`Hi ${c.name}, this is ${state.settings.shopName}. Your vehicle is due for scheduled service soon—reply to book a bay!`, "Reminder text copied. Paste it into your phone to send.");
 }
 function copyText(txt, msg) {
   navigator.clipboard?.writeText(txt).catch(()=>{});
@@ -1110,7 +1110,7 @@ function copyPickupSms(woId) {
   const wo = state.workOrders.find(w => w.id === woId);
   if (!wo) return;
   const total = fmtMoney(calcWoTotals(wo).total);
-  copyText(`Hi ${wo.clientName}, your ${wo.vehicle} is ready for pickup at ${state.settings.shopName}! Total: ${total}.`, "Pickup SMS copied!");
+  copyText(`Hi ${wo.clientName}, your ${wo.vehicle} is ready for pickup at ${state.settings.shopName}! Total: ${total}.`, "Pickup text copied. Paste it into your phone to send.");
 }
 function exportPayrollCsv() {
   const rows = [["Employee","Role","Clocked Hrs","Billed Hrs","Hourly Rate","Gross Pay"]];
@@ -1395,7 +1395,7 @@ function openQrModal() {
         <rect x="68" y="46" width="10" height="10" fill="#0b0e14"/><rect x="42" y="70" width="12" height="12" fill="#0b0e14"/><rect x="72" y="72" width="16" height="16" fill="#0b0e14"/>
       </svg>
       <div style="margin-top:12px;font-weight:800;">http://192.168.1.50:4848</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Scan with the WrenchFlow Android Tech App (or Safari on iOS → Add to Home Screen) to pair over local Wi-Fi with zero cloud fees.</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Scan with the WrenchFlow Android Tech App to pair over local Wi-Fi with zero cloud fees. WrenchFlow supports Windows and Android devices.</div>
     </div>
   `);
 }

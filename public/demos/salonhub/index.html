@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SalonHub — Front-Desk Command Center</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("salonhub_theme_v1");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch(e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-cluster">
+        <div class="brand-mark">SH</div>
+        <div>
+          <div class="brand-title" id="brand-salon-name">SalonHub</div>
+          <div class="brand-sub" id="brand-build-tag">v1.0.0</div>
+        </div>
+      </div>
+
+      <div class="top-search-wrap">
+        <input id="top-client-search" type="search" placeholder="Search client name or phone (formulas & history)..." oninput="SHApp.handleQuickSearch(this.value)" />
+        <div id="top-search-dropdown" class="search-dropdown"></div>
+      </div>
+
+      <div class="top-actions">
+        <button class="top-pill" onclick="SHAuth.openStaffClock()">⏱ Staff Clock <span class="badge badge-success" id="top-staff-count">0 In</span></button>
+        <button class="top-pill" id="top-low-stock-pill" onclick="SHStock.openRestockList()">📦 Low Stock <span class="badge" id="top-low-stock-count">0</span></button>
+        <button class="top-pill" onclick="SHApp.switchView('settings')">⚙ Settings</button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <nav class="nav-rail">
+        <button class="nav-btn active" data-view="pos" onclick="SHApp.switchView('pos')"><span class="nav-icon">💳</span>Checkout</button>
+        <button class="nav-btn" data-view="queue" onclick="SHApp.switchView('queue')"><span class="nav-icon">💈</span>Floor</button>
+        <button class="nav-btn" data-view="clients" onclick="SHApp.switchView('clients')"><span class="nav-icon">📒</span>Clients</button>
+        <button class="nav-btn" data-view="staff" onclick="SHApp.switchView('staff')"><span class="nav-icon">✂</span>Staff</button>
+        <button class="nav-btn" data-view="stock" onclick="SHApp.switchView('stock')"><span class="nav-icon">🧴</span>Stock</button>
+      </nav>
+
+      <main class="main-stage">
+        <!-- 1. Checkout POS -->
+        <section id="view-pos" class="view-pane pos-pane active">
+          <div class="pos-left">
+            <div id="pos-cat-tabs" class="cat-tabs"></div>
+            <div id="pos-service-grid" class="service-grid"></div>
+            <div id="pos-modifier-strip" class="modifier-strip"></div>
+          </div>
+
+          <aside class="pos-right">
+            <div class="ticket-header">
+              <div class="ticket-row">
+                <select id="pos-client-select" style="flex:1;" onchange="SHPos.attachClient(this.value)"></select>
+                <button class="btn-ghost" style="padding:9px 11px;font-size:12px;font-weight:700;" onclick="SHPos.peekFormula()">🎨 Formula</button>
+              </div>
+              <div class="ticket-row">
+                <span style="font-size:12px;color:var(--muted);font-weight:700;">Stylist:</span>
+                <select id="pos-stylist-select" style="flex:1;" onchange="SHPos.setStylist(this.value)"></select>
+              </div>
+            </div>
+
+            <div id="pos-ticket-items" class="ticket-items"></div>
+
+            <div class="ticket-footer">
+              <div class="tip-row">
+                <button class="tip-btn" data-tip="0" onclick="SHPos.setTip('0')">No Tip</button>
+                <button class="tip-btn" data-tip="15" onclick="SHPos.setTip('15')">15%</button>
+                <button class="tip-btn active" data-tip="18" onclick="SHPos.setTip('18')">18%</button>
+                <button class="tip-btn" data-tip="20" onclick="SHPos.setTip('20')">20%</button>
+                <button class="tip-btn" data-tip="custom" onclick="SHPos.setTip('custom')">Custom</button>
+              </div>
+
+              <div class="totals-box">
+                <div class="totals-line"><span>Subtotal</span><span id="pos-subtotal">$0.00</span></div>
+                <div class="totals-line"><span id="pos-tax-label">Tax</span><span id="pos-tax">$0.00</span></div>
+                <div class="totals-line"><span>Tip</span><span id="pos-tip">$0.00</span></div>
+                <div class="totals-line grand"><span>Total</span><span id="pos-total">$0.00</span></div>
+              </div>
+
+              <div class="pay-methods">
+                <button class="pay-method-btn active" data-pay="Card" onclick="SHPos.setPaymentMethod('Card')">Card</button>
+                <button class="pay-method-btn" data-pay="Cash" onclick="SHPos.setPaymentMethod('Cash')">Cash</button>
+                <button class="pay-method-btn" data-pay="Split" onclick="SHPos.setPaymentMethod('Split')">Split</button>
+              </div>
+              <div style="font-size:11px;color:var(--muted);text-align:center;margin:-4px 0 8px;">Card: run it on your own terminal, then log it here. SalonHub does not process cards.</div>
+
+              <button class="btn-primary pay-cta" onclick="SHPos.completeSale(true)">Log Payment &amp; Print Receipt</button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- 2. Floor & Live Chair Board -->
+        <section id="view-queue" class="view-pane">
+          <div class="section-head">
+            <h2>Floor &amp; Live Chair Board</h2>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-dark" style="padding:10px 14px;" onclick="SHQueue.addChair()">+ Add Chair</button>
+              <button class="btn-primary" style="padding:10px 16px;" onclick="SHQueue.addWalkIn()">+ Quick Walk-In</button>
+            </div>
+          </div>
+          <div class="queue-grid">
+            <div class="queue-col"><h3>Waiting</h3><div id="queue-col-waiting" class="list-stack"></div></div>
+            <div class="queue-col"><h3>Live Chairs &amp; Stations</h3><div id="queue-col-chair" class="list-stack"></div></div>
+            <div class="queue-col"><h3>Ready to Pay</h3><div id="queue-col-ready" class="list-stack"></div></div>
+          </div>
+        </section>
+
+        <!-- 3. Client Profiles -->
+        <section id="view-clients" class="view-pane">
+          <div class="section-head">
+            <h2>Client Profiles &amp; Color Formula Book</h2>
+            <button class="btn-primary" style="padding:10px 16px;" onclick="SHClients.addClient()">+ New Client</button>
+          </div>
+          <div class="split-2">
+            <div id="clients-list" class="list-stack"></div>
+            <div id="client-detail" class="card" style="overflow-y:auto;"></div>
+          </div>
+        </section>
+
+        <!-- 4. Staff & Private Payroll -->
+        <section id="view-staff" class="view-pane">
+          <div class="section-head">
+            <h2>Stylists &amp; Payroll Tracking</h2>
+            <button class="btn-dark" style="padding:10px 16px;" onclick="SHAuth.openStaffClock()">⏱ PIN Clock-In / Out</button>
+          </div>
+          <div id="staff-roster" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-bottom:18px;"></div>
+          <div id="staff-payout-box" class="card"></div>
+        </section>
+
+        <!-- 5. Dual-Mode Stock Tracker -->
+        <section id="view-stock" class="view-pane">
+          <div class="section-head">
+            <h2>Dual-Mode Stock Tracker</h2>
+            <button class="btn-primary" style="padding:10px 16px;" onclick="SHStock.openRestockList()">📋 View Restock Order List</button>
+          </div>
+          <div class="stock-grid">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3>Backbar Supplies (Internal)</h3>
+                <button class="btn-ghost" style="padding:7px 10px;font-size:12px;" onclick="SHStock.addItem('backbar')">+ Add Supply</button>
+              </div>
+              <table class="data-table"><thead><tr><th>Supply</th><th>Min</th><th>Stock</th></tr></thead><tbody id="stock-backbar-body"></tbody></table>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3>Retail Shelf (Linked to POS)</h3>
+                <button class="btn-ghost" style="padding:7px 10px;font-size:12px;" onclick="SHStock.addItem('retail')">+ Add Retail</button>
+              </div>
+              <table class="data-table"><thead><tr><th>Product</th><th>Price</th><th>Min</th><th>Stock</th></tr></thead><tbody id="stock-retail-body"></tbody></table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Settings, Persistent Themes & Backup -->
+        <section id="view-settings" class="view-pane">
+          <div class="section-head">
+            <h2>Salon Settings &amp; Owner Controls</h2>
+            <button class="btn-ghost" style="padding:9px 14px;" onclick="SHAuth.openSetupWizardGated()">Re-run Setup Wizard (PIN)</button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Visual Theme (Auto-Saved)</h3>
+              <div id="settings-themes" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom:10px;">Backup &amp; Demo Mode</h3>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-dark" style="padding:10px 14px;" onclick="SHSettings.exportBackup()">Export Encrypted Backup (PIN)</button>
+                <label class="btn-ghost" style="padding:10px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;">
+                  Restore Backup (PIN) <input id="restore-file" type="file" accept=".json" style="display:none;" onchange="SHSettings.importBackup(this)" />
+                </label>
+                <button class="btn-danger" style="padding:10px 14px;" onclick="SHSettings.resetDemoData()">Reset Demo Data</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3 style="margin-bottom:10px;">Service Menu &amp; 1-Tap Prices (Owner PIN Protected)</h3>
+            <table class="data-table"><thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Action</th></tr></thead><tbody id="settings-services-body"></tbody></table>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:10px;">What's New</h3>
+            <div id="settings-whats-new"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: 4-Step First-Launch Setup Wizard -->
+  <div id="modal-setup" class="modal-backdrop">
+    <div class="modal-box">
+      <h2>SalonHub First-Launch Setup</h2>
+      <div class="wiz-steps">
+        <div id="wiz-pill-1" class="wiz-step-pill active">1. Basics</div>
+        <div id="wiz-pill-2" class="wiz-step-pill">2. Services</div>
+        <div id="wiz-pill-3" class="wiz-step-pill">3. Retail</div>
+        <div id="wiz-pill-4" class="wiz-step-pill">4. Staff &amp; Chairs</div>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="wiz-step-1" style="display:flex;flex-direction:column;gap:12px;">
+        <label style="font-size:12px;font-weight:700;">Salon Name<input id="wiz-salon-name" style="width:100%;margin-top:4px;" /></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label style="font-size:12px;font-weight:700;">Tax Rate (%)<input id="wiz-tax-rate" type="number" inputmode="decimal" step="0.1" style="width:100%;margin-top:4px;" /></label>
+          <label style="font-size:12px;font-weight:700;">Currency<input id="wiz-currency" style="width:100%;margin-top:4px;" /></label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label style="font-size:12px;font-weight:700;">Visual Theme (Persists)
+            <select id="wiz-theme" style="width:100%;margin-top:4px;" onchange="SHAuth.previewWizardTheme(this.value)">
+              <option value="champagne">Warm Champagne &amp; Espresso</option>
+              <option value="obsidian">Obsidian &amp; Rose Gold</option>
+              <option value="sage">Sage &amp; Ivory</option>
+            </select>
+          </label>
+          <label style="font-size:12px;font-weight:700;">Owner 4-Digit PIN<input id="wiz-owner-pin" type="password" inputmode="numeric" maxlength="4" style="width:100%;margin-top:4px;" /></label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:6px;">
+          <button class="btn-ghost" style="flex:1;padding:12px;" onclick="SHAuth.submitSetupWizard()">⚡ Quick Demo Launch</button>
+          <button class="btn-primary" style="flex:1;padding:12px;" onclick="SHAuth.wizNext()">Next: Services →</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="wiz-step-2" style="display:none;flex-direction:column;gap:10px;">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;">
+          <input id="wiz-svc-name" placeholder="Service name" />
+          <select id="wiz-svc-cat"><option>Cuts</option><option>Color</option><option>Treatments</option><option>Add-Ons</option></select>
+          <input id="wiz-svc-price" type="number" inputmode="decimal" placeholder="$" />
+          <button class="btn-dark" style="padding:0 12px;" onclick="SHAuth.wizAddService()">+ Add</button>
+        </div>
+        <div id="wiz-services-list" class="wiz-list"></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-ghost" style="flex:1;" onclick="SHAuth.wizPrev()">← Back</button>
+          <button class="btn-primary" style="flex:1;" onclick="SHAuth.wizNext()">Next: Retail →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="wiz-step-3" style="display:none;flex-direction:column;gap:10px;">
+        <div style="display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;">
+          <input id="wiz-ret-name" placeholder="Retail product" />
+          <input id="wiz-ret-price" type="number" inputmode="decimal" placeholder="Price $" />
+          <input id="wiz-ret-qty" type="number" inputmode="numeric" placeholder="Qty" />
+          <button class="btn-dark" style="padding:0 12px;" onclick="SHAuth.wizAddRetail()">+ Add</button>
+        </div>
+        <div id="wiz-retail-list" class="wiz-list"></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-ghost" style="flex:1;" onclick="SHAuth.wizPrev()">← Back</button>
+          <button class="btn-primary" style="flex:1;" onclick="SHAuth.wizNext()">Next: Staff &amp; Chairs →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div id="wiz-step-4" style="display:none;flex-direction:column;gap:10px;">
+        <div style="font-size:12px;font-weight:700;">Employees &amp; Stylists</div>
+        <div style="display:grid;grid-template-columns:1.5fr 1fr 0.8fr 1fr auto;gap:6px;">
+          <input id="wiz-st-name" placeholder="Name" />
+          <input id="wiz-st-role" placeholder="Role" />
+          <input id="wiz-st-pin" inputmode="numeric" maxlength="4" placeholder="PIN" />
+          <select id="wiz-st-model"><option value="commission">Commission</option><option value="hourly">Hourly</option><option value="chair_rent">Chair Rent</option></select>
+          <button class="btn-dark" style="padding:0 10px;" onclick="SHAuth.wizAddStaff()">+</button>
+        </div>
+        <div id="wiz-staff-list" class="wiz-list" style="max-height:110px;"></div>
+
+        <div style="font-size:12px;font-weight:700;margin-top:4px;">Salon Chairs &amp; Stations</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <input id="wiz-ch-name" placeholder="Chair name (e.g. Chair 4)" style="flex:1;" />
+          <label style="font-size:12px;display:flex;align-items:center;gap:4px;"><input id="wiz-ch-rented" type="checkbox" style="min-height:18px;width:18px;" /> Rented</label>
+          <button class="btn-dark" style="padding:0 12px;" onclick="SHAuth.wizAddChair()">+ Chair</button>
+        </div>
+        <div id="wiz-chairs-list" class="wiz-list" style="max-height:100px;"></div>
+
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn-ghost" style="flex:1;" onclick="SHAuth.wizPrev()">← Back</button>
+          <button class="btn-primary" style="flex:1;" onclick="SHAuth.submitSetupWizard()">🚀 Finish &amp; Launch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: PIN Pad -->
+  <div id="modal-pin" class="modal-backdrop">
+    <div class="modal-box" style="max-width:340px;text-align:center;">
+      <h3 id="pin-modal-title">Enter PIN</h3>
+      <div id="pin-modal-sub" style="font-size:12px;color:var(--muted);"></div>
+      <div id="pin-display" style="font-size:28px;letter-spacing:10px;font-weight:800;padding:8px;background:var(--surface-alt);border-radius:10px;">----</div>
+      <div class="pin-pad">
+        <button class="pin-key" onclick="SHAuth.pressPin('1')">1</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('2')">2</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('3')">3</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('4')">4</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('5')">5</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('6')">6</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('7')">7</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('8')">8</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('9')">9</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('C')">C</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('0')">0</button>
+        <button class="pin-key" onclick="SHAuth.pressPin('B')">⌫</button>
+      </div>
+      <button class="btn-ghost" style="padding:9px;" onclick="document.getElementById('modal-pin').classList.remove('open')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Modal: Backup Passphrase -->
+  <div id="modal-pass" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px;">
+      <h3 id="pass-title">Backup Passphrase</h3>
+      <div id="pass-sub" style="font-size:12px;color:var(--muted);"></div>
+      <input id="pass-input" type="password" autocomplete="off" placeholder="Passphrase" style="width:100%;" onkeydown="if(event.key==='Enter'){SHSettings.submitPassphrase();}" />
+      <div id="pass-confirm-wrap" style="display:none;"><input id="pass-confirm" type="password" autocomplete="off" placeholder="Confirm passphrase" style="width:100%;" onkeydown="if(event.key==='Enter'){SHSettings.submitPassphrase();}" /></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" style="flex:1;padding:10px;" onclick="SHSettings.submitPassphrase()">Continue</button>
+        <button class="btn-ghost" style="padding:10px 16px;" onclick="SHSettings.cancelPassphrase()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Dual-Format Receipt Print -->
+  <div id="modal-receipt" class="modal-backdrop">
+    <div class="modal-box" style="max-width:420px;">
+      <h3>Receipt Ready</h3>
+      <div id="receipt-preview-body" style="background:#FFF;color:#111;padding:14px;border:1px solid #DDD;border-radius:10px;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-primary" style="padding:11px;" onclick="SHPos.printReceipt('thermal-80')">🖨 Print 80mm Thermal</button>
+        <button class="btn-dark" style="padding:11px;" onclick="SHPos.printReceipt('letter-pdf')">📄 Print Letter / PDF</button>
+      </div>
+      <button class="btn-ghost" style="padding:9px;" onclick="document.getElementById('modal-receipt').classList.remove('open')">Close</button>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Formula Peek -->
+  <div id="modal-formula" class="modal-backdrop">
+    <div class="modal-box">
+      <div id="formula-peek-body"></div>
+      <button class="btn-dark" style="padding:10px;" onclick="document.getElementById('modal-formula').classList.remove('open')">Done</button>
+    </div>
+  </div>
+
+  <!-- Modal: Restock Order List -->
+  <div id="modal-restock" class="modal-backdrop">
+    <div class="modal-box">
+      <h3>Low-Stock Restock Order List</h3>
+      <div id="restock-list-body"></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-primary" style="flex:1;padding:10px;" onclick="SHStock.printRestockList()">🖨 Print Order List</button>
+        <button class="btn-ghost" style="padding:10px 16px;" onclick="document.getElementById('modal-restock').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="print-root"></div>
+  <div id="app-toast" class="toast"></div>
+
+  <script src="brand-config.js"></script>
+  <script src="core/storage.js"></script>
+  <script src="core/auth.js"></script>
+  <script src="modules/pos.js"></script>
+  <script src="modules/queue.js"></script>
+  <script src="modules/clients.js"></script>
+  <script src="modules/staff.js"></script>
+  <script src="modules/stock.js"></script>
+  <script src="modules/settings.js"></script>
+  <script src="core/app.js"></script>
+</body>
+</html>

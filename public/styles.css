@@ -221,3 +221,7 @@ textarea.input { min-height: 105px; resize: vertical; }
   .why-table td:last-child::before { color: var(--primary); }
   .why-table tbody tr:last-child th, .why-table tbody tr:last-child td { border-bottom: 0; }
 }
+
+/* Demos grid: 2 x 2 on wide screens (four cards), single column on phones */
+@media (min-width: 900px) { .demos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.why-math { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }

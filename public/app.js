@@ -117,7 +117,7 @@ function applySiteConfig(cfg) {
   const optStd = document.getElementById("opt-care-std");
   const optPro = document.getElementById("opt-care-pro");
   if (optStd) optStd.textContent = `Standard Care — updates & priority fixes ($${stdCare}/mo)`;
-  if (optPro) optPro.textContent = `Pro Care — backups, monitoring & monthly tweaks ($${proCare}/mo)`;
+  if (optPro) optPro.textContent = `Pro Care — backup checks, monitoring & monthly tweaks ($${proCare}/mo)`;
 
   // Pause intake state
   const pauseBanner = document.getElementById("pause-banner");
@@ -570,7 +570,7 @@ adminForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Arriving from a demo page (/?ask=wrenchflow#quote or /?ask=pawflow#quote): show a short
+// Arriving from a demo page (/?ask=wrenchflow#quote, /?ask=pawflow#quote or /?ask=salonhub#quote): show a short
 // note and start the notes box with a prompt. A note the visitor already typed is never replaced.
 const ASK_PRODUCTS = {
   wrenchflow: {
@@ -582,6 +582,11 @@ const ASK_PRODUCTS = {
     name: "PawFlow",
     link: "/pawflow/#packages",
     notes: "I'd like a quote for PawFlow (grooming salon / daycare management).\nNumber of grooming tables or daycare runs: \nNumber of staff: \nAnything else: "
+  },
+  salonhub: {
+    name: "SalonHub",
+    link: "/salonhub/#packages",
+    notes: "I'd like a quote for SalonHub (hair salon checkout and client formulas).\nNumber of chairs: \nNumber of stylists: \nWindows counter PC, Android tablet, or both: \nAnything else: "
   }
 };
 function applyAskParam() {

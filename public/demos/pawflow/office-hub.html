@@ -452,7 +452,7 @@ function createInitialState() {
     devices: [
       { id: "dev-1", name: "Tub Room Android Tablet", staff: "Sam T.", lastSync: "1m ago", packets: 18, status: "Online" },
       { id: "dev-2", name: "Chloe's Android Phone", staff: "Chloe R.", lastSync: "3m ago", packets: 12, status: "Online" },
-      { id: "dev-3", name: "Daycare iPhone (Safari PWA)", staff: "Taylor K.", lastSync: "6m ago", packets: 7, status: "Online" }
+      { id: "dev-3", name: "Daycare Tablet (Android)", staff: "Taylor K.", lastSync: "6m ago", packets: 7, status: "Online" }
     ],
     auditLog: [
       { time: "09:02 AM", text: "FRONT-DESK-PC local backup snapshot verified (1.8 MB)" },
@@ -946,7 +946,7 @@ function renderApprovals(isOwner) {
     `).join("")}
 
     <div class="section-head" style="margin-top:22px;">
-      <div><div class="section-title">Ready for Pickup</div><div class="section-sub">Send Pickup SMS, print Pup Report Card, and log tips + rebooking.</div></div>
+      <div><div class="section-title">Ready for Pickup</div><div class="section-sub">Copy a ready-made pickup text to send yourself, print the Pup Report Card, and log tips + rebooking.</div></div>
     </div>
     ${ready.length === 0 ? `<div class="card" style="color:var(--muted);">No pets waiting for pickup right now.</div>` : ready.map(t => `
       <div class="card">
@@ -957,7 +957,7 @@ function renderApprovals(isOwner) {
         <div class="pet-title">${esc(t.petName)} (${esc(t.breed)}) — ${esc(t.owner)}</div>
         <div class="meta-line">Checklist: ${esc(t.checklistSummary)} · ${t.photosCount} Photos · Behavior: ${esc(t.behaviorRating)}</div>
         <div class="card-actions">
-          <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${t.id}')">Copy Pickup SMS</button>
+          <button class="btn btn-secondary btn-sm" onclick="copyPickupSms('${t.id}')">Copy Pickup Text</button>
           <button class="btn btn-secondary btn-sm" onclick="openReportCardModal('${t.id}')">Pup Report Card</button>
           <button class="btn btn-green btn-sm" onclick="openCheckoutModal('${t.id}')">Checkout &amp; Rebook ✓</button>
         </div>
@@ -988,7 +988,7 @@ function renderFamilies() {
           <div class="card-actions">
             <button class="btn btn-primary btn-sm" onclick="openCheckinModal('${f.id}')">Check In →</button>
             <button class="btn btn-secondary btn-sm" onclick="openEditFamilyModal('${f.id}')">Edit Profile</button>
-            <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${f.id}')">Reminder SMS</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${f.id}')">Copy Reminder Text</button>
           </div>
         </div>
       `).join("")}
@@ -1060,7 +1060,7 @@ function renderPayroll(isOwner) {
 function renderBackup() {
   return `
     <div class="section-head">
-      <div><div class="section-title">Master PC Backup Vault (FRONT-DESK-PC)</div><div class="section-sub">All employee Android phones, tablets, and iPhones sync locally over shop Wi-Fi.</div></div>
+      <div><div class="section-title">Master PC Backup Vault (FRONT-DESK-PC)</div><div class="section-sub">All employee Android phones and tablets sync locally over shop Wi-Fi.</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-primary btn-sm" onclick="openQrModal()">Show Wi-Fi Pairing QR</button>
         <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">Export JSON Snapshot</button>
@@ -1122,11 +1122,11 @@ function simStaffReady(id) {
 function copyText(txt, msg) { navigator.clipboard?.writeText(txt).catch(()=>{}); showToast(msg || "Copied!"); }
 function copyPickupSms(id) {
   const t = state.tickets.find(x => x.id === id); if (!t) return;
-  copyText(`Hi ${t.owner}! ${t.petName} is fresh, fluffy, and ready for pickup at ${state.settings.shopName}! Total: ${fmtMoney(calcTicketTotals(t).total)}.`, "Pickup SMS copied!");
+  copyText(`Hi ${t.owner}! ${t.petName} is fresh, fluffy, and ready for pickup at ${state.settings.shopName}! Total: ${fmtMoney(calcTicketTotals(t).total)}.`, "Pickup text copied. Paste it into your phone to send.");
 }
 function copyReminderSms(id) {
   const f = state.families.find(x => x.id === id); if (!f) return;
-  copyText(`Hi ${f.owner}, ${f.petName} is due for a spa visit at ${state.settings.shopName}! Reply to grab a table.`, "Reminder SMS copied!");
+  copyText(`Hi ${f.owner}, ${f.petName} is due for a spa visit at ${state.settings.shopName}! Reply to grab a table.`, "Reminder text copied. Paste it into your phone to send.");
 }
 function copyReportText(id) {
   const t = state.tickets.find(x => x.id === id); if (!t) return;
@@ -1172,7 +1172,7 @@ function openQrModal() {
     </div>
     <div class="note-box" style="margin-top:14px;font-size:12px;line-height:1.6;">
       <strong>Android Phones &amp; Tablets (.apk):</strong> Open PawFlow Staff App → Tap <em>Pair</em> → Scan QR or enter code.<br>
-      <strong>iPhone / iPad (iOS Fallback):</strong> Scan QR with Camera → Open in Safari → Tap <em>Share → Add to Home Screen</em>. Runs 100% on local salon Wi-Fi with zero cloud fees.
+      <strong>Android only:</strong> PawFlow supports Windows and Android devices. Everything syncs locally over your salon Wi-Fi, with zero cloud fees.
     </div>
   `);
 }
@@ -1338,14 +1338,14 @@ function openCheckoutModal(id) {
       Team Split: ${(t.team||[]).map(m => `${esc(m.name)} (${m.sharePct}%)`).join(" + ")}
     </div>
     <div class="field"><label>Add Tip (${state.settings.currency}) — Splits automatically across assigned staff</label><input id="coTip" class="input" type="number" value="${t.tip || 15}"></div>
-    <div class="field"><label>1-Tap Rebooking Cycle (Auto-updates CRM &amp; copies confirmation SMS)</label>
+    <div class="field"><label>1-Tap Rebooking Cycle (Auto-updates CRM &amp; copies a confirmation text for you to send)</label>
       <div class="seg-bar">
         <button class="seg-btn active" id="rb6" onclick="setRebook(6)">+6 Weeks</button>
         <button class="seg-btn" id="rb8" onclick="setRebook(8)">+8 Weeks</button>
         <button class="seg-btn" id="rb0" onclick="setRebook(0)">Skip</button>
       </div>
     </div>
-    <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="completeCheckout('${t.id}')">Complete Payment &amp; Close Ticket ✓</button>
+    <button class="btn btn-primary" style="width:100%;margin-top:12px;" onclick="completeCheckout('${t.id}')">Log Payment &amp; Close Ticket ✓</button>
   `);
   window._rebookWks = 6;
 }
@@ -1368,7 +1368,7 @@ function completeCheckout(id) {
     const fam = state.families.find(f => f.id === t.famId);
     if (fam) fam.nextDue = d;
     rebookMsg = ` · Rebooked for ${d}`;
-    copyText(`Thanks ${t.owner}! ${t.petName} is booked for their next spa visit on ${d} at ${state.settings.shopName}.`, `Paid & closed! Rebook SMS copied (${d}).`);
+    copyText(`Thanks ${t.owner}! ${t.petName} is booked for their next spa visit on ${d} at ${state.settings.shopName}.`, `Paid & closed! Rebook text copied (${d}).`);
   } else {
     showToast(`${t.petName} checked out & tips split!`);
   }

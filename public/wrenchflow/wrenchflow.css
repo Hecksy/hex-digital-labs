@@ -77,3 +77,8 @@
 
 /* Keep anchored sections clear of the sticky header */
 html { scroll-padding-top: 80px; }
+
+/* Included / not-included scope row */
+.wf-scope { grid-template-columns: 1fr 1.7fr 1fr; align-items: start; }
+.wf-scope .feature-list li strong { color: var(--text, inherit); }
+@media (max-width: 900px) { .wf-scope { grid-template-columns: 1fr; } }
