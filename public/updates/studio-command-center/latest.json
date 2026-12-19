@@ -1,11 +1,11 @@
 {
-  "version": "1.6.5",
-  "notes": "Phone normal and Advanced modes, Android sync, brand and files on phone",
-  "pub_date": "2026-12-18T23:54:03.949Z",
+  "version": "1.7.0",
+  "notes": "Quotes inbox: accept, decline or ask for more info on website quotes",
+  "pub_date": "2026-12-19T01:02:01.519Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG45OUJEazc2SE9ScUZJTDhac29RVWkzRjByM3pDWE1tTm1GZmJ4cmorcDE3YldrRExmeDcyblA5Q3Zwb3VnbFpuU3JHT2RGQ3hETisra3orSVFYNndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjM4MDQyCWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNi41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjYuNQpsYkxlRjBGVnQ1SXlHamU3ZmxoM0c2YWlIL1ZlS3pZSWxWQ2xlcHJYNVNjMDFiRmxiVWZWWGc1TDN0VDBPVElqc3RjOEI3M0pyd0tXb3d4cmFZRDRBQT09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.6.5_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRHJkdmlRbHlCRTdmMWU4MFkzT0hWeTd3N21XMm1oSXJ2cHJWQ2NlbkxNNlJGS3lMZkhzUDVhZjN6SVFTTS9KdDJBdkNoVHRiRVJEUVB6bHB6ejdsR1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjQyMTE5CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuNy4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjcuMAphS1NjdVRCV3JCbnpFR0toY2RSakVGUmxzZE5OeFVCd0xIREVHNlpiWnJJclZxeWd0Ykw5T0VXOU05RU84Z2RXNzkvcmQrNVV0T2VqaXd2ZCsvOU9CZz09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.7.0_x64-setup.exe"
     }
   }
 }
