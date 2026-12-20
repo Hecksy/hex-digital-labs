@@ -1,11 +1,11 @@
 {
-  "version": "1.9.0",
-  "notes": "Scouts tab: invite scouts, mark leads won, push pay statements",
-  "pub_date": "2026-12-20T00:32:53.572Z",
+  "version": "1.9.1",
+  "notes": "One Scouts tab: pay and sales plus app access",
+  "pub_date": "2026-12-20T01:10:46.390Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG52Uk92UDN1Y08vQnFLODhxWEhMdWRsNDBGY21UcDZKQngxTkk0VUlnV0NnMWpOWmxxbE1GcVgvbXRWKzBncHllYTY0aFI5V0FpdUFyN1VGajlJeUFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzI2NzcyCWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuOS4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjkuMAp1Njk4QzFjRW0zakNkakQvUVZ0aWpkeXliLzQrUGRkVkxYUTZaZXRqMVIzaDFLYU9VSWdsSktmeGpUWEJDUzFpVlFweFB0MitWOU9rTVJSNW9xaytCZz09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.9.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG1DTXFZUG9KWkpNY3VJWTJYY0FFUy9vbWhGSndJT2VXclN6UzhReEZHM1NXWlQvWUxqRHJwd1M5b2gyMGJ2Q3d4N0JkYkhxaG9mQlVXOVBoTjAwRVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzI5MDQ1CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuOS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjkuMQpzQnNBZHBYR1llQWtXUm9xcWVsY0RZSTAxNEhGQy9mK0pLakpaV1h1aitLU0xkSE1YSmpVT3cyd0dweXovTmsrU21ZYUw5WTBtekRVd3kyblBDK3lEZz09Cg==",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.9.1_x64-setup.exe"
     }
   }
 }
