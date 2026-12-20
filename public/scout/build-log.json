@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "build": 1,
+  "entries": [
+    { "version": "1.0.0", "build": 1, "date": "2026-12-19", "type": "feature", "summary": "First release: sign in, leads, playbook, pay, offline sync." }
+  ]
+}
