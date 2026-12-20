@@ -94,7 +94,7 @@
     background: rgba(16,185,129,0.14); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
   }
   .sync-pill.offline {
-    background: rgba(var(--accent-rgb),0.16); color: var(--accent); border-color: rgba(var(--accent-rgb),0.4);
+    background: rgba(var(--accent-rgb),0.16); color:var(--accent-ink); border-color: rgba(var(--accent-rgb),0.4);
   }
   .icon-btn {
     width: 36px; height: 36px; border-radius: 10px; background: var(--surface2);
@@ -111,7 +111,7 @@
     padding: 12px 6px; font-size: 13px; font-weight: 800; color: var(--muted);
     border-bottom: 3px solid transparent; white-space: nowrap;
   }
-  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-btn.active { color:var(--accent-ink); border-bottom-color: var(--accent); }
 
   /* MAIN CONTAINER */
   .main { max-width: 720px; margin: 0 auto; padding: 14px; }
@@ -135,7 +135,7 @@
     display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px;
     font-size: 11px; font-weight: 800; text-transform: uppercase;
   }
-  .badge-amber { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.35); }
+  .badge-amber { background: rgba(var(--accent-rgb),0.16); color:var(--accent-ink); border: 1px solid rgba(var(--accent-rgb),0.35); }
   .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
   .badge-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
   .badge-muted { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); }
@@ -157,7 +157,7 @@
   }
   .handoff-bar {
     background: rgba(var(--accent-rgb),0.12); border: 1px solid rgba(var(--accent-rgb),0.45);
-    color: var(--accent); border-radius: 10px; padding: 9px 11px; font-size: 12px;
+    color:var(--accent-ink); border-radius: 10px; padding: 9px 11px; font-size: 12px;
     font-weight: 700; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
 
@@ -225,105 +225,46 @@
     border-radius: 12px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700;
     max-width: 92vw;
   }
+
+  /* ---- visual polish (2026-12) ---- */
+  :root { color-scheme: dark; --accent-ink: var(--accent); }
+  [data-theme="light"] { color-scheme: light; --accent-ink: color-mix(in srgb, var(--accent) 55%, #000); }
+  select.input option, select option { background: var(--surface); color: var(--text); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: padding-box; border: 2px solid transparent; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  .brand-mark img.hex-logo, img.hex-logo { display:block; max-width:100%; max-height:100%; object-fit:contain; }
+  [data-theme="light"] .badge-blue { color: #1d4ed8; background: rgba(59,130,246,0.12); }
+  [data-theme="light"] .badge-green { color: #047857; background: rgba(16,185,129,0.12); }
+  [data-theme="light"] .badge-red { color: #b91c1c; background: rgba(239,68,68,0.10); }
+  .nav-pill, .btn, .icon-btn { user-select: none; }
+  .nav-pill:hover:not(.active) { border-color: var(--muted); color: var(--text); }
+
+  .sync-pill { white-space: nowrap; flex-shrink: 0; }
+  [data-theme="light"] .sync-pill:not(.offline) { color: #047857; }
+  .tech-pill, .staff-pill { min-width: 0; flex: 0 1 auto; }
+  @media (max-width: 440px) { .tech-pill, .staff-pill { max-width: 42vw; } .top-header { padding: 0 8px; gap: 6px; } }
 </style>
-</head>
-<body>
-
-<div id="toast" class="toast hidden">
-  <span id="toastMsg"></span>
-  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
-</div>
-
-<!-- PIN LOGIN / CLOCK-IN GATE -->
-<div id="pinGate" class="pin-gate">
-  <div class="pin-card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-      <div class="brand-mark">WF</div>
-      <div>
-        <div id="brandTitle" style="font-size:18px;font-weight:900;">WrenchFlow Tech App</div>
-        <div id="brandSub" style="font-size:12px;color:var(--muted);">Employee PIN Clock-In · Paired to OFFICE-DESK-PC</div>
-      </div>
-    </div>
-    <div class="pin-dots" id="pinDots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    </div>
-    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:16px;margin-bottom:6px;"></div>
-    <div class="pin-pad">
-      <button class="pin-key" onclick="pinPress('1')">1</button>
-      <button class="pin-key" onclick="pinPress('2')">2</button>
-      <button class="pin-key" onclick="pinPress('3')">3</button>
-      <button class="pin-key" onclick="pinPress('4')">4</button>
-      <button class="pin-key" onclick="pinPress('5')">5</button>
-      <button class="pin-key" onclick="pinPress('6')">6</button>
-      <button class="pin-key" onclick="pinPress('7')">7</button>
-      <button class="pin-key" onclick="pinPress('8')">8</button>
-      <button class="pin-key" onclick="pinPress('9')">9</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
-      <button class="pin-key" onclick="pinPress('0')">0</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
-    </div>
-    <div style="border-top:1px solid var(--border);padding-top:12px;">
-      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Demo Tech PINs</div>
-      <div id="demoTechList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN APP -->
-<div id="appShell" class="hidden">
-  <header class="top-header">
-    <button class="tech-pill" onclick="openShiftModal()">
-      <span class="dot dot-green"></span>
-      <span id="hdrTechText">Austin F. · 0h 00m</span> ▾
-    </button>
-    <div style="display:flex;align-items:center;gap:6px;">
-      <button id="syncPill" class="sync-pill" onclick="toggleOfflineMode()">● Online</button>
-      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">⚙</button>
-    </div>
-  </header>
-
-  <nav class="tab-bar">
-    <button class="tab-btn active" id="tab-jobs" onclick="setTab('jobs')">Jobs</button>
-    <button class="tab-btn" id="tab-active" onclick="setTab('active')">Active Job</button>
-    <button class="tab-btn" id="tab-sync" onclick="setTab('sync')">Parts &amp; Sync</button>
-  </nav>
-
-  <main class="main" id="mainView"></main>
-
-  <div id="stickyFinish" class="sticky-finish hidden">
-    <button class="btn btn-primary" onclick="openReadinessGate()">Finish &amp; Send to Office ✓</button>
-  </div>
-</div>
-
-<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
-  <div id="modalBox" class="modal"></div>
-</div>
-
-<script>
-const STORAGE_KEY = "wrenchflow_tech_app_v130";
-const SYNC_CHANNEL = "wrenchflow_sync";
-let bc = null;
-try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
-
-const DVI_POINTS = [
-  "Front Brake Pads & Rotors",
-  "Rear Brake Pads & Rotors",
-  "Tire Tread & Pressure",
-  "Suspension & Steering Links",
-  "Engine Oil & Coolant Levels",
-  "Battery & Charging Test",
-  "Lights, Wipers & Horn",
-  "Undercarriage & Exhaust Leaks"
-];
-const CANNED_NOTES = ["Pads < 2mm", "Rotor Grooved", "Fluid Dark", "Leak Spotted", "Tread Low", "Torqued OK"];
-const QUICK_LOGS = ["Torqued to Spec", "Test Driven OK", "Fluid Topped Off", "Bay Cleaned"];
-
+<script id="demo-sync-shim">
+/* HEX demo: the two demo apps talk through the browser (BroadcastChannel) instead of the internet relay.
+   Same messages as the real HEX Sync, so Dispatch / Parts requests / Check-ins show up live in the other app. */
+(function(){
+  var bc=null, o=null, ls=[];
+  function init(opts){ o=opts||{}; var suite=String(o.app||"x").split("-")[0];
+    try{ bc=new BroadcastChannel("hex_demo_"+suite); bc.onmessage=function(ev){ var m=ev&&ev.data; if(!m||m.source===o.source) return; try{ o.onMessage&&o.onMessage(m); }catch(e){} }; }catch(e){}
+    setTimeout(function(){ try{ o.onReady&&o.onReady({first:true,gap:false}); }catch(e){} }, 60); }
+  function send(type,payload){ try{ bc&&bc.postMessage({source:o.source,type:type,payload:payload,ts:Date.now()}); }catch(e){} }
+  window.HexSync={ init:init, send:send, isLinked:function(){return true;}, onStatus:function(f){ls.push(f);}, openPanel:function(){}, link:function(){}, unlink:function(){}, testLink:function(){}, info:function(){return {linked:true,demo:true};}, setAddr:function(){}, mode:function(){return "demo";}, hubAddress:function(){return "";} };
+})();
+</script><script id="demo-seed">
+/* HEX demo: this public copy opens as an already set up shop with sample data. Real client builds start empty. */
 function makeSampleSvg(label, color) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#131823"/><rect x="12" y="12" width="296" height="176" rx="14" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="2"/><circle cx="160" cy="88" r="34" fill="none" stroke="${color}" stroke-width="6"/><text x="160" y="156" fill="#f3f4f6" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-function createInitialState() {
+function __demoSeed() {
   return {
     theme: "dark",
     gloveMode: false,
@@ -380,6 +321,681 @@ function createInitialState() {
   };
 }
 
+(function(){ try { var K="wrenchflow_tech_app_v200"; if(!localStorage.getItem(K)){ var st=__demoSeed();  localStorage.setItem(K, JSON.stringify(st)); } } catch(e) {} })();
+</script>
+<style id="demo-chips-css">
+.demo-pins{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.demo-pin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-top:8px;font-size:13px;text-align:left}
+.demo-pin-btn{padding:6px 14px;border-radius:8px;font-weight:700;font-size:12px;background:var(--accent);color:var(--accent-fg,#111);border:0;cursor:pointer}
+.hxs-pill,.hxs-float,[onclick*="HexSync"]{display:none!important}
+.demo-reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- PIN LOGIN / CLOCK-IN GATE -->
+<div id="pinGate" class="pin-gate">
+  <div class="pin-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div class="brand-mark">WF</div>
+      <div>
+        <div id="brandTitle" style="font-size:18px;font-weight:900;">WrenchFlow Tech App</div>
+        <div id="brandSub" style="font-size:12px;color:var(--muted);">Employee PIN Clock-In</div>
+      </div>
+    </div>
+    <div id="waitOffice" class="hidden" style="text-align:center;padding:14px 4px;">
+      <div style="font-size:15px;font-weight:800;margin-bottom:6px;">Linked to your shop</div>
+      <div style="font-size:12px;color:var(--muted);">Waiting for the Office Hub to send your team. Make sure it is open and online.</div>
+      <button class="btn btn-sm btn-secondary" style="margin-top:12px;" onclick="HexSync.openPanel()">Link status</button>
+    </div>
+    <div id="linkBlock" class="hidden" style="margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:12px;">
+      <div style="font-size:14px;font-weight:800;margin-bottom:4px;">Link to your shop</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Using this with an Office Hub? Link it first with the shop code and your team and jobs appear here by themselves.</div>
+      <button class="btn btn-primary" style="width:100%;" onclick="HexSync.openPanel()">Link to my shop</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;">No Office Hub? Skip this and set up this device on its own below.</div>
+    </div>
+    <div id="techSetup" class="hidden">
+      <div style="font-size:15px;font-weight:800;margin-bottom:4px;">Set up this device</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Enter your name and choose a 4-digit PIN. You will use the PIN to clock in.</div>
+      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">Your name</label><input id="tsName" class="input" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">Role (for example Mechanic)</label><input id="tsRole" class="input" maxlength="30" autocomplete="off"></div>
+      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">4-digit PIN</label><input id="tsPin" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">Repeat the PIN</label><input id="tsPin2" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      <div id="tsErr" style="color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px;"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitTechSetup()">Save &amp; clock in</button>
+    </div>
+    <div id="pinArea">
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:16px;margin-bottom:6px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="hidden">
+  <header class="top-header">
+    <button class="tech-pill" onclick="openShiftModal()">
+      <span class="dot dot-green"></span>
+      <span id="hdrTechText"></span> ▾
+    </button>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span id="hexSyncSlot"></span>
+      <button id="syncPill" class="sync-pill" onclick="toggleOfflineMode()">● Online</button>
+      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" id="tab-jobs" onclick="setTab('jobs')">Jobs</button>
+    <button class="tab-btn" id="tab-active" onclick="setTab('active')">Active Job</button>
+    <button class="tab-btn" id="tab-sync" onclick="setTab('sync')">Parts &amp; Sync</button>
+  </nav>
+
+  <main class="main" id="mainView"></main>
+
+  <div id="stickyFinish" class="sticky-finish hidden">
+    <button class="btn btn-primary" onclick="openReadinessGate()">Finish &amp; Send to Office ✓</button>
+  </div>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+
+<script>/*HEXSYNC-LIB*/
+/* HEX Sync client. Live, end-to-end encrypted link between a shop's Office Hub and its field apps.
+ * The relay only carries scrambled envelopes. The shop code never leaves the devices.
+ * Placeholder below is filled in by hex-license.mjs when a client build is made. */
+(function () {
+  "use strict";
+  if (window.HexSync) return;
+  /*HEXSOFT-BEGIN*/
+/* HEX soft-crypto: SHA-256, HMAC-SHA256 and AES-256-GCM in plain JavaScript.
+ * Used only when the browser refuses Web Crypto (phones opening the shop app from http://192.168.x.x).
+ * Output is byte-for-byte what Web Crypto produces; checked against it in the build tests. */
+var HexSoftCrypto = (function () {
+  "use strict";
+  /* ---- SHA-256 ---- */
+  var K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function sha256(msg) {
+    var h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var len = msg.length, padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+    padded.set(msg); padded[len] = 0x80;
+    var dv = new DataView(padded.buffer), bits = len * 8;
+    dv.setUint32(padded.length - 8, Math.floor(bits / 4294967296)); dv.setUint32(padded.length - 4, bits >>> 0);
+    var w = new Uint32Array(64);
+    for (var off = 0; off < padded.length; off += 64) {
+      for (var i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+      for (i = 16; i < 64; i++) {
+        var a = w[i - 15], b = w[i - 2];
+        var s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        var s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var A = h[0], B = h[1], C = h[2], D = h[3], E = h[4], F = h[5], G = h[6], H = h[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((E >>> 6) | (E << 26)) ^ ((E >>> 11) | (E << 21)) ^ ((E >>> 25) | (E << 7));
+        var ch = (E & F) ^ (~E & G);
+        var t1 = (H + S1 + ch + K256[i] + w[i]) | 0;
+        var S0 = ((A >>> 2) | (A << 30)) ^ ((A >>> 13) | (A << 19)) ^ ((A >>> 22) | (A << 10));
+        var mj = (A & B) ^ (A & C) ^ (B & C);
+        var t2 = (S0 + mj) | 0;
+        H = G; G = F; F = E; E = (D + t1) | 0; D = C; C = B; B = A; A = (t1 + t2) | 0;
+      }
+      h[0] = (h[0] + A) | 0; h[1] = (h[1] + B) | 0; h[2] = (h[2] + C) | 0; h[3] = (h[3] + D) | 0;
+      h[4] = (h[4] + E) | 0; h[5] = (h[5] + F) | 0; h[6] = (h[6] + G) | 0; h[7] = (h[7] + H) | 0;
+    }
+    var out = new Uint8Array(32), o = new DataView(out.buffer);
+    for (i = 0; i < 8; i++) o.setUint32(i * 4, h[i]);
+    return out;
+  }
+  function hmac(key, msg) {
+    if (key.length > 64) key = sha256(key);
+    var ipad = new Uint8Array(64 + msg.length), opad = new Uint8Array(96);
+    for (var i = 0; i < 64; i++) { var k = i < key.length ? key[i] : 0; ipad[i] = k ^ 0x36; opad[i] = k ^ 0x5c; }
+    ipad.set(msg, 64); opad.set(sha256(ipad), 64);
+    return sha256(opad);
+  }
+
+  /* ---- AES (encrypt only; GCM needs nothing else) ---- */
+  var SBOX = new Uint8Array(256), TE = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+  (function () {
+    var p = 1, q = 1;
+    do {
+      p = p ^ ((p << 1) & 255) ^ (p & 128 ? 0x1b : 0);
+      q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255; if (q & 128) q ^= 0x09;
+      var x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
+      SBOX[p] = (x ^ 0x63) & 255;
+    } while (p !== 1);
+    SBOX[0] = 0x63;
+    for (var i = 0; i < 256; i++) {
+      var s = SBOX[i], s2 = ((s << 1) ^ (s & 128 ? 0x1b : 0)) & 255, s3 = s2 ^ s;
+      var t = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+      TE[0][i] = t; TE[1][i] = ((t >>> 8) | (t << 24)) >>> 0; TE[2][i] = ((t >>> 16) | (t << 16)) >>> 0; TE[3][i] = ((t >>> 24) | (t << 8)) >>> 0;
+    }
+  })();
+  function subWord(x) { return ((SBOX[x >>> 24] << 24) | (SBOX[(x >>> 16) & 255] << 16) | (SBOX[(x >>> 8) & 255] << 8) | SBOX[x & 255]) >>> 0; }
+  function expandKey(key) {                       // 32-byte key -> 60 words
+    var w = new Uint32Array(60), dv = new DataView(key.buffer, key.byteOffset, 32), rcon = 1;
+    for (var i = 0; i < 8; i++) w[i] = dv.getUint32(i * 4);
+    for (i = 8; i < 60; i++) {
+      var t = w[i - 1];
+      if (i % 8 === 0) { t = subWord(((t << 8) | (t >>> 24)) >>> 0) ^ (rcon << 24); rcon = ((rcon << 1) ^ (rcon & 128 ? 0x1b : 0)) & 255; }
+      else if (i % 8 === 4) t = subWord(t);
+      w[i] = (w[i - 8] ^ t) >>> 0;
+    }
+    return w;
+  }
+  function encBlock(rk, s, out) {                 // s: 4 words in, out: 4 words out
+    var s0 = s[0] ^ rk[0], s1 = s[1] ^ rk[1], s2 = s[2] ^ rk[2], s3 = s[3] ^ rk[3], t0, t1, t2, t3, r = 4;
+    for (var round = 1; round < 14; round++) {
+      t0 = TE[0][s0 >>> 24] ^ TE[1][(s1 >>> 16) & 255] ^ TE[2][(s2 >>> 8) & 255] ^ TE[3][s3 & 255] ^ rk[r];
+      t1 = TE[0][s1 >>> 24] ^ TE[1][(s2 >>> 16) & 255] ^ TE[2][(s3 >>> 8) & 255] ^ TE[3][s0 & 255] ^ rk[r + 1];
+      t2 = TE[0][s2 >>> 24] ^ TE[1][(s3 >>> 16) & 255] ^ TE[2][(s0 >>> 8) & 255] ^ TE[3][s1 & 255] ^ rk[r + 2];
+      t3 = TE[0][s3 >>> 24] ^ TE[1][(s0 >>> 16) & 255] ^ TE[2][(s1 >>> 8) & 255] ^ TE[3][s2 & 255] ^ rk[r + 3];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3; r += 4;
+    }
+    out[0] = ((SBOX[s0 >>> 24] << 24) | (SBOX[(s1 >>> 16) & 255] << 16) | (SBOX[(s2 >>> 8) & 255] << 8) | SBOX[s3 & 255]) ^ rk[r];
+    out[1] = ((SBOX[s1 >>> 24] << 24) | (SBOX[(s2 >>> 16) & 255] << 16) | (SBOX[(s3 >>> 8) & 255] << 8) | SBOX[s0 & 255]) ^ rk[r + 1];
+    out[2] = ((SBOX[s2 >>> 24] << 24) | (SBOX[(s3 >>> 16) & 255] << 16) | (SBOX[(s0 >>> 8) & 255] << 8) | SBOX[s1 & 255]) ^ rk[r + 2];
+    out[3] = ((SBOX[s3 >>> 24] << 24) | (SBOX[(s0 >>> 16) & 255] << 16) | (SBOX[(s1 >>> 8) & 255] << 8) | SBOX[s2 & 255]) ^ rk[r + 3];
+  }
+
+  /* ---- GCM ---- */
+  function ghashTable(H) {                        // 16 entries x 4 words: multiples of H for 4-bit windows (Shoup)
+    var T = new Uint32Array(64), v0 = H[0], v1 = H[1], v2 = H[2], v3 = H[3], i, j;
+    // T[8] = H ; T[4] = H*x ; T[2] = H*x^2 ; T[1] = H*x^3   (x = shift right in GCM bit order)
+    function shr(a) { var lsb = a[3] & 1; a[3] = ((a[3] >>> 1) | (a[2] << 31)) >>> 0; a[2] = ((a[2] >>> 1) | (a[1] << 31)) >>> 0; a[1] = ((a[1] >>> 1) | (a[0] << 31)) >>> 0; a[0] = a[0] >>> 1; if (lsb) a[0] = (a[0] ^ 0xe1000000) >>> 0; }
+    var v = [v0, v1, v2, v3];
+    for (j = 0; j < 4; j++) { var k = 8 >> j; T[k * 4] = v[0]; T[k * 4 + 1] = v[1]; T[k * 4 + 2] = v[2]; T[k * 4 + 3] = v[3]; shr(v); }
+    for (i = 2; i < 16; i <<= 1) for (j = 1; j < i; j++) for (var w = 0; w < 4; w++) T[(i + j) * 4 + w] = T[i * 4 + w] ^ T[j * 4 + w];
+    return T;
+  }
+  // The reduction constants for a 4-bit right shift: LAST4[n] is XORed into the top 16 bits.
+  var LAST4 = new Uint32Array([0x0000,0x1c20,0x3840,0x2460,0x7080,0x6ca0,0x48c0,0x54e0,0xe100,0xfd20,0xd940,0xc560,0x9180,0x8da0,0xa9c0,0xb5e0]);
+  function gmul(T, x) {                            // x: 4 words (modified in place to x*H)
+    var z0 = 0, z1 = 0, z2 = 0, z3 = 0, i, nib, rem;
+    for (i = 0; i < 32; i++) {
+      // nibbles from the least significant end of the 128-bit big-endian value
+      nib = (x[3 - (i >> 3)] >>> ((i & 7) * 4)) & 15;
+      if (i !== 0) {
+        rem = z3 & 15;
+        z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = ((z0 >>> 4) ^ (LAST4[rem] << 16)) >>> 0;
+      }
+      z0 = (z0 ^ T[nib * 4]) >>> 0; z1 = (z1 ^ T[nib * 4 + 1]) >>> 0; z2 = (z2 ^ T[nib * 4 + 2]) >>> 0; z3 = (z3 ^ T[nib * 4 + 3]) >>> 0;
+    }
+    x[0] = z0; x[1] = z1; x[2] = z2; x[3] = z3;
+  }
+  function ghash(T, y, data) {                    // y: 4-word accumulator; data padded with zeros to 16
+    var dv = new DataView(data.buffer, data.byteOffset, data.length), full = data.length >> 4, i, off;
+    for (i = 0; i < full; i++) { off = i * 16; y[0] ^= dv.getUint32(off); y[1] ^= dv.getUint32(off + 4); y[2] ^= dv.getUint32(off + 8); y[3] ^= dv.getUint32(off + 12); gmul(T, y); }
+    if (data.length & 15) {
+      var last = new Uint8Array(16); last.set(data.subarray(full * 16)); var ld = new DataView(last.buffer);
+      y[0] ^= ld.getUint32(0); y[1] ^= ld.getUint32(4); y[2] ^= ld.getUint32(8); y[3] ^= ld.getUint32(12); gmul(T, y);
+    }
+  }
+  function gcm(key, iv, aad, input, decrypting) {
+    var rk = expandKey(key), zero = new Uint32Array(4), Hw = new Uint32Array(4);
+    encBlock(rk, zero, Hw); var T = ghashTable(Hw);
+    var j0 = new Uint32Array(4), idv = new DataView(iv.buffer, iv.byteOffset, 12);
+    j0[0] = idv.getUint32(0); j0[1] = idv.getUint32(4); j0[2] = idv.getUint32(8); j0[3] = 1;
+    var ctBytes = decrypting ? input.subarray(0, input.length - 16) : input;
+    if (decrypting && input.length < 16) throw new Error("short");
+    var y = new Uint32Array(4);
+    if (decrypting) { ghash(T, y, aad); ghash(T, y, ctBytes); }
+    else ghash(T, y, aad);
+    var out = new Uint8Array(ctBytes.length), ks = new Uint32Array(4), ctr = new Uint32Array(4), odv = new DataView(out.buffer);
+    ctr.set(j0);
+    var n = ctBytes.length, i, b;
+    for (i = 0; i < n; i += 16) {
+      ctr[3] = (ctr[3] + 1) >>> 0; encBlock(rk, ctr, ks);
+      var take = Math.min(16, n - i);
+      for (b = 0; b < take; b++) out[i + b] = ctBytes[i + b] ^ ((ks[b >> 2] >>> (24 - 8 * (b & 3))) & 255);
+    }
+    if (!decrypting) ghash(T, y, out);
+    var lens = new Uint8Array(16), ldv = new DataView(lens.buffer);
+    ldv.setUint32(4, aad.length * 8 >>> 0); ldv.setUint32(0, Math.floor(aad.length * 8 / 4294967296)); ldv.setUint32(12, (n * 8) >>> 0); ldv.setUint32(8, Math.floor(n * 8 / 4294967296));
+    ghash(T, y, lens);
+    var ej = new Uint32Array(4); encBlock(rk, j0, ej);
+    var tag = new Uint8Array(16), tdv = new DataView(tag.buffer);
+    for (i = 0; i < 4; i++) tdv.setUint32(i * 4, (y[i] ^ ej[i]) >>> 0);
+    if (!decrypting) { var res = new Uint8Array(n + 16); res.set(out); res.set(tag, n); return res; }
+    var given = input.subarray(n), diff = 0; for (i = 0; i < 16; i++) diff |= tag[i] ^ given[i];
+    if (diff) throw new Error("bad tag");
+    return out;
+  }
+  return {
+    sha256: sha256, hmac: hmac,
+    gcmEncrypt: function (key, iv, aad, pt) { return gcm(key, iv, aad, pt, false); },
+    gcmDecrypt: function (key, iv, aad, ct) { return gcm(key, iv, aad, ct, true); }
+  };
+})();
+  /*HEXSOFT-END*/
+  var RELAY = "__HEX_SYNC_URL__";            // a https:// relay address (cloud), or the word "local" (shop PC hub)
+  var LOCAL = RELAY === "local", HAS_SUBTLE = !!(window.crypto && window.crypto.subtle), HUB_PORT = 8765;
+  var KEEP_SEEN = 600, KEEP_OUTBOX = 300;
+  var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+  /* ---------- small helpers ---------- */
+  function cleanAddr(a) {
+    a = String(a || "").trim().replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "");
+    if (!/^[A-Za-z0-9]([A-Za-z0-9.\-]*[A-Za-z0-9])?(:\d{1,5})?$/.test(a)) return "";
+    var m = a.match(/:(\d+)$/); if (m && (+m[1] < 1 || +m[1] > 65535)) return "";
+    return m ? a : a + ":" + HUB_PORT;
+  }
+  function defaultAddr() {             // opened from the hub itself (http://pc:8765/): same address. Never a bare localhost.
+    try { if (/^https?:$/.test(location.protocol) && location.port) return location.host; } catch (e) {}
+    return "";
+  }
+  function hubAddr() { return (P && P.addr) || defaultAddr(); }
+  function relayBase() {
+    if (LOCAL) { var a = cleanAddr(hubAddr()); return a ? "ws://" + a : ""; }
+    var u = RELAY.indexOf("__HEX") > -1 ? (window.__HEXSYNC_TEST_URL || "") : RELAY;   // placeholder still there = not a client build
+    u = String(u || "").replace(/\/+$/, "");
+    if (!/^https?:\/\//i.test(u)) return "";
+    return u.replace(/^http/i, "ws");
+  }
+  function b32enc(bytes) {
+    var bits = 0, val = 0, out = "";
+    for (var i = 0; i < bytes.length; i++) { val = (val << 8) | bytes[i]; bits += 8; while (bits >= 5) { bits -= 5; out += B32[(val >> bits) & 31]; } }
+    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+    return out;
+  }
+  function b32dec(str) {
+    var bits = 0, val = 0, out = [];
+    for (var i = 0; i < str.length; i++) {
+      var k = B32.indexOf(str[i]); if (k < 0) return null;
+      val = (val << 5) | k; bits += 5;
+      if (bits >= 8) { bits -= 8; out.push((val >> bits) & 255); }
+    }
+    return new Uint8Array(out);
+  }
+  function b64u(bytes) {
+    var s = "", CH = 0x2000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64u(str) {
+    str = String(str).replace(/-/g, "+").replace(/_/g, "/"); while (str.length % 4) str += "=";
+    var bin = atob(str), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out;
+  }
+  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function rid(n) { return b64u(rnd(n)); }
+  var TE = new TextEncoder(), TD = new TextDecoder();
+  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function checksum(body) { var h = fnv("HXS1" + body) & 1023; return B32[h >> 5] + B32[h & 31]; }
+
+  /* ---------- shop code ---------- */
+  function parseCode(input) {
+    var s = String(input || "").toUpperCase().replace(/[\s-]+/g, "");
+    if (s.indexOf("HXS1") !== 0) return null;
+    s = s.slice(4).replace(/0/g, "O").replace(/1/g, "I").replace(/8/g, "B");
+    if (s.length !== 36 || /[^A-Z2-7]/.test(s)) return null;
+    var body = s.slice(0, 34);
+    if (checksum(body) !== s.slice(34)) return null;
+    return { shop: body.slice(0, 8), key: body.slice(8) };
+  }
+  function formatCode(shop, key) {
+    var body = shop + key, full = "HXS1" + body + checksum(body), out = [];
+    for (var i = 0; i < full.length; i += 4) out.push(full.slice(i, i + 4));
+    return out.join("-");
+  }
+  async function deriveKeys(keyStr) {
+    var K = b32dec(keyStr).slice(0, 16);
+    if (!HAS_SUBTLE) {                // phone browsers refuse Web Crypto on plain http:// addresses: use the built-in copy
+      var tk = HexSoftCrypto.hmac(K, TE.encode("hexsync-auth-v1")), ekb = HexSoftCrypto.hmac(K, TE.encode("hexsync-enc-v1"));
+      return { token: b64u(tk), aes: ekb, soft: true };
+    }
+    var hk = await crypto.subtle.importKey("raw", K, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    var tok = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-auth-v1")));
+    var ek = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-enc-v1")));
+    var aes = await crypto.subtle.importKey("raw", ek, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+    return { token: b64u(tok), aes: aes };
+  }
+
+  /* ---------- state ---------- */
+  var opts = null, P = null, storeKey = "", keys = null, ws = null, status = "unlinked", peers = 0;
+  var backoff = 1000, retryTimer = null, hbTimer = null, lastRx = 0, pingSent = 0, helloSince = null, firstConnect = false, gapSeen = false, readyTimer = null;
+  var chain = Promise.resolve(), pendingTests = {}, listeners = [], closeOnOnline = false;
+
+  function load() { try { return JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(storeKey, JSON.stringify(P)); } catch (e) {} }
+  function setStatus(s) {
+    if (status !== s) { status = s; }
+    if (s === "online" && closeOnOnline) { closeOnOnline = false; testMsg = "Linked."; renderPanel(); setTimeout(function () { if (status === "online") closePanel(); }, 900); }
+    emit();
+  }
+  function emit() { var snap = info(); listeners.forEach(function (f) { try { f(snap); } catch (e) {} }); if (opts && opts.onStatus) { try { opts.onStatus(snap); } catch (e) {} } renderPill(); renderPanel(); }
+  function info() { return { state: status, peers: peers, queued: P ? P.outbox.length : 0, linked: !!(P && P.code), lastSeq: P ? P.lastSeq : 0 }; }
+
+  /* ---------- connection ---------- */
+  function clearTimers() { clearTimeout(retryTimer); clearInterval(hbTimer); clearTimeout(readyTimer); }
+  function schedule(ms) { clearTimeout(retryTimer); retryTimer = setTimeout(connect, ms); }
+  function connect() {
+    clearTimeout(retryTimer);
+    if (!P || !P.code || !keys) { setStatus("unlinked"); return; }
+    var base = relayBase();
+    if (!base) { setStatus(LOCAL ? "noaddr" : "noconfig"); return; }
+    if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+    setStatus("connecting");
+    var shop = parseCode(P.code).shop, sock;
+    try { sock = new WebSocket(base + "/v1/room/" + shop); } catch (e) { setStatus("offline"); schedule(backoff = Math.min(backoff * 2, 30000)); return; }
+    ws = sock; helloSince = P.lastSeq > 0 ? P.lastSeq : (P.hasHistory ? 0 : null); gapSeen = false;
+    sock.onopen = function () {
+      lastRx = Date.now();
+      sock.send(JSON.stringify({ t: "hello", v: 1, token: keys.token, dev: P.dev, role: opts.role === "office" ? "office" : "field", since: helloSince }));
+      clearInterval(hbTimer);
+      hbTimer = setInterval(heartbeat, 15000);
+    };
+    sock.onmessage = function (ev) { lastRx = Date.now(); chain = chain.then(function () { return onFrame(sock, ev.data); }).catch(function () {}); };
+    sock.onclose = function (ev) {
+      if (ws !== sock) return;
+      ws = null; clearInterval(hbTimer); peers = 0;
+      var c = ev.code;
+      if (c === 4001) { setStatus("badkey"); return; }
+      if (c === 4004) { setStatus("unknown"); return; }
+      if (c === 4002) { setStatus("suspended"); schedule(60000); return; }
+      if (c === 4005) { setStatus("toomany"); schedule(30000); return; }
+      setStatus("offline"); schedule(backoff + Math.random() * 500); backoff = Math.min(backoff * 2, 30000);
+    };
+    sock.onerror = function () {};
+  }
+  function heartbeat() {
+    if (!ws || ws.readyState !== 1) return;
+    if (Date.now() - lastRx > 40000) { try { ws.close(); } catch (e) {} return; }   // silent drop (common on mobile): reconnect
+    try { ws.send('{"t":"ping"}'); } catch (e) {}
+  }
+  window.addEventListener("online", function () { if (status === "offline" || status === "connecting") { backoff = 1000; if (ws) { try { ws.close(); } catch (e) {} } schedule(200); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && P && P.code && (status === "offline")) { backoff = 1000; schedule(100); } });
+
+  async function onFrame(sock, data) {
+    if (typeof data !== "string") return;
+    var m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (m.t === "ready") {
+      backoff = 1000; peers = m.peers || 1;
+      firstConnect = helloSince === null;
+      if (firstConnect) { P.lastSeq = m.seq; P.hasHistory = true; save(); }
+      setStatus("online"); flushOutbox();
+      clearTimeout(readyTimer);
+      readyTimer = setTimeout(function () { if (opts && opts.onReady) { try { opts.onReady({ first: firstConnect, gap: gapSeen }); } catch (e) {} } }, 400);
+    } else if (m.t === "gap") { gapSeen = true; }
+    else if (m.t === "peers") { peers = m.n || 0; emit(); }
+    else if (m.t === "ack") { var before = P.outbox.length; P.outbox = P.outbox.filter(function (o) { return o.id !== m.id; }); if (P.outbox.length !== before) { save(); emit(); } }
+    else if (m.t === "msg") { await onEnvelope(m); }
+    else if (m.t === "err") { /* connection is closed right after with a code */ }
+  }
+
+  async function onEnvelope(m) {
+    var inner = null;
+    try {
+      var pt = keys.soft ? HexSoftCrypto.gcmDecrypt(keys.aes, unb64u(m.iv), TE.encode(parseCode(P.code).shop), unb64u(m.ct))
+        : await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(m.iv), additionalData: TE.encode(parseCode(P.code).shop) }, keys.aes, unb64u(m.ct));
+      inner = JSON.parse(TD.decode(pt));
+    } catch (e) { inner = null; }
+    if (inner && inner.dev !== P.dev && typeof inner.type === "string" && inner.type.length <= 40 && typeof inner.mid === "string") {
+      if (P.seen.indexOf(inner.mid) === -1) {
+        P.seen.push(inner.mid); if (P.seen.length > KEEP_SEEN) P.seen.splice(0, P.seen.length - KEEP_SEEN);
+        if (inner.type === "SYNC_PING") { send("SYNC_PONG", { nonce: inner.payload && inner.payload.nonce }, true); }
+        else if (inner.type === "SYNC_PONG") { var t = pendingTests[inner.payload && inner.payload.nonce]; if (t) t(inner); }
+        else if (opts && opts.onMessage) { try { opts.onMessage({ source: inner.source, type: inner.type, payload: inner.payload, ts: inner.ts, from: inner.dev }); } catch (e) { try { console.error("HexSync handler", e); } catch (_) {} } }
+      }
+    }
+    if (typeof m.seq === "number" && m.seq > P.lastSeq) P.lastSeq = m.seq;
+    save();
+  }
+
+  /* ---------- sending ---------- */
+  async function seal(inner) {
+    var iv = rnd(12), shop = parseCode(P.code).shop;
+    var ct = keys.soft ? HexSoftCrypto.gcmEncrypt(keys.aes, iv, TE.encode(shop), TE.encode(JSON.stringify(inner)))
+      : await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: TE.encode(shop) }, keys.aes, TE.encode(JSON.stringify(inner)));
+    return { id: inner.mid, iv: b64u(iv), ct: b64u(new Uint8Array(ct)) };
+  }
+  function send(type, payload, internal) {
+    if (!P || !P.code || !keys) return null;
+    var mid = rid(12), inner = { mid: mid, dev: P.dev, source: opts.source, type: type, payload: payload === undefined ? {} : payload, ts: Date.now() };
+    chain = chain.then(async function () {
+      var env = await seal(inner);
+      if (!internal) { P.outbox.push(env); if (P.outbox.length > KEEP_OUTBOX) P.outbox.splice(0, P.outbox.length - KEEP_OUTBOX); save(); emit(); }
+      if (ws && ws.readyState === 1 && status === "online") { try { ws.send(JSON.stringify({ t: "pub", id: env.id, iv: env.iv, ct: env.ct })); } catch (e) {} }
+    }).catch(function () {});
+    return mid;
+  }
+  function flushOutbox() { if (!ws || ws.readyState !== 1) return; P.outbox.forEach(function (e) { try { ws.send(JSON.stringify({ t: "pub", id: e.id, iv: e.iv, ct: e.ct })); } catch (x) {} }); }
+
+  /* ---------- public API ---------- */
+  async function init(o) {
+    opts = o; storeKey = "hexsync_v1_" + o.app;
+    P = load() || { code: "", dev: rid(9), lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    if (!P.dev) P.dev = rid(9);
+    mountUi();
+    if (P.code) { var pc = parseCode(P.code); if (pc) { keys = await deriveKeys(pc.key); connect(); } else { P.code = ""; save(); } }
+    else setStatus("unlinked");
+    emit();
+    if (LOCAL && o.role === "office") localSetup();
+  }
+  async function link(code) {
+    var pc = parseCode(code);
+    if (!pc) return { ok: false, error: "That code is not valid. Check it and try again (it starts with HXS1)." };
+    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    keys = await deriveKeys(pc.key);
+    P = { code: formatCode(pc.shop, pc.key), dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    save(); backoff = 1000; closeOnOnline = true; connect();
+    return { ok: true };
+  }
+  function unlink() {
+    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    keys = null; peers = 0;
+    P = { code: "", dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    save(); setStatus("unlinked"); emit();
+  }
+  function setAddr(a) {
+    var c = cleanAddr(a);
+    if (!c) return { ok: false, error: "That address does not look right. It is numbers like 192.168.1.20 (the shop owner can read it from the Office Hub)." };
+    if (!P) return { ok: false, error: "Not ready yet." };
+    P.addr = c; save(); backoff = 1000;
+    if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    clearTimers(); if (P.code && keys) connect(); else emit();
+    return { ok: true, addr: c };
+  }
+  var setupInfo = null;
+  async function localSetup() {         // Office Hub only: the hub (same PC) hands over the shop code and the PC's network addresses
+    try {
+      var r = await fetch("/v1/local-setup", { cache: "no-store" }); if (!r.ok) return;
+      var j = await r.json(); if (!j || !j.code) return; setupInfo = j;
+      if (!P.code || (parseCode(P.code) || {}).key !== (parseCode(j.code) || {}).key || (parseCode(P.code) || {}).shop !== (parseCode(j.code) || {}).shop) { await link(j.code); closeOnOnline = false; }
+      emit();
+    } catch (e) {}
+  }
+  function testLink() {
+    return new Promise(function (resolve) {
+      if (status !== "online") return resolve({ ok: false, reason: "offline" });
+      if (peers < 2) return resolve({ ok: false, reason: "alone" });
+      var nonce = rid(8), t0 = Date.now(), done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; delete pendingTests[nonce]; resolve({ ok: false, reason: "timeout" }); } }, 8000);
+      pendingTests[nonce] = function (inner) { if (done) return; done = true; clearTimeout(timer); delete pendingTests[nonce]; resolve({ ok: true, ms: Date.now() - t0, from: inner.source }); };
+      send("SYNC_PING", { nonce: nonce }, true);
+    });
+  }
+
+  /* ---------- UI: a small status pill + a panel ---------- */
+  var pill = null, panel = null, panelOpen = false, testMsg = "", cssDone = false;
+  var STATE_TEXT = {
+    unlinked: ["#9aa7b5", "Not linked"], connecting: ["#fbbf24", "Connecting…"], online: ["#34d399", "Linked"], offline: ["#fbbf24", "Offline, saving here"],
+    suspended: ["#f87171", "Paused"], badkey: ["#f87171", "Code rejected"], unknown: ["#f87171", "Shop not found"], noconfig: ["#f87171", "Not set up"], noaddr: ["#fbbf24", "Needs hub address"], toomany: ["#fbbf24", "Too many devices"]
+  };
+  function css() {
+    if (cssDone) return; cssDone = true;
+    var st = document.createElement("style");
+    st.textContent = ".hxs-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,rgba(154,167,181,.35));background:var(--surface2,rgba(12,15,20,.55));color:var(--text,#e8edf3);border-radius:999px;padding:4px 10px;font:600 11px system-ui,Arial,sans-serif;cursor:pointer;white-space:nowrap;line-height:1.2}" +
+      ".hxs-dot{width:8px;height:8px;border-radius:50%;display:inline-block}" +
+      ".hxs-float{position:fixed;top:6px;right:8px;z-index:2147482000}" +
+      ".hxs-back{position:fixed;inset:0;z-index:2147482500;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;font-family:system-ui,Arial,sans-serif}" +
+      ".hxs-card{margin:auto;width:100%;max-width:440px;background:#151a22;border:1px solid #2a3340;border-radius:14px;padding:20px;color:#e8edf3}" +
+      ".hxs-card h3{margin:0 0 4px;font-size:18px}.hxs-sub{color:#9aa7b5;font-size:13px;line-height:1.45;margin:0 0 14px}" +
+      ".hxs-code{font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;background:#0c0f14;border:1px solid #2a3340;border-radius:10px;padding:12px;word-break:break-all;white-space:pre-line;user-select:all;margin:6px 0 10px}" +
+      ".hxs-card textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px}" +
+      ".hxs-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}" +
+      ".hxs-btn{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid #2a3340;background:#1d2530;color:#e8edf3;font:700 14px system-ui,Arial,sans-serif;cursor:pointer}" +
+      ".hxs-btn.p{background:#22d3ee;border-color:#22d3ee;color:#04222b}.hxs-btn.d{color:#f87171}" +
+      ".hxs-msg{font-size:13px;min-height:18px;margin-top:8px}";
+    document.head.appendChild(st);
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function mountUi() {
+    css();
+    if (pill) return;
+    pill = el("button", "hxs-pill"); pill.type = "button"; pill.setAttribute("data-hexsync", "pill");
+    pill.addEventListener("click", function () { openPanel(); });
+    var slot = document.getElementById("hexSyncSlot");
+    if (slot) slot.appendChild(pill); else { pill.className += " hxs-float"; document.body.appendChild(pill); }
+    renderPill();
+  }
+  function renderPill() {
+    if (!pill) return;
+    var t = STATE_TEXT[status] || STATE_TEXT.unlinked, label = t[1];
+    if (status === "online") label = "Linked · " + Math.max(peers, 1) + " online";
+    if (P && P.outbox.length && status !== "online") label += " · " + P.outbox.length + " waiting";
+    pill.textContent = ""; var d = el("span", "hxs-dot"); d.style.background = t[0]; pill.appendChild(d); pill.appendChild(document.createTextNode(label));
+    pill.title = "Shop link status";
+  }
+  function openPanel() { panelOpen = true; testMsg = ""; renderPanel(); }
+  function closePanel() { panelOpen = false; renderPanel(); }
+  function plain(s) {
+    var m = {
+      unlinked: "This device is not linked to a shop yet.", connecting: "Connecting to the shop…", online: "Linked and live. Changes appear on the other devices within a second.",
+      offline: "No connection right now. Work is saved on this device and will send itself when the connection is back.",
+      suspended: "This shop's link is paused. Contact HEX Digital Labs.", badkey: "The shop code was rejected. It may have been reset. Get the current code from the shop owner.",
+      unknown: "This shop was not found. Check the code, or contact HEX Digital Labs.", noconfig: "This copy of the app has no sync address. Contact HEX Digital Labs.",
+      toomany: "This shop already has the maximum number of devices online.",
+      noaddr: "Enter the shop PC's address below (the shop owner can read it from the Office Hub). Your phone must be on the shop Wi-Fi."
+    };
+    if (LOCAL) {
+      m.offline = "Can't reach the shop PC. Check that your phone is on the shop Wi-Fi and the Office Hub is open on the PC. Work is saved here and sends itself when it reconnects.";
+      m.connecting = "Connecting to the shop PC…";
+      m.unknown = "The shop PC answered but this code is for a different shop. Check the code.";
+      m.badkey = "The shop PC rejected this code. It may have been changed. Get the current code from the Office Hub.";
+    }
+    return m[s] || "";
+  }
+  function renderPanel() {
+    if (!panelOpen) { if (panel) { panel.remove(); panel = null; } return; }
+    var keepText = panel && panel.querySelector("textarea") ? panel.querySelector("textarea").value : "";
+    var addrEl = panel && panel.querySelector("[data-hexsync=addr]"), keepAddr = addrEl ? addrEl.value : null;
+    if (panel) panel.remove();
+    panel = el("div", "hxs-back"); panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
+    var card = el("div", "hxs-card"); panel.appendChild(card);
+    card.appendChild(el("h3", "", "Shop link"));
+    card.appendChild(el("p", "hxs-sub", plain(status)));
+    var snap = info();
+    if (snap.queued) card.appendChild(el("p", "hxs-sub", snap.queued + " update" + (snap.queued === 1 ? "" : "s") + " waiting to send."));
+    if (LOCAL && opts.role !== "office") {
+      card.appendChild(el("div", "hxs-sub", "Shop PC address (on the shop Wi-Fi)"));
+      var ai = el("input"); ai.type = "text"; ai.setAttribute("autocomplete", "off"); ai.setAttribute("inputmode", "decimal"); ai.setAttribute("data-hexsync", "addr"); ai.placeholder = "192.168.1.20";
+      ai.value = keepAddr !== null ? keepAddr : (hubAddr() || ""); ai.style.cssText = "width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px";
+      card.appendChild(ai);
+      var ab = el("button", "hxs-btn", "Save address"); ab.type = "button"; ab.setAttribute("data-hexsync", "saveaddr");
+      ab.addEventListener("click", function () { var r = setAddr(ai.value); testMsg = r.ok ? "Address saved." : r.error; renderPanel(); });
+      card.appendChild(ab);
+    }
+    if (LOCAL && opts.role === "office" && setupInfo && setupInfo.lan && setupInfo.lan.length) {
+      card.appendChild(el("div", "hxs-sub", "Phones and tablets: connect to this shop's Wi-Fi, then in the Android app enter this address (iPhone: open it in Safari):"));
+      card.appendChild(el("div", "hxs-code", setupInfo.lan.map(function (a) { return a + ":" + (setupInfo.port || HUB_PORT); }).join("\n")));
+    }
+    if (P && P.code) {
+      if (opts.role === "office") {
+        card.appendChild(el("div", "hxs-sub", "Shop code. Type or paste it into each phone or tablet once. Keep it private."));
+        card.appendChild(el("div", "hxs-code", P.code));
+        var cr = el("div", "hxs-row"); var cp = el("button", "hxs-btn", "Copy code"); cp.type = "button";
+        cp.addEventListener("click", function () { try { navigator.clipboard.writeText(P.code).then(function () { testMsg = "Code copied."; renderPanel(); }, function () { testMsg = "Select the code above and copy it."; renderPanel(); }); } catch (e) { testMsg = "Select the code above and copy it."; renderPanel(); } });
+        cr.appendChild(cp); card.appendChild(cr);
+      }
+      var row = el("div", "hxs-row");
+      var tb = el("button", "hxs-btn p", "Test sync"); tb.type = "button";
+      tb.addEventListener("click", function () {
+        testMsg = "Testing…"; renderPanel();
+        testLink().then(function (r) {
+          testMsg = r.ok ? "Working. The other device answered in " + (r.ms / 1000).toFixed(1) + " s." :
+            r.reason === "alone" ? "Connected, but no other device is online right now. Open the app on the other device and try again." :
+            r.reason === "offline" ? "Not connected right now." : "The other device did not answer. Make sure it is open and linked.";
+          renderPanel();
+        });
+      });
+      var ub = el("button", "hxs-btn d", "Unlink this device"); ub.type = "button";
+      ub.addEventListener("click", function () { if (confirm("Unlink this device from the shop? Updates will stop until you link it again.")) { unlink(); testMsg = ""; } });
+      row.appendChild(tb); row.appendChild(ub); card.appendChild(row);
+    } else {
+      card.appendChild(el("div", "hxs-sub", "Enter the shop code from the Office Hub (it starts with HXS1)."));
+      var ta = el("textarea"); ta.rows = 3; ta.setAttribute("autocomplete", "off"); ta.spellcheck = false; ta.value = keepText; ta.setAttribute("data-hexsync", "code"); card.appendChild(ta);
+      var lb = el("button", "hxs-btn p", "Link this device"); lb.type = "button"; lb.setAttribute("data-hexsync", "link");
+      lb.addEventListener("click", function () { link(ta.value).then(function (r) { testMsg = r.ok ? "" : r.error; if (!r.ok) { renderPanel(); } }); });
+      card.appendChild(lb);
+    }
+    card.appendChild(el("div", "hxs-msg", testMsg));
+    var cb = el("button", "hxs-btn", "Close"); cb.type = "button"; cb.style.marginTop = "10px"; cb.style.width = "100%"; cb.addEventListener("click", closePanel); card.appendChild(cb);
+    document.body.appendChild(panel);
+  }
+
+  window.HexSync = {
+    init: init, link: link, unlink: unlink, send: send, testLink: testLink, info: info, openPanel: openPanel,
+    onStatus: function (f) { listeners.push(f); },
+    isLinked: function () { return !!(P && P.code); },
+    setAddr: setAddr, mode: function () { return LOCAL ? "local" : "cloud"; }, hubAddress: function () { return cleanAddr(hubAddr()); },
+    _parseCode: parseCode, _formatCode: formatCode
+  };
+})();
+
+</script>
+<script>
+const STORAGE_KEY = "wrenchflow_tech_app_v200";
+
+const DVI_POINTS = [
+  "Front Brake Pads & Rotors",
+  "Rear Brake Pads & Rotors",
+  "Tire Tread & Pressure",
+  "Suspension & Steering Links",
+  "Engine Oil & Coolant Levels",
+  "Battery & Charging Test",
+  "Lights, Wipers & Horn",
+  "Undercarriage & Exhaust Leaks"
+];
+const CANNED_NOTES = ["Pads < 2mm", "Rotor Grooved", "Fluid Dark", "Leak Spotted", "Tread Low", "Torqued OK"];
+const QUICK_LOGS = ["Torqued to Spec", "Test Driven OK", "Fluid Topped Off", "Bay Cleaned"];
+
+
+function createInitialState() {
+  return {
+    theme: "dark",
+    gloveMode: false,
+    offlineMode: false,
+    techs: [],
+    jobs: [],
+    syncQueue: [],
+    syncLog: []
+  };
+}
+
 let state = loadState();
 let currentTech = null;
 let activeTab = "jobs";
@@ -396,12 +1012,13 @@ let toastTmr = null;
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) return Object.assign(createInitialState(), JSON.parse(raw));
   } catch(e) {}
   return createInitialState();
 }
 function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) { try { showToast("This device is out of storage space. Send finished jobs to the office and remove old photos."); } catch(_) {} }
 }
 /* BRAND (accent colour + shop name) — pushed from the Office Hub's Owner Settings */
 const DEFAULT_ACCENT = "#f59e0b";
@@ -422,12 +1039,12 @@ function applyBrand() {
   const name = typeof b.shopName === "string" ? b.shopName.trim().slice(0, 60) : "";
   if (t) t.textContent = name || "WrenchFlow Tech App";
   const sub = document.getElementById("brandSub");
-  if (sub) sub.textContent = (name ? "Tech App · " : "") + "Employee PIN Clock-In · Paired to OFFICE-DESK-PC";
+  if (sub) sub.textContent = (name ? "Tech App · " : "") + "Employee PIN Clock-In";
 }
 function requestBrand() {
-  if (!bc) return;
-  try { bc.postMessage({ source: "tech", type: "BRAND_REQUEST", payload: {}, ts: Date.now() }); } catch(e) {}
+  try { if (window.HexSync) HexSync.send("RESYNC_REQUEST", {}); } catch(e) {}
 }
+function linkedToShop() { try { return !!(window.HexSync && HexSync.isLinked()); } catch(e) { return false; } }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
 function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
@@ -451,8 +1068,8 @@ function sendPacket(type, payload, label) {
     showToast(`Queued offline (${state.syncQueue.length} waiting)`);
     return;
   }
-  try { if (bc) bc.postMessage({ source: "tech", type, payload, ts: Date.now() }); } catch(e) {}
-  state.syncLog.unshift({ time: pkt.time, text: `Synced → OFFICE-DESK-PC: ${label}` });
+  try { if (window.HexSync) HexSync.send(type, payload); } catch(e) {}
+  state.syncLog.unshift({ time: pkt.time, text: linkedToShop() ? `Sent to Office Hub: ${label}` : `Saved on this device (not linked to an Office Hub): ${label}` });
   saveState();
 }
 function toggleOfflineMode() {
@@ -460,60 +1077,93 @@ function toggleOfflineMode() {
   if (!state.offlineMode && state.syncQueue.length > 0) {
     const count = state.syncQueue.length;
     state.syncQueue.forEach(p => {
-      try { if (bc) bc.postMessage({ source: "tech", type: p.type, payload: p.payload, ts: Date.now() }); } catch(e) {}
-      state.syncLog.unshift({ time: nowStr(), text: `Flushed → OFFICE-DESK-PC: ${p.label}` });
+      try { if (window.HexSync) HexSync.send(p.type, p.payload); } catch(e) {}
+      state.syncLog.unshift({ time: nowStr(), text: `Sent to Office Hub: ${p.label}` });
     });
     state.syncQueue = [];
-    showToast(`Back online! Flushed ${count} queued packet(s) to Office PC.`);
+    showToast(`Back online. ${count} queued update(s) sent.`);
   } else {
-    showToast(state.offlineMode ? "Offline Bay Mode ON — Saving locally" : "Online — Syncing live to OFFICE-DESK-PC");
+    showToast(state.offlineMode ? "Offline Bay Mode ON — Saving locally" : "Online");
   }
   saveState(); renderApp();
 }
 
-if (bc) {
-  bc.onmessage = (ev) => {
-    const msg = ev.data || {};
-    if (msg.source !== "office") return;
-    if (msg.type === "NEW_DISPATCH") {
-      const w = msg.payload;
-      if (!state.jobs.some(j => j.id === w.id)) {
-        state.jobs.unshift({
-          id: w.id, vehicle: w.vehicle, plate: w.plate, vin: w.vin || "VIN-ON-FILE",
-          mileage: w.mileage || "—", bay: w.bay, status: "Active", concern: w.concern,
-          handoff: "", crew: w.crew || [], dvi: {}, photos: [], parts: [], logs: []
-        });
-        state.syncLog.unshift({ time: nowStr(), text: `Received new dispatch ${w.id} from Office Hub` });
-        saveState(); renderApp();
-        showToast(`New Office Dispatch: ${w.id} (${w.vehicle})`);
-      }
-    } else if (msg.type === "BRAND") {
-      const p = msg.payload || {};
-      state.brand = { accent: cleanAccent(p.accent), shopName: typeof p.shopName === "string" ? p.shopName.slice(0, 60) : "" };
-      saveState(); applyBrand();
-    } else if (msg.type === "PARTS_APPROVED") {
-      const job = state.jobs.find(j => j.id === msg.payload.woId);
-      if (job) {
-        const pr = job.parts.find(p => p.item === msg.payload.item);
-        if (pr) pr.status = "Approved";
-      }
-      state.syncLog.unshift({ time: nowStr(), text: `Office Approved: ${msg.payload.item} (${msg.payload.woId})` });
+function applyRoster(list) {
+  if (!Array.isArray(list) || !list.length) return;
+  const old = new Map(state.techs.map(t => [t.id, t]));
+  const next = [];
+  list.slice(0, 60).forEach(r => {
+    if (!r || typeof r.id !== "string" || !/^\d{4}$/.test(String(r.pin || ""))) return;
+    const prev = old.get(r.id);
+    next.push({ id: r.id.slice(0, 40), name: clean(r.name, 40) || "Tech", role: clean(r.role, 30) || "Mechanic", pin: String(r.pin), clockedInAt: prev ? prev.clockedInAt : null, fromOffice: true });
+  });
+  if (!next.length) return;
+  state.techs = next;
+  if (currentTech) {
+    const still = next.find(t => t.id === currentTech.id);
+    if (still) currentTech = still;
+    else { currentTech = null; selectedJobId = null; document.getElementById("appShell").classList.add("hidden"); document.getElementById("pinGate").classList.remove("hidden"); }
+  }
+  saveState();
+  if (!currentTech) renderPinGate(); else renderApp();
+}
+function handleOfficeMessage(msg) {
+  if (msg.source !== "office") return;
+  if (msg.type === "NEW_DISPATCH") {
+    const w = msg.payload || {};
+    if (w.id && !state.jobs.some(j => j.id === w.id)) {
+      state.jobs.unshift({
+        id: w.id, vehicle: w.vehicle, plate: w.plate, vin: w.vin || "VIN-ON-FILE",
+        mileage: w.mileage || "—", bay: w.bay, status: "Active", concern: w.concern,
+        handoff: "", crew: w.crew || [], dvi: {}, photos: [], parts: [], logs: []
+      });
+      state.syncLog.unshift({ time: nowStr(), text: `Received new dispatch ${w.id} from Office Hub` });
       saveState(); renderApp();
-      showToast(`Green Light! Office approved ${msg.payload.item}`);
+      showToast(`New Office Dispatch: ${w.id} (${w.vehicle})`);
     }
-  };
+  } else if (msg.type === "BRAND") {
+    const p = msg.payload || {};
+    state.brand = { accent: cleanAccent(p.accent), shopName: typeof p.shopName === "string" ? p.shopName.slice(0, 60) : "" };
+    saveState(); applyBrand();
+  } else if (msg.type === "ROSTER") {
+    applyRoster((msg.payload || {}).techs);
+  } else if (msg.type === "PARTS_APPROVED") {
+    const p = msg.payload || {};
+    const job = state.jobs.find(j => j.id === p.woId);
+    if (job) {
+      const pr = job.parts.find(x => x.item === p.item);
+      if (pr) pr.status = "Approved";
+    }
+    state.syncLog.unshift({ time: nowStr(), text: `Office Approved: ${p.item} (${p.woId})` });
+    saveState(); renderApp();
+    showToast(`Green Light! Office approved ${p.item}`);
+  }
 }
 
 /* PIN LOGIN */
+const WEAK_PINS = ["0000","1111","2222","3333","4444","5555","6666","7777","8888","9999","1234","4321","1212","2580"];
 function renderPinGate() {
-  document.getElementById("demoTechList").innerHTML = state.techs.map(t => `
-    <div class="demo-row">
-      <div><strong>${esc(t.name)}</strong> <span style="color:var(--muted);">· ${esc(t.role)} (PIN: ${t.pin})</span></div>
-      <button class="btn btn-sm btn-primary" onclick="clockInWithPin('${t.pin}')">Login</button>
-    </div>
-  `).join("");
+  const first = state.techs.length === 0, linked = linkedToShop();
+  document.getElementById("techSetup").classList.toggle("hidden", !(first && !linked));
+  document.getElementById("pinArea").classList.toggle("hidden", first);
+  const w = document.getElementById("waitOffice"); if (w) w.classList.toggle("hidden", !(first && linked));
+  const lb = document.getElementById("linkBlock"); if (lb) lb.classList.toggle("hidden", !first || linked);
   updatePinDots();
 }
+function submitTechSetup() {
+  const err = (m) => { document.getElementById("tsErr").textContent = m; };
+  const name = clean(document.getElementById("tsName").value, 40), role = clean(document.getElementById("tsRole").value, 30) || "Mechanic";
+  const pin = document.getElementById("tsPin").value.trim(), pin2 = document.getElementById("tsPin2").value.trim();
+  if (!name) return err("Enter your name.");
+  if (!/^\d{4}$/.test(pin)) return err("The PIN must be exactly 4 digits.");
+  if (WEAK_PINS.includes(pin)) return err("Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits).");
+  if (pin !== pin2) return err("The two PINs do not match.");
+  state.techs.push({ id: "tech-" + Date.now(), name, role, pin, clockedInAt: null, admin: true });
+  saveState();
+  ["tsPin","tsPin2"].forEach(i => document.getElementById(i).value = "");
+  clockInWithPin(pin);
+}
+let pinFails = 0, pinLockUntil = 0;
 function updatePinDots() {
   document.querySelectorAll("#pinDots .pin-dot").forEach((d,i) => d.classList.toggle("filled", i < pinBuffer.length));
 }
@@ -525,8 +1175,15 @@ function pinPress(d) {
 function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
 function pinBack() { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
 function clockInWithPin(pin) {
+  if (Date.now() < pinLockUntil) { document.getElementById("pinError").textContent = "Too many wrong PINs. Wait " + Math.ceil((pinLockUntil - Date.now()) / 1000) + "s."; pinBuffer = ""; updatePinDots(); return; }
   const t = state.techs.find(x => x.pin === pin);
-  if (!t) { document.getElementById("pinError").textContent = "Invalid PIN. Try 1111, 2222, 3333, or 4444."; pinBuffer=""; updatePinDots(); return; }
+  if (!t) {
+    pinFails++;
+    if (pinFails >= 5) { pinFails = 0; pinLockUntil = Date.now() + 30000; }
+    document.getElementById("pinError").textContent = pinLockUntil > Date.now() ? "Too many wrong PINs. Wait 30s." : "That PIN is not recognised.";
+    pinBuffer = ""; updatePinDots(); return;
+  }
+  pinFails = 0;
   currentTech = t;
   if (!t.clockedInAt) {
     t.clockedInAt = Date.now();
@@ -591,18 +1248,18 @@ function renderJobsTab() {
       <button class="filter-pill ${jobFilter==='all'?'active':''}" onclick="jobFilter='all';renderApp()">All Shop Bays</button>
       <button class="filter-pill ${jobFilter==='sent'?'active':''}" onclick="jobFilter='sent';renderApp()">Sent to Office</button>
     </div>
-    ${list.length === 0 ? `<div class="card" style="color:var(--muted);">No jobs in this view. Switch to "All Shop Bays" to help another bay.</div>` : list.map(j => {
+    ${list.length === 0 ? `<div class="card" style="color:var(--muted);">No jobs in this view. Jobs the office sends to you show up here.</div>` : list.map(j => {
       const dp = dviProgress(j);
       return `
         <div class="card job-card" onclick="openJob('${j.id}')">
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-              <strong style="color:var(--accent);">${j.id}</strong>
+              <strong style="color:var(--accent-ink);">${j.id}</strong>
               <span class="badge badge-muted">${esc(j.bay)}</span>
               <span class="badge ${dp.cls}">${dp.label}</span>
             </div>
             <div style="font-size:16px;font-weight:800;">${esc(j.vehicle)}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(j.plate)} · ${esc(j.mileage)}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc([j.plate, j.mileage].filter(Boolean).join(" · ") || "No plate on file")}</div>
             <div style="font-size:13px;margin-top:6px;">${esc(j.concern)}</div>
             ${j.handoff ? `<div class="handoff-bar"><span>⚠ ${esc(j.handoff)}</span></div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
@@ -613,9 +1270,6 @@ function renderJobsTab() {
         </div>
       `;
     }).join("")}
-    <div style="text-align:center;margin-top:16px;">
-      <button class="btn btn-secondary btn-sm" onclick="simOfficeDispatch()">+ Sim Office Dispatch</button>
-    </div>
   `;
 }
 function openJob(id) { selectedJobId = id; activeTab = "active"; renderApp(); }
@@ -631,7 +1285,7 @@ function renderActiveJobTab() {
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
-          <strong style="color:var(--accent);">${j.id}</strong> · <span style="font-size:12px;color:var(--muted);">${esc(j.bay)}</span>
+          <strong style="color:var(--accent-ink);">${j.id}</strong> · <span style="font-size:12px;color:var(--muted);">${esc(j.bay)}</span>
           <div style="font-size:17px;font-weight:900;">${esc(j.vehicle)}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
@@ -640,11 +1294,11 @@ function renderActiveJobTab() {
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-        <button class="chip" onclick="copyChip('${esc(j.plate)}','Plate copied!')">Plate: ${esc(j.plate)} ⧉</button>
-        <button class="chip" onclick="copyChip('${esc(j.vin)}','VIN copied!')">VIN: ${j.vin.slice(-8)} ⧉</button>
+        ${j.plate ? `<button class="chip" onclick="copyChip('${esc(j.plate)}','Plate copied!')">Plate: ${esc(j.plate)} ⧉</button>` : ""}
+        ${j.vin ? `<button class="chip" onclick="copyChip('${esc(j.vin)}','VIN copied!')">VIN: ${esc(String(j.vin).slice(-8))} ⧉</button>` : ""}
       </div>
       <div class="handoff-bar">
-        <span>⚠ ${j.handoff || "No shift handoff warning set."}</span>
+        <span>⚠ ${esc(j.handoff || "No shift handoff warning set.")}</span>
         <button class="btn btn-sm btn-secondary" onclick="editHandoff('${j.id}')">Edit</button>
       </div>
     </div>
@@ -676,7 +1330,7 @@ function renderDviSub(j) {
           <div class="dvi-row">
             <div style="flex:1;min-width:160px;">
               <div style="font-weight:700;font-size:13px;">${idx+1}. ${pt}</div>
-              ${rec.note ? `<div style="font-size:11px;color:var(--accent);margin-top:2px;">Note: ${esc(rec.note)}</div>` : ""}
+              ${rec.note ? `<div style="font-size:11px;color:var(--accent-ink);margin-top:2px;">Note: ${esc(rec.note)}</div>` : ""}
             </div>
             <div class="dvi-btns">
               <button class="dvi-b ${rec.st==='pass'?'pass':''}" onclick="setDvi('${j.id}',${idx},'pass')">Pass</button>
@@ -704,7 +1358,6 @@ function renderPhotosSub(j) {
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <strong>Before Photos (${before.length})</strong>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm btn-secondary" onclick="addSamplePhoto('${j.id}','before')">+ Sample</button>
           <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${j.id}','before')"></label>
         </div>
       </div>
@@ -722,7 +1375,6 @@ function renderPhotosSub(j) {
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
         <strong>After Photos (${after.length})</strong>
         <div style="display:flex;gap:6px;">
-          <button class="btn btn-sm btn-secondary" onclick="addSamplePhoto('${j.id}','after')">+ Sample</button>
           <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${j.id}','after')"></label>
         </div>
       </div>
@@ -753,11 +1405,10 @@ function renderPartsSub(j) {
       <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <div>
           <strong>${esc(p.item)}</strong>
-          <div style="font-size:12px;color:var(--muted);">${p.note || "Sent to front desk"}</div>
+          <div style="font-size:12px;color:var(--muted);">${esc(p.note || "Sent to front desk")}</div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;">
-          <span class="badge ${p.status==='Approved'?'badge-green':'badge-amber'}">${p.status}</span>
-          ${p.status!=='Approved' ? `<button class="btn btn-sm btn-secondary" onclick="simApprovePart('${j.id}','${p.id}')">Sim Approve</button>` : ""}
+          <span class="badge ${p.status==='Approved'?'badge-green':'badge-amber'}">${esc(p.status)}</span>
         </div>
       </div>
     `).join("")}
@@ -783,7 +1434,7 @@ function renderCrewSub(j) {
       </div>
       ${j.logs.map(l => `
         <div style="font-size:12px;padding:7px 0;border-bottom:1px solid var(--border);">
-          <strong style="color:var(--accent);">${l.time}</strong> · <strong>${esc(l.by)}:</strong> ${esc(l.text)}
+          <strong style="color:var(--accent-ink);">${l.time}</strong> · <strong>${esc(l.by)}:</strong> ${esc(l.text)}
         </div>
       `).join("") || `<div style="font-size:12px;color:var(--muted);">No work notes logged yet.</div>`}
     </div>
@@ -793,6 +1444,11 @@ function renderCrewSub(j) {
 /* TAB 3: PARTS & SYNC */
 function renderSyncTab() {
   return `
+    <div class="card">
+      <strong>Office link</strong>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">${linkedToShop() ? "Linked to your shop. Jobs, approvals and returns move between this device and the Office Hub live." : "This device is not linked to an Office Hub yet. Tap below and enter the shop code to link it."}</div>
+      <button class="btn btn-sm btn-secondary" style="margin-top:8px;" onclick="HexSync.openPanel()">${linkedToShop() ? "Link status &amp; test" : "Link to my shop"}</button>
+    </div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
@@ -812,10 +1468,11 @@ function renderSyncTab() {
       `).join("")}
     </div>
     <div class="card">
-      <strong>OFFICE-DESK-PC Sync Log</strong>
+      <strong>Activity Log</strong>
+      ${state.syncLog.length === 0 ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">Nothing yet.</div>` : ""}
       ${state.syncLog.slice(0,12).map(s => `
         <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);">
-          <strong style="color:var(--accent);">${s.time}</strong> · ${esc(s.text)}
+          <strong style="color:var(--accent-ink);">${esc(s.time)}</strong> · ${esc(s.text)}
         </div>
       `).join("")}
     </div>
@@ -863,21 +1520,27 @@ function applyCannedNote(jobId, note) {
   saveState(); renderApp();
   showToast(`Added note "${note}"`);
 }
-function addSamplePhoto(jobId, type) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const labels = type === "before" ? ["Worn Brake Pad","Scored Rotor","Tire Tread Check"] : ["New Caliper Installed","Clean Engine Bay","Torqued Wheel"];
-  const cap = labels[j.photos.length % labels.length];
-  j.photos.push({ id: "ph-" + Date.now(), type, caption: cap, src: makeSampleSvg(cap, type==="before"?"#f59e0b":"#10b981") });
-  saveState(); renderApp();
-}
 function uploadPhoto(ev, jobId, type) {
   const file = ev.target.files?.[0];
+  ev.target.value = "";
   if (!file) return;
+  if (!/^image\//.test(file.type)) { showToast("That file is not a picture."); return; }
   const reader = new FileReader();
   reader.onload = () => {
-    const j = state.jobs.find(x => x.id === jobId);
-    j.photos.push({ id: "ph-" + Date.now(), type, caption: file.name.slice(0,24), src: reader.result });
-    saveState(); renderApp();
+    // Shrink phone photos so they fit in this device's storage.
+    const img = new Image();
+    img.onload = () => {
+      const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const j = state.jobs.find(x => x.id === jobId);
+      if (!j) return;
+      j.photos.push({ id: "ph-" + Date.now(), type, caption: clean(file.name.replace(/\.[^.]+$/, ""), 24) || type, src: c.toDataURL("image/jpeg", 0.72) });
+      saveState(); renderApp();
+    };
+    img.onerror = () => showToast("Could not read that picture.");
+    img.src = reader.result;
   };
   reader.readAsDataURL(file);
 }
@@ -919,13 +1582,6 @@ function requestPart(jobId) {
   saveState(); renderApp();
   showToast("Sent parts request to Office Hub!");
 }
-function simApprovePart(jobId, prid) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const p = j.parts.find(x => x.id === prid);
-  if (p) p.status = "Approved";
-  saveState(); renderApp();
-  showToast(`Simulated Office Approval for ${p.item}`);
-}
 function addLog(jobId, text) {
   const j = state.jobs.find(x => x.id === jobId);
   j.logs.unshift({ time: nowStr(), by: currentTech.name, text });
@@ -936,18 +1592,6 @@ function addCustomLog(jobId) {
   if (!clean(inp.value, 160)) return;
   addLog(jobId, clean(inp.value, 160));
   inp.value = "";
-}
-function simOfficeDispatch() {
-  const id = "WO-" + Math.floor(4090 + Math.random()*90);
-  state.jobs.unshift({
-    id, vehicle: "2022 Subaru Outback", plate: "SUB-419", vin: "4S4BTANC1N3144190",
-    mileage: "38,500 mi", bay: "Bay 2 - 4-Post Alignment", status: "Active",
-    concern: "Seasonal tire swap + 4-wheel alignment", handoff: "",
-    crew: [{ techId: currentTech.id, name: currentTech.name, hours: 1.5, lead: true }],
-    dvi: {}, photos: [], parts: [], logs: []
-  });
-  saveState(); renderApp();
-  showToast(`Dispatched ${id} from Office Hub!`);
 }
 
 /* PRE-FINISH READINESS GATE */
@@ -1028,15 +1672,108 @@ function openSettingsModal() {
     <div style="display:flex;flex-direction:column;gap:10px;">
       <button class="btn btn-secondary" onclick="state.gloveMode=!state.gloveMode;saveState();renderApp();openSettingsModal()">Glove / Big-Tap Mode: ${state.gloveMode?'ON':'OFF'}</button>
       <button class="btn btn-secondary" onclick="state.theme=state.theme==='dark'?'light':'dark';saveState();renderApp();openSettingsModal()">Theme: ${state.theme.toUpperCase()}</button>
-      <button class="btn btn-secondary" onclick="closeModal();simOfficeDispatch()">+ Simulate Office Dispatch</button>
-      <button class="btn btn-red" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();saveState();applyBrand();requestBrand();closeModal();switchTech();}">Reset Demo Data</button>
+      ${currentTech && currentTech.admin && !linkedToShop() ? `<button class="btn btn-secondary" onclick="openPeopleModal()">People on this device</button>` : ""}
+      <button class="btn btn-red" onclick="eraseDevice()">Erase this device's data</button>
     </div>
   `);
 }
 
+function eraseDevice() {
+  if (!confirm("Erase everything stored on this device (people, jobs, photos)? Jobs not yet sent to the office will be lost. This cannot be undone.")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = createInitialState();
+  currentTech = null; selectedJobId = null;
+  closeModal();
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("pinGate").classList.remove("hidden");
+  applyBrand(); renderPinGate(); requestBrand();
+}
+function openPeopleModal() {
+  openModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:17px;">People on this device</strong>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    ${state.techs.map(t => `
+      <div class="demo-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div><strong>${esc(t.name)}</strong> <span style="color:var(--muted);">· ${esc(t.role)}${t.admin ? " · admin" : ""}</span></div>
+        ${t.admin ? "" : `<button class="btn btn-sm btn-red" onclick="removePerson('${esc(t.id)}')">Remove</button>`}
+      </div>`).join("")}
+    <div style="border-top:1px solid var(--border);margin:12px 0;"></div>
+    <strong>Add a person</strong>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+      <input id="pdName" class="input" placeholder="Name" maxlength="40">
+      <input id="pdRole" class="input" placeholder="Role (for example Mechanic)" maxlength="30">
+      <input id="pdPin" class="input" placeholder="4-digit PIN" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password">
+      <div id="pdErr" style="color:var(--red);font-size:12px;min-height:14px;"></div>
+      <button class="btn btn-primary" onclick="addPerson()">Add</button>
+    </div>
+  `);
+}
+function addPerson() {
+  const err = (m) => { document.getElementById("pdErr").textContent = m; };
+  const name = clean(document.getElementById("pdName").value, 40), role = clean(document.getElementById("pdRole").value, 30) || "Mechanic";
+  const pin = document.getElementById("pdPin").value.trim();
+  if (!name) return err("Enter a name.");
+  if (!/^\d{4}$/.test(pin) || WEAK_PINS.includes(pin)) return err("Use a 4-digit PIN that is not easy to guess.");
+  if (state.techs.some(t => t.pin === pin)) return err("Someone here already uses that PIN.");
+  state.techs.push({ id: "tech-" + Date.now(), name, role, pin, clockedInAt: null });
+  saveState(); openPeopleModal(); showToast(name + " added.");
+}
+function removePerson(id) {
+  const t = state.techs.find(x => x.id === id);
+  if (!t || t.admin || !confirm("Remove " + t.name + " from this device?")) return;
+  state.techs = state.techs.filter(x => x.id !== id);
+  saveState(); openPeopleModal();
+}
+
 applyBrand();
 renderPinGate();
-requestBrand();
+try {
+  HexSync.init({ app: "wf-tech", role: "field", source: "tech", onMessage: handleOfficeMessage,
+    onReady: function (r) { if (r && (r.first || r.gap || state.techs.length === 0)) requestBrand(); renderPinGate(); } });
+  HexSync.onStatus(function () { if (!currentTech) renderPinGate(); });
+} catch (e) {}
+</script>
+<script>
+/* HEX QOL: use the keyboard on a PC. Digits, Backspace and Esc work on the PIN pad; Enter finishes the first-time setup form. */
+document.addEventListener("keydown", function (e) {
+  try {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (e.key === "Enter" && tag === "INPUT") {
+      var h = t.closest && t.closest("#setupGate,#techSetup,#staffSetup");
+      if (h) {
+        e.preventDefault();
+        if (h.id === "setupGate" && typeof submitSetup === "function") submitSetup();
+        else if (h.id === "techSetup" && typeof submitTechSetup === "function") submitTechSetup();
+        else if (h.id === "staffSetup" && typeof submitStaffSetup === "function") submitStaffSetup();
+      }
+      return;
+    }
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var dots = document.getElementById("pinDots");
+    if (!dots || !dots.getClientRects().length) return;
+    var area = document.getElementById("pinArea");
+    if (area && !area.getClientRects().length) return;
+    if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
+    else if (e.key === "Backspace") { pinBack(); e.preventDefault(); }
+    else if (e.key === "Escape" || e.key === "Delete") { pinClear(); e.preventDefault(); }
+  } catch (_) {}
+});
+</script>
+<script id="demo-chips">
+(function(){
+  var pad=document.querySelector(".pin-key"); if(!pad) return;
+  var host=pad.parentElement; var box=document.createElement("div"); box.className="demo-pins";
+  var rows=(typeof state!=="undefined"&&state.techs||[]).filter(function(u){return u.pin!=="4444"});
+  var h='<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick demo logins</div>';
+  rows.forEach(function(u){ var role=u.roleTitle||u.role||""; h+='<div class="demo-pin-row"><div><strong>'+esc(u.name)+'</strong> <span style="color:var(--muted)">('+esc(role)+')</span><div style="font-size:11px;color:var(--muted)">PIN: <strong>'+u.pin+'</strong></div></div><button class="demo-pin-btn" data-pin="'+u.pin+'">Login</button></div>'; });
+  h+='<div style="text-align:center"><button class="demo-reset" id="demoReset">Reset demo data</button></div>';
+  setInterval(function(){ document.querySelectorAll("div").forEach(function(d){ var f=d.firstElementChild; if(f&&/^(Office link|Front desk link)$/.test((f.textContent||"").trim())&&d.children.length<=3) d.style.display="none"; }); },800);
+  box.innerHTML=h; host.insertAdjacentElement("afterend",box);
+  box.addEventListener("click",function(e){ var b=e.target.closest(".demo-pin-btn"); if(b) clockInWithPin(b.getAttribute("data-pin")); if(e.target.id==="demoReset"){ try{localStorage.removeItem("wrenchflow_tech_app_v200")}catch(_){} location.reload(); } });
+})();
 </script>
 </body>
 </html>

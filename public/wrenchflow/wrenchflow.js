@@ -3,7 +3,7 @@
   "use strict";
 
   // Storage keys used by the two demo apps (see /demos/wrenchflow/*.html).
-  var DEMO_KEYS = ["wrenchflow_office_hub_v122", "wrenchflow_tech_app_v130"];
+  var DEMO_KEYS = ["wrenchflow_office_hub_v200", "wrenchflow_tech_app_v200"];
 
   var stage = document.getElementById("wf-stage");
   var hint = document.getElementById("wf-hint");

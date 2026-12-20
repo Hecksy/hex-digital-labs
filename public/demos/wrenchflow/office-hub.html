@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>WrenchFlow Office Hub v1.2.5 Polished</title>
+<title>WrenchFlow Office Hub</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -76,16 +76,6 @@
     transition: transform .08s, background .15s;
   }
   .pin-key:active { transform: scale(0.96); background: var(--accent); color: var(--accent-fg); }
-  .demo-pins { border-top: 1px solid var(--border); padding-top: 14px; }
-  .demo-pin-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 10px; border-radius: 10px; background: var(--surface2);
-    border: 1px solid var(--border); margin-top: 8px; font-size: 13px;
-  }
-  .demo-pin-btn {
-    padding: 5px 12px; border-radius: 8px; font-weight: 700; font-size: 12px;
-    background: var(--accent); color: var(--accent-fg);
-  }
 
   /* APP SHELL & HEADER */
   .app-shell { max-width: 1280px; margin: 0 auto; padding-bottom: 64px; }
@@ -159,7 +149,7 @@
     padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
     letter-spacing: 0.02em; text-transform: uppercase;
   }
-  .badge-amber { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.35); }
+  .badge-amber { background: rgba(var(--accent-rgb),0.16); color:var(--accent-ink); border: 1px solid rgba(var(--accent-rgb),0.35); }
   .badge-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.35); }
   .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.35); }
   .badge-red { background: rgba(239,68,68,0.16); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
@@ -189,7 +179,7 @@
   }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
   .wo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .wo-id { font-weight: 900; color: var(--accent); font-size: 14px; }
+  .wo-id { font-weight: 900; color:var(--accent-ink); font-size: 14px; }
   .wo-veh { font-size: 16px; font-weight: 800; }
   .wo-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .concern-box {
@@ -201,7 +191,7 @@
     font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
     background: var(--surface2); border: 1px solid var(--border);
   }
-  .crew-pill.lead { border-color: var(--accent); color: var(--accent); }
+  .crew-pill.lead { border-color: var(--accent); color:var(--accent-ink); }
   .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* TABLES */
@@ -265,132 +255,56 @@
     .row-2 { grid-template-columns: 1fr; }
     .card-grid { grid-template-columns: 1fr; }
   }
+  /* HEX QOL: small screens keep the shop name readable (buttons drop to their own line) */
+  @media (max-width: 600px) {
+    .header-main { gap: 8px; padding: 10px 12px; }
+    .header-left { flex: 1 1 100%; }
+    .header-right { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+    .shop-title { font-size: 16px; }
+    .user-sub #hdrUserName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55vw; }
+  }
   @media print {
     body * { visibility: hidden; }
     #printInvoiceArea, #printInvoiceArea * { visibility: visible; }
     #printInvoiceArea { position: fixed; inset: 0; background: #fff; color: #000; padding: 24px; }
   }
+
+  /* ---- visual polish (2026-12) ---- */
+  :root { color-scheme: dark; --accent-ink: var(--accent); }
+  [data-theme="light"] { color-scheme: light; --accent-ink: color-mix(in srgb, var(--accent) 55%, #000); }
+  select.input option, select option { background: var(--surface); color: var(--text); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: padding-box; border: 2px solid transparent; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  .brand-mark img.hex-logo, img.hex-logo { display:block; max-width:100%; max-height:100%; object-fit:contain; }
+  [data-theme="light"] .badge-blue { color: #1d4ed8; background: rgba(59,130,246,0.12); }
+  [data-theme="light"] .badge-green { color: #047857; background: rgba(16,185,129,0.12); }
+  [data-theme="light"] .badge-red { color: #b91c1c; background: rgba(239,68,68,0.10); }
+  .nav-pill, .btn, .icon-btn { user-select: none; }
+  .nav-pill:hover:not(.active) { border-color: var(--muted); color: var(--text); }
+
+  /* full-width header / nav, content stays centred */
+  .app-shell { max-width: none; }
+  .header-main, .status-strip, .nav-bar, .header-cta-row, .main {
+    padding-left: max(16px, calc((100% - 1280px) / 2 + 16px));
+    padding-right: max(16px, calc((100% - 1280px) / 2 + 16px));
+  }
 </style>
-</head>
-<body>
-
-<!-- LOCK WARNING BANNER -->
-<div id="lockWarning" class="lock-warning hidden">
-  <span id="lockWarningText">Session locking in 10s...</span>
-  <button class="btn btn-sm btn-primary" onclick="resetInactivity()">Stay Logged In</button>
-  <button class="btn btn-sm btn-secondary" onclick="lockSession(false)">Lock Now</button>
-</div>
-
-<!-- TOAST -->
-<div id="toast" class="toast hidden">
-  <span id="toastMsg"></span>
-  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
-</div>
-
-<!-- PIN LOGIN GATE -->
-<div id="pinGate" class="pin-gate">
-  <div class="pin-card">
-    <div class="pin-header">
-      <div class="brand-mark">WF</div>
-      <div>
-        <div style="font-size:19px;font-weight:900;" id="gateShopName">Apex Auto Works</div>
-        <div style="font-size:12px;color:var(--muted);">WrenchFlow Office Hub · Role-Based Access</div>
-      </div>
-    </div>
-    <div id="autoLockBadge" class="badge badge-amber hidden" style="margin-bottom:10px;">Locked due to inactivity</div>
-    <div style="font-size:13px;color:var(--muted);text-align:center;">Enter your 4-digit PIN to unlock the Office Hub</div>
-    <div class="pin-dots" id="pinDots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    </div>
-    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
-    <div class="pin-pad">
-      <button class="pin-key" onclick="pinPress('1')">1</button>
-      <button class="pin-key" onclick="pinPress('2')">2</button>
-      <button class="pin-key" onclick="pinPress('3')">3</button>
-      <button class="pin-key" onclick="pinPress('4')">4</button>
-      <button class="pin-key" onclick="pinPress('5')">5</button>
-      <button class="pin-key" onclick="pinPress('6')">6</button>
-      <button class="pin-key" onclick="pinPress('7')">7</button>
-      <button class="pin-key" onclick="pinPress('8')">8</button>
-      <button class="pin-key" onclick="pinPress('9')">9</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
-      <button class="pin-key" onclick="pinPress('0')">0</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
-    </div>
-    <div class="demo-pins">
-      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick Demo Logins</div>
-      <div id="demoPinList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN APP -->
-<div id="appShell" class="app-shell hidden">
-  <header class="top-header">
-    <div class="header-main">
-      <div class="header-left">
-        <div class="brand-mark" style="width:38px;height:38px;font-size:16px;">WF</div>
-        <div class="shop-title-wrap">
-          <div class="shop-title" id="hdrShopName">Apex Auto Works</div>
-          <div class="user-sub">
-            <span id="hdrRoleBadge" class="badge badge-amber">OWNER</span>
-            <span id="hdrUserName">Alex R. · Shop Owner</span>
-          </div>
-        </div>
-      </div>
-      <div class="header-right">
-        <button class="btn btn-primary desktop-cta" onclick="openIntakeModal()">+ Client Intake &amp; Dispatch</button>
-        <button class="btn btn-secondary btn-sm" onclick="openSessionModal()" title="Session & Lock Out">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Log Out
-        </button>
-        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark">☀</button>
-        <button id="ownerSettingsBtn" class="icon-btn" onclick="openSettingsModal()" title="Owner Settings">⚙</button>
-      </div>
-    </div>
-    <div class="header-cta-row">
-      <button class="btn btn-primary" style="width:100%;" onclick="openIntakeModal()">+ Client Intake &amp; Dispatch</button>
-    </div>
-    <div class="status-strip">
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span class="dot dot-green"></span>
-        <span>OFFICE-DESK-PC · Live Sync</span>
-      </div>
-      <button class="status-strip-btn" onclick="openSessionModal()">
-        <span id="stripTimer">Auto-lock 5:00</span> ▾
-      </button>
-    </div>
-  </header>
-
-  <nav class="nav-bar" id="navBar"></nav>
-
-  <main class="main" id="mainView"></main>
-</div>
-
-<!-- MODAL CONTAINER -->
-<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
-  <div id="modalBox" class="modal"></div>
-</div>
-
-<!-- PRINT INVOICE HIDDEN AREA -->
-<div id="printInvoiceArea" class="hidden"></div>
-
-<script>
-const STORAGE_KEY = "wrenchflow_office_hub_v122";
-const SYNC_CHANNEL = "wrenchflow_sync";
-let bc = null;
-try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
-
-const REGIONS = {
-  US: { label: "United States (USD)", currency: "$", unit: "mi", taxLabel: "Sales Tax", taxRate: 0.08 },
-  CA: { label: "Canada (CAD)", currency: "$", unit: "km", taxLabel: "HST/GST", taxRate: 0.15 },
-  UK: { label: "United Kingdom (GBP)", currency: "£", unit: "mi", taxLabel: "VAT", taxRate: 0.20 },
-  EU: { label: "European Union (EUR)", currency: "€", unit: "km", taxLabel: "VAT", taxRate: 0.19 },
-  AU: { label: "Australia / NZ (AUD)", currency: "$", unit: "km", taxLabel: "GST", taxRate: 0.10 },
-  CUSTOM: { label: "Custom Region", currency: "$", unit: "mi", taxLabel: "Tax", taxRate: 0.10 }
-};
-
-function createInitialState() {
+<script id="demo-sync-shim">
+/* HEX demo: the two demo apps talk through the browser (BroadcastChannel) instead of the internet relay.
+   Same messages as the real HEX Sync, so Dispatch / Parts requests / Check-ins show up live in the other app. */
+(function(){
+  var bc=null, o=null, ls=[];
+  function init(opts){ o=opts||{}; var suite=String(o.app||"x").split("-")[0];
+    try{ bc=new BroadcastChannel("hex_demo_"+suite); bc.onmessage=function(ev){ var m=ev&&ev.data; if(!m||m.source===o.source) return; try{ o.onMessage&&o.onMessage(m); }catch(e){} }; }catch(e){}
+    setTimeout(function(){ try{ o.onReady&&o.onReady({first:true,gap:false}); }catch(e){} }, 60); }
+  function send(type,payload){ try{ bc&&bc.postMessage({source:o.source,type:type,payload:payload,ts:Date.now()}); }catch(e){} }
+  window.HexSync={ init:init, send:send, isLinked:function(){return true;}, onStatus:function(f){ls.push(f);}, openPanel:function(){}, link:function(){}, unlink:function(){}, testLink:function(){}, info:function(){return {linked:true,demo:true};}, setAddr:function(){}, mode:function(){return "demo";}, hubAddress:function(){return "";} };
+})();
+</script><script id="demo-seed">
+/* HEX demo: this public copy opens as an already set up shop with sample data. Real client builds start empty. */
+function __demoSeed() {
   return {
     settings: {
       shopName: "Apex Auto Works",
@@ -489,6 +403,727 @@ function createInitialState() {
   };
 }
 
+(function(){ try { var K="wrenchflow_office_hub_v200"; if(!localStorage.getItem(K)){ var st=__demoSeed(); st.settings.setupDone = true; localStorage.setItem(K, JSON.stringify(st)); } } catch(e) {} })();
+</script>
+<style id="demo-chips-css">
+.demo-pins{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.demo-pin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-top:8px;font-size:13px;text-align:left}
+.demo-pin-btn{padding:6px 14px;border-radius:8px;font-weight:700;font-size:12px;background:var(--accent);color:var(--accent-fg,#111);border:0;cursor:pointer}
+.hxs-pill,.hxs-float,[onclick*="HexSync"]{display:none!important}
+.demo-reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<!-- LOCK WARNING BANNER -->
+<div id="lockWarning" class="lock-warning hidden">
+  <span id="lockWarningText">Session locking in 10s...</span>
+  <button class="btn btn-sm btn-primary" onclick="resetInactivity()">Stay Logged In</button>
+  <button class="btn btn-sm btn-secondary" onclick="lockSession(false)">Lock Now</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- FIRST-LAUNCH SETUP -->
+<div id="setupGate" class="pin-gate hidden">
+  <div class="pin-card" style="max-width:480px;">
+    <div class="pin-header">
+      <div class="brand-mark">WF</div>
+      <div>
+        <div style="font-size:19px;font-weight:900;">Set up your shop</div>
+        <div style="font-size:12px;color:var(--muted);">WrenchFlow Office Hub · one-time setup</div>
+      </div>
+    </div>
+    <div class="field"><label>Shop name</label><input id="suShop" class="input" maxlength="40" autocomplete="off"></div>
+    <div class="row-2">
+      <div class="field"><label>Region / tax preset</label><select id="suRegion" class="input"></select></div>
+      <div class="field"><label>Shop labor rate per hour</label><input id="suLabor" class="input" type="number" min="0" step="1" value="125"></div>
+    </div>
+    <div class="field"><label>How many service bays?</label><input id="suBays" class="input" type="number" min="1" max="30" step="1" value="4"></div>
+    <div style="border-top:1px solid var(--border);margin:6px 0 12px;"></div>
+    <div class="field"><label>Your name (owner)</label><input id="suOwner" class="input" maxlength="40" autocomplete="off"></div>
+    <div class="row-2">
+      <div class="field"><label>Choose your 4-digit owner PIN</label><input id="suPin" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      <div class="field"><label>Repeat the PIN</label><input id="suPin2" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">The owner PIN unlocks everything, including pay and markup. You add your mechanics and their own PINs next, from the Crew &amp; Payroll tab. Everything stays on this computer.</div>
+    <div id="suErr" style="color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <button class="btn btn-primary" style="width:100%;" onclick="submitSetup()">Finish setup &amp; open the Office Hub</button>
+  </div>
+</div>
+
+<!-- PIN LOGIN GATE -->
+<div id="pinGate" class="pin-gate">
+  <div class="pin-card">
+    <div class="pin-header">
+      <div class="brand-mark">WF</div>
+      <div>
+        <div style="font-size:19px;font-weight:900;" id="gateShopName">Apex Auto Works</div>
+        <div style="font-size:12px;color:var(--muted);">WrenchFlow Office Hub · Role-Based Access</div>
+      </div>
+    </div>
+    <div id="autoLockBadge" class="badge badge-amber hidden" style="margin-bottom:10px;">Locked due to inactivity</div>
+    <div style="font-size:13px;color:var(--muted);text-align:center;">Enter your 4-digit PIN to unlock the Office Hub</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="app-shell hidden">
+  <header class="top-header">
+    <div class="header-main">
+      <div class="header-left">
+        <div class="brand-mark" style="width:38px;height:38px;font-size:16px;">WF</div>
+        <div class="shop-title-wrap">
+          <div class="shop-title" id="hdrShopName">Apex Auto Works</div>
+          <div class="user-sub">
+            <span id="hdrRoleBadge" class="badge badge-amber">OWNER</span>
+            <span id="hdrUserName"></span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="hexSyncSlot" style="display:none"></span>
+        <button class="btn btn-primary desktop-cta" onclick="openIntakeModal()">+ Client Intake &amp; Dispatch</button>
+        <button class="btn btn-secondary btn-sm" onclick="openSessionModal()" title="Session & Lock Out">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Light/Dark">☀</button>
+        <button id="ownerSettingsBtn" class="icon-btn" onclick="openSettingsModal()" title="Owner Settings">⚙</button>
+      </div>
+    </div>
+    <div class="header-cta-row">
+      <button class="btn btn-primary" style="width:100%;" onclick="openIntakeModal()">+ Client Intake &amp; Dispatch</button>
+    </div>
+    <div class="status-strip">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="dot dot-green"></span>
+        <span>Office Hub · data saved on this PC</span>
+      </div>
+      <button class="status-strip-btn" onclick="openSessionModal()">
+        <span id="stripTimer">Auto-lock 5:00</span> ▾
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="navBar"></nav>
+
+  <main class="main" id="mainView"></main>
+</div>
+
+<!-- MODAL CONTAINER -->
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+
+<!-- PRINT INVOICE HIDDEN AREA -->
+<div id="printInvoiceArea" class="hidden"></div>
+
+<script>/*HEXSYNC-LIB*/
+/* HEX Sync client. Live, end-to-end encrypted link between a shop's Office Hub and its field apps.
+ * The relay only carries scrambled envelopes. The shop code never leaves the devices.
+ * Placeholder below is filled in by hex-license.mjs when a client build is made. */
+(function () {
+  "use strict";
+  if (window.HexSync) return;
+  /*HEXSOFT-BEGIN*/
+/* HEX soft-crypto: SHA-256, HMAC-SHA256 and AES-256-GCM in plain JavaScript.
+ * Used only when the browser refuses Web Crypto (phones opening the shop app from http://192.168.x.x).
+ * Output is byte-for-byte what Web Crypto produces; checked against it in the build tests. */
+var HexSoftCrypto = (function () {
+  "use strict";
+  /* ---- SHA-256 ---- */
+  var K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function sha256(msg) {
+    var h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var len = msg.length, padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+    padded.set(msg); padded[len] = 0x80;
+    var dv = new DataView(padded.buffer), bits = len * 8;
+    dv.setUint32(padded.length - 8, Math.floor(bits / 4294967296)); dv.setUint32(padded.length - 4, bits >>> 0);
+    var w = new Uint32Array(64);
+    for (var off = 0; off < padded.length; off += 64) {
+      for (var i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+      for (i = 16; i < 64; i++) {
+        var a = w[i - 15], b = w[i - 2];
+        var s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        var s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var A = h[0], B = h[1], C = h[2], D = h[3], E = h[4], F = h[5], G = h[6], H = h[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((E >>> 6) | (E << 26)) ^ ((E >>> 11) | (E << 21)) ^ ((E >>> 25) | (E << 7));
+        var ch = (E & F) ^ (~E & G);
+        var t1 = (H + S1 + ch + K256[i] + w[i]) | 0;
+        var S0 = ((A >>> 2) | (A << 30)) ^ ((A >>> 13) | (A << 19)) ^ ((A >>> 22) | (A << 10));
+        var mj = (A & B) ^ (A & C) ^ (B & C);
+        var t2 = (S0 + mj) | 0;
+        H = G; G = F; F = E; E = (D + t1) | 0; D = C; C = B; B = A; A = (t1 + t2) | 0;
+      }
+      h[0] = (h[0] + A) | 0; h[1] = (h[1] + B) | 0; h[2] = (h[2] + C) | 0; h[3] = (h[3] + D) | 0;
+      h[4] = (h[4] + E) | 0; h[5] = (h[5] + F) | 0; h[6] = (h[6] + G) | 0; h[7] = (h[7] + H) | 0;
+    }
+    var out = new Uint8Array(32), o = new DataView(out.buffer);
+    for (i = 0; i < 8; i++) o.setUint32(i * 4, h[i]);
+    return out;
+  }
+  function hmac(key, msg) {
+    if (key.length > 64) key = sha256(key);
+    var ipad = new Uint8Array(64 + msg.length), opad = new Uint8Array(96);
+    for (var i = 0; i < 64; i++) { var k = i < key.length ? key[i] : 0; ipad[i] = k ^ 0x36; opad[i] = k ^ 0x5c; }
+    ipad.set(msg, 64); opad.set(sha256(ipad), 64);
+    return sha256(opad);
+  }
+
+  /* ---- AES (encrypt only; GCM needs nothing else) ---- */
+  var SBOX = new Uint8Array(256), TE = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+  (function () {
+    var p = 1, q = 1;
+    do {
+      p = p ^ ((p << 1) & 255) ^ (p & 128 ? 0x1b : 0);
+      q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255; if (q & 128) q ^= 0x09;
+      var x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
+      SBOX[p] = (x ^ 0x63) & 255;
+    } while (p !== 1);
+    SBOX[0] = 0x63;
+    for (var i = 0; i < 256; i++) {
+      var s = SBOX[i], s2 = ((s << 1) ^ (s & 128 ? 0x1b : 0)) & 255, s3 = s2 ^ s;
+      var t = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+      TE[0][i] = t; TE[1][i] = ((t >>> 8) | (t << 24)) >>> 0; TE[2][i] = ((t >>> 16) | (t << 16)) >>> 0; TE[3][i] = ((t >>> 24) | (t << 8)) >>> 0;
+    }
+  })();
+  function subWord(x) { return ((SBOX[x >>> 24] << 24) | (SBOX[(x >>> 16) & 255] << 16) | (SBOX[(x >>> 8) & 255] << 8) | SBOX[x & 255]) >>> 0; }
+  function expandKey(key) {                       // 32-byte key -> 60 words
+    var w = new Uint32Array(60), dv = new DataView(key.buffer, key.byteOffset, 32), rcon = 1;
+    for (var i = 0; i < 8; i++) w[i] = dv.getUint32(i * 4);
+    for (i = 8; i < 60; i++) {
+      var t = w[i - 1];
+      if (i % 8 === 0) { t = subWord(((t << 8) | (t >>> 24)) >>> 0) ^ (rcon << 24); rcon = ((rcon << 1) ^ (rcon & 128 ? 0x1b : 0)) & 255; }
+      else if (i % 8 === 4) t = subWord(t);
+      w[i] = (w[i - 8] ^ t) >>> 0;
+    }
+    return w;
+  }
+  function encBlock(rk, s, out) {                 // s: 4 words in, out: 4 words out
+    var s0 = s[0] ^ rk[0], s1 = s[1] ^ rk[1], s2 = s[2] ^ rk[2], s3 = s[3] ^ rk[3], t0, t1, t2, t3, r = 4;
+    for (var round = 1; round < 14; round++) {
+      t0 = TE[0][s0 >>> 24] ^ TE[1][(s1 >>> 16) & 255] ^ TE[2][(s2 >>> 8) & 255] ^ TE[3][s3 & 255] ^ rk[r];
+      t1 = TE[0][s1 >>> 24] ^ TE[1][(s2 >>> 16) & 255] ^ TE[2][(s3 >>> 8) & 255] ^ TE[3][s0 & 255] ^ rk[r + 1];
+      t2 = TE[0][s2 >>> 24] ^ TE[1][(s3 >>> 16) & 255] ^ TE[2][(s0 >>> 8) & 255] ^ TE[3][s1 & 255] ^ rk[r + 2];
+      t3 = TE[0][s3 >>> 24] ^ TE[1][(s0 >>> 16) & 255] ^ TE[2][(s1 >>> 8) & 255] ^ TE[3][s2 & 255] ^ rk[r + 3];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3; r += 4;
+    }
+    out[0] = ((SBOX[s0 >>> 24] << 24) | (SBOX[(s1 >>> 16) & 255] << 16) | (SBOX[(s2 >>> 8) & 255] << 8) | SBOX[s3 & 255]) ^ rk[r];
+    out[1] = ((SBOX[s1 >>> 24] << 24) | (SBOX[(s2 >>> 16) & 255] << 16) | (SBOX[(s3 >>> 8) & 255] << 8) | SBOX[s0 & 255]) ^ rk[r + 1];
+    out[2] = ((SBOX[s2 >>> 24] << 24) | (SBOX[(s3 >>> 16) & 255] << 16) | (SBOX[(s0 >>> 8) & 255] << 8) | SBOX[s1 & 255]) ^ rk[r + 2];
+    out[3] = ((SBOX[s3 >>> 24] << 24) | (SBOX[(s0 >>> 16) & 255] << 16) | (SBOX[(s1 >>> 8) & 255] << 8) | SBOX[s2 & 255]) ^ rk[r + 3];
+  }
+
+  /* ---- GCM ---- */
+  function ghashTable(H) {                        // 16 entries x 4 words: multiples of H for 4-bit windows (Shoup)
+    var T = new Uint32Array(64), v0 = H[0], v1 = H[1], v2 = H[2], v3 = H[3], i, j;
+    // T[8] = H ; T[4] = H*x ; T[2] = H*x^2 ; T[1] = H*x^3   (x = shift right in GCM bit order)
+    function shr(a) { var lsb = a[3] & 1; a[3] = ((a[3] >>> 1) | (a[2] << 31)) >>> 0; a[2] = ((a[2] >>> 1) | (a[1] << 31)) >>> 0; a[1] = ((a[1] >>> 1) | (a[0] << 31)) >>> 0; a[0] = a[0] >>> 1; if (lsb) a[0] = (a[0] ^ 0xe1000000) >>> 0; }
+    var v = [v0, v1, v2, v3];
+    for (j = 0; j < 4; j++) { var k = 8 >> j; T[k * 4] = v[0]; T[k * 4 + 1] = v[1]; T[k * 4 + 2] = v[2]; T[k * 4 + 3] = v[3]; shr(v); }
+    for (i = 2; i < 16; i <<= 1) for (j = 1; j < i; j++) for (var w = 0; w < 4; w++) T[(i + j) * 4 + w] = T[i * 4 + w] ^ T[j * 4 + w];
+    return T;
+  }
+  // The reduction constants for a 4-bit right shift: LAST4[n] is XORed into the top 16 bits.
+  var LAST4 = new Uint32Array([0x0000,0x1c20,0x3840,0x2460,0x7080,0x6ca0,0x48c0,0x54e0,0xe100,0xfd20,0xd940,0xc560,0x9180,0x8da0,0xa9c0,0xb5e0]);
+  function gmul(T, x) {                            // x: 4 words (modified in place to x*H)
+    var z0 = 0, z1 = 0, z2 = 0, z3 = 0, i, nib, rem;
+    for (i = 0; i < 32; i++) {
+      // nibbles from the least significant end of the 128-bit big-endian value
+      nib = (x[3 - (i >> 3)] >>> ((i & 7) * 4)) & 15;
+      if (i !== 0) {
+        rem = z3 & 15;
+        z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = ((z0 >>> 4) ^ (LAST4[rem] << 16)) >>> 0;
+      }
+      z0 = (z0 ^ T[nib * 4]) >>> 0; z1 = (z1 ^ T[nib * 4 + 1]) >>> 0; z2 = (z2 ^ T[nib * 4 + 2]) >>> 0; z3 = (z3 ^ T[nib * 4 + 3]) >>> 0;
+    }
+    x[0] = z0; x[1] = z1; x[2] = z2; x[3] = z3;
+  }
+  function ghash(T, y, data) {                    // y: 4-word accumulator; data padded with zeros to 16
+    var dv = new DataView(data.buffer, data.byteOffset, data.length), full = data.length >> 4, i, off;
+    for (i = 0; i < full; i++) { off = i * 16; y[0] ^= dv.getUint32(off); y[1] ^= dv.getUint32(off + 4); y[2] ^= dv.getUint32(off + 8); y[3] ^= dv.getUint32(off + 12); gmul(T, y); }
+    if (data.length & 15) {
+      var last = new Uint8Array(16); last.set(data.subarray(full * 16)); var ld = new DataView(last.buffer);
+      y[0] ^= ld.getUint32(0); y[1] ^= ld.getUint32(4); y[2] ^= ld.getUint32(8); y[3] ^= ld.getUint32(12); gmul(T, y);
+    }
+  }
+  function gcm(key, iv, aad, input, decrypting) {
+    var rk = expandKey(key), zero = new Uint32Array(4), Hw = new Uint32Array(4);
+    encBlock(rk, zero, Hw); var T = ghashTable(Hw);
+    var j0 = new Uint32Array(4), idv = new DataView(iv.buffer, iv.byteOffset, 12);
+    j0[0] = idv.getUint32(0); j0[1] = idv.getUint32(4); j0[2] = idv.getUint32(8); j0[3] = 1;
+    var ctBytes = decrypting ? input.subarray(0, input.length - 16) : input;
+    if (decrypting && input.length < 16) throw new Error("short");
+    var y = new Uint32Array(4);
+    if (decrypting) { ghash(T, y, aad); ghash(T, y, ctBytes); }
+    else ghash(T, y, aad);
+    var out = new Uint8Array(ctBytes.length), ks = new Uint32Array(4), ctr = new Uint32Array(4), odv = new DataView(out.buffer);
+    ctr.set(j0);
+    var n = ctBytes.length, i, b;
+    for (i = 0; i < n; i += 16) {
+      ctr[3] = (ctr[3] + 1) >>> 0; encBlock(rk, ctr, ks);
+      var take = Math.min(16, n - i);
+      for (b = 0; b < take; b++) out[i + b] = ctBytes[i + b] ^ ((ks[b >> 2] >>> (24 - 8 * (b & 3))) & 255);
+    }
+    if (!decrypting) ghash(T, y, out);
+    var lens = new Uint8Array(16), ldv = new DataView(lens.buffer);
+    ldv.setUint32(4, aad.length * 8 >>> 0); ldv.setUint32(0, Math.floor(aad.length * 8 / 4294967296)); ldv.setUint32(12, (n * 8) >>> 0); ldv.setUint32(8, Math.floor(n * 8 / 4294967296));
+    ghash(T, y, lens);
+    var ej = new Uint32Array(4); encBlock(rk, j0, ej);
+    var tag = new Uint8Array(16), tdv = new DataView(tag.buffer);
+    for (i = 0; i < 4; i++) tdv.setUint32(i * 4, (y[i] ^ ej[i]) >>> 0);
+    if (!decrypting) { var res = new Uint8Array(n + 16); res.set(out); res.set(tag, n); return res; }
+    var given = input.subarray(n), diff = 0; for (i = 0; i < 16; i++) diff |= tag[i] ^ given[i];
+    if (diff) throw new Error("bad tag");
+    return out;
+  }
+  return {
+    sha256: sha256, hmac: hmac,
+    gcmEncrypt: function (key, iv, aad, pt) { return gcm(key, iv, aad, pt, false); },
+    gcmDecrypt: function (key, iv, aad, ct) { return gcm(key, iv, aad, ct, true); }
+  };
+})();
+  /*HEXSOFT-END*/
+  var RELAY = "__HEX_SYNC_URL__";            // a https:// relay address (cloud), or the word "local" (shop PC hub)
+  var LOCAL = RELAY === "local", HAS_SUBTLE = !!(window.crypto && window.crypto.subtle), HUB_PORT = 8765;
+  var KEEP_SEEN = 600, KEEP_OUTBOX = 300;
+  var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+  /* ---------- small helpers ---------- */
+  function cleanAddr(a) {
+    a = String(a || "").trim().replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "");
+    if (!/^[A-Za-z0-9]([A-Za-z0-9.\-]*[A-Za-z0-9])?(:\d{1,5})?$/.test(a)) return "";
+    var m = a.match(/:(\d+)$/); if (m && (+m[1] < 1 || +m[1] > 65535)) return "";
+    return m ? a : a + ":" + HUB_PORT;
+  }
+  function defaultAddr() {             // opened from the hub itself (http://pc:8765/): same address. Never a bare localhost.
+    try { if (/^https?:$/.test(location.protocol) && location.port) return location.host; } catch (e) {}
+    return "";
+  }
+  function hubAddr() { return (P && P.addr) || defaultAddr(); }
+  function relayBase() {
+    if (LOCAL) { var a = cleanAddr(hubAddr()); return a ? "ws://" + a : ""; }
+    var u = RELAY.indexOf("__HEX") > -1 ? (window.__HEXSYNC_TEST_URL || "") : RELAY;   // placeholder still there = not a client build
+    u = String(u || "").replace(/\/+$/, "");
+    if (!/^https?:\/\//i.test(u)) return "";
+    return u.replace(/^http/i, "ws");
+  }
+  function b32enc(bytes) {
+    var bits = 0, val = 0, out = "";
+    for (var i = 0; i < bytes.length; i++) { val = (val << 8) | bytes[i]; bits += 8; while (bits >= 5) { bits -= 5; out += B32[(val >> bits) & 31]; } }
+    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+    return out;
+  }
+  function b32dec(str) {
+    var bits = 0, val = 0, out = [];
+    for (var i = 0; i < str.length; i++) {
+      var k = B32.indexOf(str[i]); if (k < 0) return null;
+      val = (val << 5) | k; bits += 5;
+      if (bits >= 8) { bits -= 8; out.push((val >> bits) & 255); }
+    }
+    return new Uint8Array(out);
+  }
+  function b64u(bytes) {
+    var s = "", CH = 0x2000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64u(str) {
+    str = String(str).replace(/-/g, "+").replace(/_/g, "/"); while (str.length % 4) str += "=";
+    var bin = atob(str), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out;
+  }
+  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function rid(n) { return b64u(rnd(n)); }
+  var TE = new TextEncoder(), TD = new TextDecoder();
+  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function checksum(body) { var h = fnv("HXS1" + body) & 1023; return B32[h >> 5] + B32[h & 31]; }
+
+  /* ---------- shop code ---------- */
+  function parseCode(input) {
+    var s = String(input || "").toUpperCase().replace(/[\s-]+/g, "");
+    if (s.indexOf("HXS1") !== 0) return null;
+    s = s.slice(4).replace(/0/g, "O").replace(/1/g, "I").replace(/8/g, "B");
+    if (s.length !== 36 || /[^A-Z2-7]/.test(s)) return null;
+    var body = s.slice(0, 34);
+    if (checksum(body) !== s.slice(34)) return null;
+    return { shop: body.slice(0, 8), key: body.slice(8) };
+  }
+  function formatCode(shop, key) {
+    var body = shop + key, full = "HXS1" + body + checksum(body), out = [];
+    for (var i = 0; i < full.length; i += 4) out.push(full.slice(i, i + 4));
+    return out.join("-");
+  }
+  async function deriveKeys(keyStr) {
+    var K = b32dec(keyStr).slice(0, 16);
+    if (!HAS_SUBTLE) {                // phone browsers refuse Web Crypto on plain http:// addresses: use the built-in copy
+      var tk = HexSoftCrypto.hmac(K, TE.encode("hexsync-auth-v1")), ekb = HexSoftCrypto.hmac(K, TE.encode("hexsync-enc-v1"));
+      return { token: b64u(tk), aes: ekb, soft: true };
+    }
+    var hk = await crypto.subtle.importKey("raw", K, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    var tok = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-auth-v1")));
+    var ek = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-enc-v1")));
+    var aes = await crypto.subtle.importKey("raw", ek, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+    return { token: b64u(tok), aes: aes };
+  }
+
+  /* ---------- state ---------- */
+  var opts = null, P = null, storeKey = "", keys = null, ws = null, status = "unlinked", peers = 0;
+  var backoff = 1000, retryTimer = null, hbTimer = null, lastRx = 0, pingSent = 0, helloSince = null, firstConnect = false, gapSeen = false, readyTimer = null;
+  var chain = Promise.resolve(), pendingTests = {}, listeners = [], closeOnOnline = false;
+
+  function load() { try { return JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(storeKey, JSON.stringify(P)); } catch (e) {} }
+  function setStatus(s) {
+    if (status !== s) { status = s; }
+    if (s === "online" && closeOnOnline) { closeOnOnline = false; testMsg = "Linked."; renderPanel(); setTimeout(function () { if (status === "online") closePanel(); }, 900); }
+    emit();
+  }
+  function emit() { var snap = info(); listeners.forEach(function (f) { try { f(snap); } catch (e) {} }); if (opts && opts.onStatus) { try { opts.onStatus(snap); } catch (e) {} } renderPill(); renderPanel(); }
+  function info() { return { state: status, peers: peers, queued: P ? P.outbox.length : 0, linked: !!(P && P.code), lastSeq: P ? P.lastSeq : 0 }; }
+
+  /* ---------- connection ---------- */
+  function clearTimers() { clearTimeout(retryTimer); clearInterval(hbTimer); clearTimeout(readyTimer); }
+  function schedule(ms) { clearTimeout(retryTimer); retryTimer = setTimeout(connect, ms); }
+  function connect() {
+    clearTimeout(retryTimer);
+    if (!P || !P.code || !keys) { setStatus("unlinked"); return; }
+    var base = relayBase();
+    if (!base) { setStatus(LOCAL ? "noaddr" : "noconfig"); return; }
+    if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+    setStatus("connecting");
+    var shop = parseCode(P.code).shop, sock;
+    try { sock = new WebSocket(base + "/v1/room/" + shop); } catch (e) { setStatus("offline"); schedule(backoff = Math.min(backoff * 2, 30000)); return; }
+    ws = sock; helloSince = P.lastSeq > 0 ? P.lastSeq : (P.hasHistory ? 0 : null); gapSeen = false;
+    sock.onopen = function () {
+      lastRx = Date.now();
+      sock.send(JSON.stringify({ t: "hello", v: 1, token: keys.token, dev: P.dev, role: opts.role === "office" ? "office" : "field", since: helloSince }));
+      clearInterval(hbTimer);
+      hbTimer = setInterval(heartbeat, 15000);
+    };
+    sock.onmessage = function (ev) { lastRx = Date.now(); chain = chain.then(function () { return onFrame(sock, ev.data); }).catch(function () {}); };
+    sock.onclose = function (ev) {
+      if (ws !== sock) return;
+      ws = null; clearInterval(hbTimer); peers = 0;
+      var c = ev.code;
+      if (c === 4001) { setStatus("badkey"); return; }
+      if (c === 4004) { setStatus("unknown"); return; }
+      if (c === 4002) { setStatus("suspended"); schedule(60000); return; }
+      if (c === 4005) { setStatus("toomany"); schedule(30000); return; }
+      setStatus("offline"); schedule(backoff + Math.random() * 500); backoff = Math.min(backoff * 2, 30000);
+    };
+    sock.onerror = function () {};
+  }
+  function heartbeat() {
+    if (!ws || ws.readyState !== 1) return;
+    if (Date.now() - lastRx > 40000) { try { ws.close(); } catch (e) {} return; }   // silent drop (common on mobile): reconnect
+    try { ws.send('{"t":"ping"}'); } catch (e) {}
+  }
+  window.addEventListener("online", function () { if (status === "offline" || status === "connecting") { backoff = 1000; if (ws) { try { ws.close(); } catch (e) {} } schedule(200); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && P && P.code && (status === "offline")) { backoff = 1000; schedule(100); } });
+
+  async function onFrame(sock, data) {
+    if (typeof data !== "string") return;
+    var m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (m.t === "ready") {
+      backoff = 1000; peers = m.peers || 1;
+      firstConnect = helloSince === null;
+      if (firstConnect) { P.lastSeq = m.seq; P.hasHistory = true; save(); }
+      setStatus("online"); flushOutbox();
+      clearTimeout(readyTimer);
+      readyTimer = setTimeout(function () { if (opts && opts.onReady) { try { opts.onReady({ first: firstConnect, gap: gapSeen }); } catch (e) {} } }, 400);
+    } else if (m.t === "gap") { gapSeen = true; }
+    else if (m.t === "peers") { peers = m.n || 0; emit(); }
+    else if (m.t === "ack") { var before = P.outbox.length; P.outbox = P.outbox.filter(function (o) { return o.id !== m.id; }); if (P.outbox.length !== before) { save(); emit(); } }
+    else if (m.t === "msg") { await onEnvelope(m); }
+    else if (m.t === "err") { /* connection is closed right after with a code */ }
+  }
+
+  async function onEnvelope(m) {
+    var inner = null;
+    try {
+      var pt = keys.soft ? HexSoftCrypto.gcmDecrypt(keys.aes, unb64u(m.iv), TE.encode(parseCode(P.code).shop), unb64u(m.ct))
+        : await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(m.iv), additionalData: TE.encode(parseCode(P.code).shop) }, keys.aes, unb64u(m.ct));
+      inner = JSON.parse(TD.decode(pt));
+    } catch (e) { inner = null; }
+    if (inner && inner.dev !== P.dev && typeof inner.type === "string" && inner.type.length <= 40 && typeof inner.mid === "string") {
+      if (P.seen.indexOf(inner.mid) === -1) {
+        P.seen.push(inner.mid); if (P.seen.length > KEEP_SEEN) P.seen.splice(0, P.seen.length - KEEP_SEEN);
+        if (inner.type === "SYNC_PING") { send("SYNC_PONG", { nonce: inner.payload && inner.payload.nonce }, true); }
+        else if (inner.type === "SYNC_PONG") { var t = pendingTests[inner.payload && inner.payload.nonce]; if (t) t(inner); }
+        else if (opts && opts.onMessage) { try { opts.onMessage({ source: inner.source, type: inner.type, payload: inner.payload, ts: inner.ts, from: inner.dev }); } catch (e) { try { console.error("HexSync handler", e); } catch (_) {} } }
+      }
+    }
+    if (typeof m.seq === "number" && m.seq > P.lastSeq) P.lastSeq = m.seq;
+    save();
+  }
+
+  /* ---------- sending ---------- */
+  async function seal(inner) {
+    var iv = rnd(12), shop = parseCode(P.code).shop;
+    var ct = keys.soft ? HexSoftCrypto.gcmEncrypt(keys.aes, iv, TE.encode(shop), TE.encode(JSON.stringify(inner)))
+      : await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: TE.encode(shop) }, keys.aes, TE.encode(JSON.stringify(inner)));
+    return { id: inner.mid, iv: b64u(iv), ct: b64u(new Uint8Array(ct)) };
+  }
+  function send(type, payload, internal) {
+    if (!P || !P.code || !keys) return null;
+    var mid = rid(12), inner = { mid: mid, dev: P.dev, source: opts.source, type: type, payload: payload === undefined ? {} : payload, ts: Date.now() };
+    chain = chain.then(async function () {
+      var env = await seal(inner);
+      if (!internal) { P.outbox.push(env); if (P.outbox.length > KEEP_OUTBOX) P.outbox.splice(0, P.outbox.length - KEEP_OUTBOX); save(); emit(); }
+      if (ws && ws.readyState === 1 && status === "online") { try { ws.send(JSON.stringify({ t: "pub", id: env.id, iv: env.iv, ct: env.ct })); } catch (e) {} }
+    }).catch(function () {});
+    return mid;
+  }
+  function flushOutbox() { if (!ws || ws.readyState !== 1) return; P.outbox.forEach(function (e) { try { ws.send(JSON.stringify({ t: "pub", id: e.id, iv: e.iv, ct: e.ct })); } catch (x) {} }); }
+
+  /* ---------- public API ---------- */
+  async function init(o) {
+    opts = o; storeKey = "hexsync_v1_" + o.app;
+    P = load() || { code: "", dev: rid(9), lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    if (!P.dev) P.dev = rid(9);
+    mountUi();
+    if (P.code) { var pc = parseCode(P.code); if (pc) { keys = await deriveKeys(pc.key); connect(); } else { P.code = ""; save(); } }
+    else setStatus("unlinked");
+    emit();
+    if (LOCAL && o.role === "office") localSetup();
+  }
+  async function link(code) {
+    var pc = parseCode(code);
+    if (!pc) return { ok: false, error: "That code is not valid. Check it and try again (it starts with HXS1)." };
+    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    keys = await deriveKeys(pc.key);
+    P = { code: formatCode(pc.shop, pc.key), dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    save(); backoff = 1000; closeOnOnline = true; connect();
+    return { ok: true };
+  }
+  function unlink() {
+    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    keys = null; peers = 0;
+    P = { code: "", dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    save(); setStatus("unlinked"); emit();
+  }
+  function setAddr(a) {
+    var c = cleanAddr(a);
+    if (!c) return { ok: false, error: "That address does not look right. It is numbers like 192.168.1.20 (the shop owner can read it from the Office Hub)." };
+    if (!P) return { ok: false, error: "Not ready yet." };
+    P.addr = c; save(); backoff = 1000;
+    if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    clearTimers(); if (P.code && keys) connect(); else emit();
+    return { ok: true, addr: c };
+  }
+  var setupInfo = null;
+  async function localSetup() {         // Office Hub only: the hub (same PC) hands over the shop code and the PC's network addresses
+    try {
+      var r = await fetch("/v1/local-setup", { cache: "no-store" }); if (!r.ok) return;
+      var j = await r.json(); if (!j || !j.code) return; setupInfo = j;
+      if (!P.code || (parseCode(P.code) || {}).key !== (parseCode(j.code) || {}).key || (parseCode(P.code) || {}).shop !== (parseCode(j.code) || {}).shop) { await link(j.code); closeOnOnline = false; }
+      emit();
+    } catch (e) {}
+  }
+  function testLink() {
+    return new Promise(function (resolve) {
+      if (status !== "online") return resolve({ ok: false, reason: "offline" });
+      if (peers < 2) return resolve({ ok: false, reason: "alone" });
+      var nonce = rid(8), t0 = Date.now(), done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; delete pendingTests[nonce]; resolve({ ok: false, reason: "timeout" }); } }, 8000);
+      pendingTests[nonce] = function (inner) { if (done) return; done = true; clearTimeout(timer); delete pendingTests[nonce]; resolve({ ok: true, ms: Date.now() - t0, from: inner.source }); };
+      send("SYNC_PING", { nonce: nonce }, true);
+    });
+  }
+
+  /* ---------- UI: a small status pill + a panel ---------- */
+  var pill = null, panel = null, panelOpen = false, testMsg = "", cssDone = false;
+  var STATE_TEXT = {
+    unlinked: ["#9aa7b5", "Not linked"], connecting: ["#fbbf24", "Connecting…"], online: ["#34d399", "Linked"], offline: ["#fbbf24", "Offline, saving here"],
+    suspended: ["#f87171", "Paused"], badkey: ["#f87171", "Code rejected"], unknown: ["#f87171", "Shop not found"], noconfig: ["#f87171", "Not set up"], noaddr: ["#fbbf24", "Needs hub address"], toomany: ["#fbbf24", "Too many devices"]
+  };
+  function css() {
+    if (cssDone) return; cssDone = true;
+    var st = document.createElement("style");
+    st.textContent = ".hxs-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,rgba(154,167,181,.35));background:var(--surface2,rgba(12,15,20,.55));color:var(--text,#e8edf3);border-radius:999px;padding:4px 10px;font:600 11px system-ui,Arial,sans-serif;cursor:pointer;white-space:nowrap;line-height:1.2}" +
+      ".hxs-dot{width:8px;height:8px;border-radius:50%;display:inline-block}" +
+      ".hxs-float{position:fixed;top:6px;right:8px;z-index:2147482000}" +
+      ".hxs-back{position:fixed;inset:0;z-index:2147482500;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;font-family:system-ui,Arial,sans-serif}" +
+      ".hxs-card{margin:auto;width:100%;max-width:440px;background:#151a22;border:1px solid #2a3340;border-radius:14px;padding:20px;color:#e8edf3}" +
+      ".hxs-card h3{margin:0 0 4px;font-size:18px}.hxs-sub{color:#9aa7b5;font-size:13px;line-height:1.45;margin:0 0 14px}" +
+      ".hxs-code{font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;background:#0c0f14;border:1px solid #2a3340;border-radius:10px;padding:12px;word-break:break-all;white-space:pre-line;user-select:all;margin:6px 0 10px}" +
+      ".hxs-card textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px}" +
+      ".hxs-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}" +
+      ".hxs-btn{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid #2a3340;background:#1d2530;color:#e8edf3;font:700 14px system-ui,Arial,sans-serif;cursor:pointer}" +
+      ".hxs-btn.p{background:#22d3ee;border-color:#22d3ee;color:#04222b}.hxs-btn.d{color:#f87171}" +
+      ".hxs-msg{font-size:13px;min-height:18px;margin-top:8px}";
+    document.head.appendChild(st);
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function mountUi() {
+    css();
+    if (pill) return;
+    pill = el("button", "hxs-pill"); pill.type = "button"; pill.setAttribute("data-hexsync", "pill");
+    pill.addEventListener("click", function () { openPanel(); });
+    var slot = document.getElementById("hexSyncSlot");
+    if (slot) slot.appendChild(pill); else { pill.className += " hxs-float"; document.body.appendChild(pill); }
+    renderPill();
+  }
+  function renderPill() {
+    if (!pill) return;
+    var t = STATE_TEXT[status] || STATE_TEXT.unlinked, label = t[1];
+    if (status === "online") label = "Linked · " + Math.max(peers, 1) + " online";
+    if (P && P.outbox.length && status !== "online") label += " · " + P.outbox.length + " waiting";
+    pill.textContent = ""; var d = el("span", "hxs-dot"); d.style.background = t[0]; pill.appendChild(d); pill.appendChild(document.createTextNode(label));
+    pill.title = "Shop link status";
+  }
+  function openPanel() { panelOpen = true; testMsg = ""; renderPanel(); }
+  function closePanel() { panelOpen = false; renderPanel(); }
+  function plain(s) {
+    var m = {
+      unlinked: "This device is not linked to a shop yet.", connecting: "Connecting to the shop…", online: "Linked and live. Changes appear on the other devices within a second.",
+      offline: "No connection right now. Work is saved on this device and will send itself when the connection is back.",
+      suspended: "This shop's link is paused. Contact HEX Digital Labs.", badkey: "The shop code was rejected. It may have been reset. Get the current code from the shop owner.",
+      unknown: "This shop was not found. Check the code, or contact HEX Digital Labs.", noconfig: "This copy of the app has no sync address. Contact HEX Digital Labs.",
+      toomany: "This shop already has the maximum number of devices online.",
+      noaddr: "Enter the shop PC's address below (the shop owner can read it from the Office Hub). Your phone must be on the shop Wi-Fi."
+    };
+    if (LOCAL) {
+      m.offline = "Can't reach the shop PC. Check that your phone is on the shop Wi-Fi and the Office Hub is open on the PC. Work is saved here and sends itself when it reconnects.";
+      m.connecting = "Connecting to the shop PC…";
+      m.unknown = "The shop PC answered but this code is for a different shop. Check the code.";
+      m.badkey = "The shop PC rejected this code. It may have been changed. Get the current code from the Office Hub.";
+    }
+    return m[s] || "";
+  }
+  function renderPanel() {
+    if (!panelOpen) { if (panel) { panel.remove(); panel = null; } return; }
+    var keepText = panel && panel.querySelector("textarea") ? panel.querySelector("textarea").value : "";
+    var addrEl = panel && panel.querySelector("[data-hexsync=addr]"), keepAddr = addrEl ? addrEl.value : null;
+    if (panel) panel.remove();
+    panel = el("div", "hxs-back"); panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
+    var card = el("div", "hxs-card"); panel.appendChild(card);
+    card.appendChild(el("h3", "", "Shop link"));
+    card.appendChild(el("p", "hxs-sub", plain(status)));
+    var snap = info();
+    if (snap.queued) card.appendChild(el("p", "hxs-sub", snap.queued + " update" + (snap.queued === 1 ? "" : "s") + " waiting to send."));
+    if (LOCAL && opts.role !== "office") {
+      card.appendChild(el("div", "hxs-sub", "Shop PC address (on the shop Wi-Fi)"));
+      var ai = el("input"); ai.type = "text"; ai.setAttribute("autocomplete", "off"); ai.setAttribute("inputmode", "decimal"); ai.setAttribute("data-hexsync", "addr"); ai.placeholder = "192.168.1.20";
+      ai.value = keepAddr !== null ? keepAddr : (hubAddr() || ""); ai.style.cssText = "width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px";
+      card.appendChild(ai);
+      var ab = el("button", "hxs-btn", "Save address"); ab.type = "button"; ab.setAttribute("data-hexsync", "saveaddr");
+      ab.addEventListener("click", function () { var r = setAddr(ai.value); testMsg = r.ok ? "Address saved." : r.error; renderPanel(); });
+      card.appendChild(ab);
+    }
+    if (LOCAL && opts.role === "office" && setupInfo && setupInfo.lan && setupInfo.lan.length) {
+      card.appendChild(el("div", "hxs-sub", "Phones and tablets: connect to this shop's Wi-Fi, then in the Android app enter this address (iPhone: open it in Safari):"));
+      card.appendChild(el("div", "hxs-code", setupInfo.lan.map(function (a) { return a + ":" + (setupInfo.port || HUB_PORT); }).join("\n")));
+    }
+    if (P && P.code) {
+      if (opts.role === "office") {
+        card.appendChild(el("div", "hxs-sub", "Shop code. Type or paste it into each phone or tablet once. Keep it private."));
+        card.appendChild(el("div", "hxs-code", P.code));
+        var cr = el("div", "hxs-row"); var cp = el("button", "hxs-btn", "Copy code"); cp.type = "button";
+        cp.addEventListener("click", function () { try { navigator.clipboard.writeText(P.code).then(function () { testMsg = "Code copied."; renderPanel(); }, function () { testMsg = "Select the code above and copy it."; renderPanel(); }); } catch (e) { testMsg = "Select the code above and copy it."; renderPanel(); } });
+        cr.appendChild(cp); card.appendChild(cr);
+      }
+      var row = el("div", "hxs-row");
+      var tb = el("button", "hxs-btn p", "Test sync"); tb.type = "button";
+      tb.addEventListener("click", function () {
+        testMsg = "Testing…"; renderPanel();
+        testLink().then(function (r) {
+          testMsg = r.ok ? "Working. The other device answered in " + (r.ms / 1000).toFixed(1) + " s." :
+            r.reason === "alone" ? "Connected, but no other device is online right now. Open the app on the other device and try again." :
+            r.reason === "offline" ? "Not connected right now." : "The other device did not answer. Make sure it is open and linked.";
+          renderPanel();
+        });
+      });
+      var ub = el("button", "hxs-btn d", "Unlink this device"); ub.type = "button";
+      ub.addEventListener("click", function () { if (confirm("Unlink this device from the shop? Updates will stop until you link it again.")) { unlink(); testMsg = ""; } });
+      row.appendChild(tb); row.appendChild(ub); card.appendChild(row);
+    } else {
+      card.appendChild(el("div", "hxs-sub", "Enter the shop code from the Office Hub (it starts with HXS1)."));
+      var ta = el("textarea"); ta.rows = 3; ta.setAttribute("autocomplete", "off"); ta.spellcheck = false; ta.value = keepText; ta.setAttribute("data-hexsync", "code"); card.appendChild(ta);
+      var lb = el("button", "hxs-btn p", "Link this device"); lb.type = "button"; lb.setAttribute("data-hexsync", "link");
+      lb.addEventListener("click", function () { link(ta.value).then(function (r) { testMsg = r.ok ? "" : r.error; if (!r.ok) { renderPanel(); } }); });
+      card.appendChild(lb);
+    }
+    card.appendChild(el("div", "hxs-msg", testMsg));
+    var cb = el("button", "hxs-btn", "Close"); cb.type = "button"; cb.style.marginTop = "10px"; cb.style.width = "100%"; cb.addEventListener("click", closePanel); card.appendChild(cb);
+    document.body.appendChild(panel);
+  }
+
+  window.HexSync = {
+    init: init, link: link, unlink: unlink, send: send, testLink: testLink, info: info, openPanel: openPanel,
+    onStatus: function (f) { listeners.push(f); },
+    isLinked: function () { return !!(P && P.code); },
+    setAddr: setAddr, mode: function () { return LOCAL ? "local" : "cloud"; }, hubAddress: function () { return cleanAddr(hubAddr()); },
+    _parseCode: parseCode, _formatCode: formatCode
+  };
+})();
+
+</script>
+<script>
+const STORAGE_KEY = "wrenchflow_office_hub_v200";
+
+const REGIONS = {
+  US: { label: "United States (USD)", currency: "$", unit: "mi", taxLabel: "Sales Tax", taxRate: 0.08 },
+  CA: { label: "Canada (CAD)", currency: "$", unit: "km", taxLabel: "HST/GST", taxRate: 0.15 },
+  UK: { label: "United Kingdom (GBP)", currency: "£", unit: "mi", taxLabel: "VAT", taxRate: 0.20 },
+  EU: { label: "European Union (EUR)", currency: "€", unit: "km", taxLabel: "VAT", taxRate: 0.19 },
+  AU: { label: "Australia / NZ (AUD)", currency: "$", unit: "km", taxLabel: "GST", taxRate: 0.10 },
+  CUSTOM: { label: "Custom Region", currency: "$", unit: "mi", taxLabel: "Tax", taxRate: 0.10 }
+};
+
+function createInitialState() {
+  return {
+    settings: {
+      shopName: "Apex Auto Works",
+      region: "US",
+      currency: "$",
+      unit: "mi",
+      taxLabel: "Sales Tax",
+      taxRate: 0.08,
+      laborRate: 125,
+      nextInvoiceNum: 1001,
+      accent: "#f59e0b",
+      autoLockSec: 300,
+      theme: "dark",
+      setupDone: false
+    },
+    bays: [],
+    users: [],
+    clients: [],
+    workOrders: [],
+    approvals: [],
+    partsCatalog: [],
+    devices: [],
+    auditLog: []
+  };
+}
+
 let state = loadState();
 let currentUser = null;
 let activeTab = "dashboard";
@@ -501,12 +1136,16 @@ let toastTimeout = null;
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const s = JSON.parse(raw), base = createInitialState();
+      return Object.assign(base, s, { settings: Object.assign(base.settings, s.settings || {}) });
+    }
   } catch(e) {}
   return createInitialState();
 }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+  try { maybeSendRoster(); } catch(e) {}
 }
 function fmtMoney(n) {
   return state.settings.currency + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -549,62 +1188,109 @@ function runUndo() {
   document.getElementById("toast").classList.add("hidden");
 }
 
-/* BROADCAST SYNC WITH TECH APP */
+/* LIVE LINK TO THE TECH APPS (HEX Sync: encrypted, goes through the internet) */
 function broadcast(type, payload) {
-  if (!bc) return;
-  try { bc.postMessage({ source: "office", type, payload, ts: Date.now() }); } catch(e) {}
+  try { if (window.HexSync) HexSync.send(type, payload); } catch(e) {}
 }
-if (bc) {
-  bc.onmessage = (ev) => {
-    const msg = ev.data || {};
-    if (msg.source !== "tech") return;
-    if (msg.type === "BRAND_REQUEST") {
-      broadcastBrand();
-    } else if (msg.type === "PARTS_REQUEST") {
-      const p = msg.payload;
-      state.approvals.unshift({
-        id: "APR-" + Math.floor(100 + Math.random()*899),
-        woId: p.woId, vehicle: p.vehicle, techName: p.techName,
-        item: p.item, note: p.note || "Requested from shop floor",
-        shopCost: Number(p.estCost || 65), markupPct: 80, laborHrs: Number(p.laborHrs || 1.0), status: "Pending"
-      });
-      addAudit(`Live Parts Request from ${p.techName} on ${p.woId}: ${p.item}`);
-      saveState(); renderApp();
-      showToast(`Live Tech Request: ${p.item} (${p.woId})`);
-    } else if (msg.type === "JOB_RETURNED") {
-      const p = msg.payload;
-      const wo = state.workOrders.find(w => w.id === p.woId);
-      if (wo) {
-        wo.status = "Returned from Tech";
-        wo.dviSummary = p.dviSummary || wo.dviSummary;
-        wo.photosCount = p.photosCount ?? wo.photosCount;
-      }
-      addAudit(`${p.techName} finished ${p.woId} & synced packet to OFFICE-DESK-PC`);
-      saveState(); renderApp();
-      showToast(`${p.woId} returned from ${p.techName} — Ready for invoice`);
-    } else if (msg.type === "SHIFT_CLOCK") {
-      addAudit(`${msg.payload.techName} ${msg.payload.action} via Tech App`);
-      saveState(); renderApp();
-      showToast(`${msg.payload.techName} ${msg.payload.action}`);
+function techRoster() {
+  return (state.users || []).filter(u => u.role === "employee" && u.roleTitle !== "Service Advisor")
+    .map(u => ({ id: u.id, name: u.name, role: u.roleTitle, pin: u.pin }));
+}
+let lastRosterSig = "";
+function broadcastRoster(force) {
+  const techs = techRoster(), sig = JSON.stringify(techs);
+  if (!force && sig === lastRosterSig) return;
+  lastRosterSig = sig;
+  broadcast("ROSTER", { techs });
+}
+function maybeSendRoster() {
+  if (window.HexSync && HexSync.isLinked() && state.settings.setupDone) broadcastRoster(false);
+}
+function resyncFieldApps() {
+  broadcastBrand();
+  broadcastRoster(true);
+  (state.workOrders || []).filter(w => w.status === "In Progress").forEach(w => broadcast("NEW_DISPATCH", w));
+}
+function handleFieldMessage(msg) {
+  if (msg.source !== "tech") return;
+  if (msg.type === "BRAND_REQUEST" || msg.type === "RESYNC_REQUEST") {
+    if (!state.settings.setupDone) return;
+    if (msg.type === "RESYNC_REQUEST") resyncFieldApps(); else broadcastBrand();
+  } else if (msg.type === "PARTS_REQUEST") {
+    const p = msg.payload || {};
+    state.approvals.unshift({
+      id: "APR-" + Math.floor(100 + Math.random()*899),
+      woId: p.woId, vehicle: p.vehicle, techName: p.techName,
+      item: p.item, note: p.note || "Requested from shop floor",
+      shopCost: Number(p.estCost || 65), markupPct: 80, laborHrs: Number(p.laborHrs || 1.0), status: "Pending"
+    });
+    addAudit(`Live Parts Request from ${p.techName} on ${p.woId}: ${p.item}`);
+    saveState(); renderApp();
+    showToast(`Live Tech Request: ${p.item} (${p.woId})`);
+  } else if (msg.type === "JOB_RETURNED") {
+    const p = msg.payload || {};
+    const wo = state.workOrders.find(w => w.id === p.woId);
+    if (wo) {
+      wo.status = "Returned from Tech";
+      wo.dviSummary = p.dviSummary || wo.dviSummary;
+      wo.photosCount = p.photosCount ?? wo.photosCount;
     }
-  };
+    addAudit(`${p.techName} finished ${p.woId} & synced the job to the Office Hub`);
+    saveState(); renderApp();
+    showToast(`${p.woId} returned from ${p.techName} — Ready for invoice`);
+  } else if (msg.type === "SHIFT_CLOCK") {
+    const p = msg.payload || {};
+    addAudit(`${p.techName} ${p.action} via Tech App`);
+    saveState(); renderApp();
+    showToast(`${p.techName} ${p.action}`);
+  }
 }
 
 /* PIN GATE */
 function renderPinGate() {
+  const needSetup = !state.settings.setupDone;
+  document.getElementById("setupGate").classList.toggle("hidden", !needSetup);
+  document.getElementById("pinGate").classList.toggle("hidden", needSetup || !!currentUser);
   document.getElementById("gateShopName").textContent = state.settings.shopName;
-  const list = document.getElementById("demoPinList");
-  list.innerHTML = state.users.filter(u => u.pin !== "4444").map(u => `
-    <div class="demo-pin-row">
-      <div>
-        <strong>${esc(u.name)}</strong> <span style="color:var(--muted);">(${esc(u.roleTitle)})</span>
-        <div style="font-size:11px;color:var(--muted);">PIN: <strong>${u.pin}</strong> · ${u.role === "owner" ? "Full Business Access" : "Intake & Personal Pay Only"}</div>
-      </div>
-      <button class="demo-pin-btn" onclick="loginWithPin('${u.pin}')">Login</button>
-    </div>
-  `).join("");
+  if (needSetup) fillSetup();
   updatePinDots();
 }
+const WEAK_PINS = ["0000","1111","2222","3333","4444","5555","6666","7777","8888","9999","1234","4321","1212","2580"];
+function val(id) { const e = document.getElementById(id); return e ? e.value : ""; }
+function fillSetup() {
+  const reg = document.getElementById("suRegion");
+  if (!reg.options.length) reg.innerHTML = Object.entries(REGIONS).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
+  const shop = document.getElementById("suShop");
+  if (!shop.value) shop.value = state.settings.shopName;
+}
+function submitSetup() {
+  const err = (m) => { document.getElementById("suErr").textContent = m; };
+  const shop = clean(val("suShop"), 40), owner = clean(val("suOwner"), 40);
+  const pin = val("suPin").trim(), pin2 = val("suPin2").trim();
+  const labor = Number(val("suLabor"));
+  const bays = Math.round(Number(val("suBays")));
+  if (!shop) return err("Enter your shop name.");
+  if (!owner) return err("Enter your name.");
+  if (!(labor >= 0) || val("suLabor") === "") return err("Enter your labor rate per hour (0 is fine for now).");
+  if (!(bays >= 1 && bays <= 30)) return err("Bays must be between 1 and 30.");
+  if (!/^\d{4}$/.test(pin)) return err("The PIN must be exactly 4 digits.");
+  if (WEAK_PINS.includes(pin)) return err("Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits).");
+  if (pin !== pin2) return err("The two PINs do not match.");
+  const rk = val("suRegion"), r = REGIONS[rk] || REGIONS.US;
+  Object.assign(state.settings, {
+    shopName: shop, region: rk, currency: r.currency, unit: r.unit, taxLabel: r.taxLabel, taxRate: r.taxRate,
+    laborRate: labor, setupDone: true
+  });
+  state.bays = Array.from({ length: bays }, (_, i) => "Bay " + (i + 1));
+  state.users = [{ id: "owner-1", name: owner, roleTitle: "Shop Owner", role: "owner", pin, hourlyRate: 0, billedHrs: 0, clockedHrs: 0 }];
+  addAudit("Shop set up by " + owner);
+  saveState();
+  document.getElementById("suErr").textContent = "";
+  document.getElementById("suPin").value = ""; document.getElementById("suPin2").value = "";
+  broadcastBrand();
+  loginWithPin(pin);
+}
+let pinFails = 0, pinLockUntil = 0;
 function updatePinDots() {
   const dots = document.querySelectorAll("#pinDots .pin-dot");
   dots.forEach((d, i) => d.classList.toggle("filled", i < pinBuffer.length));
@@ -618,18 +1304,27 @@ function pinPress(digit) {
 function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
 function pinBack() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
 function loginWithPin(pin) {
-  const user = state.users.find(u => u.pin === pin);
-  if (!user) {
-    document.getElementById("pinError").textContent = "Invalid PIN. Try 0000 (Owner) or 1111 (Employee).";
+  if (Date.now() < pinLockUntil) {
+    document.getElementById("pinError").textContent = "Too many wrong PINs. Wait " + Math.ceil((pinLockUntil - Date.now()) / 1000) + "s.";
     pinBuffer = ""; updatePinDots();
     return;
   }
+  const user = state.users.find(u => u.pin === pin);
+  if (!user) {
+    pinFails++;
+    if (pinFails >= 5) { pinFails = 0; pinLockUntil = Date.now() + 30000; }
+    document.getElementById("pinError").textContent = pinLockUntil > Date.now() ? "Too many wrong PINs. Wait 30s." : "That PIN is not recognised.";
+    pinBuffer = ""; updatePinDots();
+    return;
+  }
+  pinFails = 0;
   currentUser = user;
   pinBuffer = "";
   activeTab = "dashboard";
   document.getElementById("pinError").textContent = "";
   document.getElementById("autoLockBadge").classList.add("hidden");
   document.getElementById("pinGate").classList.add("hidden");
+  document.getElementById("setupGate").classList.add("hidden");
   document.getElementById("appShell").classList.remove("hidden");
   addAudit(`${user.name} (${user.role.toUpperCase()}) unlocked Office Hub`);
   saveState();
@@ -722,6 +1417,7 @@ function renderApp() {
   if (!currentUser) return;
   const isOwner = currentUser.role === "owner";
   document.getElementById("hdrShopName").textContent = state.settings.shopName;
+  const hxSlot = document.getElementById("hexSyncSlot"); if (hxSlot) hxSlot.style.display = isOwner ? "" : "none";
   const rBadge = document.getElementById("hdrRoleBadge");
   rBadge.textContent = isOwner ? "OWNER" : "EMPLOYEE";
   rBadge.className = "badge " + (isOwner ? "badge-amber" : "badge-blue");
@@ -773,14 +1469,14 @@ function renderDashboard(isOwner) {
 
   const kpis = isOwner ? `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Active Revenue</div><div class="kpi-val" style="color:var(--accent);">${fmtMoney(totals.rev)}</div><div class="kpi-sub">${activeWOs.length} open work orders</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Revenue</div><div class="kpi-val" style="color:var(--accent-ink);">${fmtMoney(totals.rev)}</div><div class="kpi-sub">${activeWOs.length} open work orders</div></div>
       <div class="kpi-card"><div class="kpi-label">Gross Margin</div><div class="kpi-val" style="color:var(--green);">${marginPct}%</div><div class="kpi-sub">Est. Profit ${fmtMoney(totals.profit)}</div></div>
       <div class="kpi-card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val" style="color:${pendingApp ? 'var(--red)' : 'var(--green)'};">${pendingApp}</div><div class="kpi-sub">Waiting on advisor</div></div>
       <div class="kpi-card"><div class="kpi-label">${state.settings.taxLabel} Collected</div><div class="kpi-val" style="color:var(--blue);">${fmtMoney(totals.tax)}</div><div class="kpi-sub">${Math.round(state.settings.taxRate*100)}% rate</div></div>
     </div>
   ` : `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Active Floor Jobs</div><div class="kpi-val" style="color:var(--accent);">${activeWOs.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Active Floor Jobs</div><div class="kpi-val" style="color:var(--accent-ink);">${activeWOs.length}</div></div>
       <div class="kpi-card"><div class="kpi-label">Open Bays</div><div class="kpi-val" style="color:var(--green);">${openBays} / ${state.bays.length}</div></div>
       <div class="kpi-card"><div class="kpi-label">Pending Approvals</div><div class="kpi-val" style="color:${pendingApp ? 'var(--red)' : 'var(--green)'};">${pendingApp}</div></div>
       <div class="kpi-card"><div class="kpi-label">My Assigned Jobs</div><div class="kpi-val" style="color:var(--blue);">${myJobs}</div></div>
@@ -792,10 +1488,10 @@ function renderDashboard(isOwner) {
     <div class="section-head">
       <div>
         <div class="section-title">Live Floor Dispatch</div>
-        <div class="section-sub">Multi-mechanic crew assignments synced live with WrenchFlow Tech App.</div>
+        <div class="section-sub">Open work orders and who is on each one.</div>
       </div>
-      <button class="btn btn-secondary btn-sm" onclick="simulateTechClockIn()">+ Sim Tech Clock-In</button>
     </div>
+    ${state.workOrders.length === 0 ? `<div class="card" style="color:var(--muted);">No work orders yet. Tap <strong>+ Client Intake &amp; Dispatch</strong> to open the first one.</div>` : ""}
     <div class="card-grid">
       ${state.workOrders.map(wo => {
         const t = calcWoTotals(wo);
@@ -804,7 +1500,7 @@ function renderDashboard(isOwner) {
           <div class="card">
             <div class="wo-top">
               <div><span class="wo-id">${wo.id}</span> <span class="badge ${stBadge}">${wo.status}</span></div>
-              <strong style="color:var(--accent);font-size:15px;">${fmtMoney(t.total)}</strong>
+              <strong style="color:var(--accent-ink);font-size:15px;">${fmtMoney(t.total)}</strong>
             </div>
             <div class="wo-veh">${esc(wo.vehicle)}</div>
             <div class="wo-meta">${esc(wo.clientName)} · ${esc(wo.plate)} · ${esc(wo.bay)}</div>
@@ -815,7 +1511,7 @@ function renderDashboard(isOwner) {
             <div class="card-actions">
               <button class="btn btn-secondary btn-sm" onclick="openEditCrewModal('${wo.id}')">+ Edit Crew</button>
               <button class="btn btn-secondary btn-sm" onclick="openInvoiceModal('${wo.id}')">Invoice / Print</button>
-              ${wo.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="simulateTechReturn('${wo.id}')">Simulate Tech Return</button>` : ""}
+              ${wo.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="markWorkDone('${wo.id}')">Mark Work Done</button>` : ""}
               ${wo.status === "Returned from Tech" ? `<button class="btn btn-green btn-sm" onclick="completeWo('${wo.id}')">Log Payment &amp; Close ✓</button>` : ""}
             </div>
           </div>
@@ -908,15 +1604,16 @@ function renderClients() {
       </div>
       <button class="btn btn-primary btn-sm" onclick="openIntakeModal()">+ New Client Intake</button>
     </div>
+    ${state.clients.length === 0 ? `<div class="card" style="color:var(--muted);">No clients yet. They are added when you open a work order with <strong>+ New Client</strong>.</div>` : ""}
     <div class="card-grid">
       ${state.clients.map(c => `
         <div class="card">
           <div class="wo-top">
             <div class="wo-veh">${esc(c.name)}</div>
-            <span class="badge ${c.type.includes('Fleet') ? 'badge-blue' : 'badge-muted'}">${c.type}</span>
+            <span class="badge ${String(c.type).includes('Fleet') ? 'badge-blue' : 'badge-muted'}">${esc(c.type)}</span>
           </div>
-          <div class="wo-meta">${esc(c.phone)} · Terms: <strong>${esc(c.terms)}</strong> · Next Due: ${c.nextService}</div>
-          <div class="concern-box">${c.vehicles.join("<br>")}</div>
+          <div class="wo-meta">${esc(c.phone || "No phone")} · Terms: <strong>${esc(c.terms)}</strong>${c.nextService ? " · Next Due: " + esc(c.nextService) : ""}</div>
+          <div class="concern-box">${(c.vehicles || []).map(esc).join("<br>") || "No vehicle on file"}</div>
           <div class="card-actions">
             <button class="btn btn-primary btn-sm" onclick="openIntakeModal('${c.id}')">Start Intake →</button>
             <button class="btn btn-secondary btn-sm" onclick="copyReminderSms('${c.id}')">Copy Reminder Text</button>
@@ -935,7 +1632,9 @@ function renderParts(isOwner) {
         <div class="section-title">${isOwner ? "Parts Inventory & Markup Matrix" : "Parts Retail Catalog"}</div>
         <div class="section-sub">${isOwner ? "Full shop cost, markup %, and gross profit visibility." : "Customer-facing retail pricing (shop costs hidden for employee accounts)."}</div>
       </div>
+      ${isOwner ? `<button class="btn btn-primary btn-sm" onclick="openPartModal()">+ Add Part</button>` : ""}
     </div>
+    ${state.partsCatalog.length === 0 ? `<div class="card" style="color:var(--muted);">No parts in the catalog yet.${isOwner ? " Use <strong>+ Add Part</strong> for the parts and fluids you stock and re-sell." : ""}</div>` : ""}
     <div class="table-wrap">
       <table>
         <thead>
@@ -943,21 +1642,21 @@ function renderParts(isOwner) {
             <th>SKU</th><th>Part Name</th><th>In Stock</th>
             ${isOwner ? "<th>Shop Cost</th><th>Markup %</th>" : ""}
             <th>Retail Price</th>
-            ${isOwner ? "<th>Profit / Unit</th>" : ""}
+            ${isOwner ? "<th>Profit / Unit</th><th></th>" : ""}
           </tr>
         </thead>
         <tbody>
-          ${state.partsCatalog.map(p => {
+          ${state.partsCatalog.map((p, i) => {
             const retail = calcPartPrice(p);
             const profit = retail - p.shopCost;
             return `
               <tr>
-                <td><strong>${p.sku}</strong></td>
+                <td><strong>${esc(p.sku)}</strong></td>
                 <td>${esc(p.name)}</td>
-                <td>${p.stock}</td>
+                <td>${esc(p.stock)}</td>
                 ${isOwner ? `<td>${fmtMoney(p.shopCost)}</td><td>${p.markupPct}%</td>` : ""}
                 <td><strong>${fmtMoney(retail)}</strong></td>
-                ${isOwner ? `<td style="color:var(--green);font-weight:700;">+${fmtMoney(profit)}</td>` : ""}
+                ${isOwner ? `<td style="color:var(--green);font-weight:700;">+${fmtMoney(profit)}</td><td><button class="btn btn-secondary btn-sm" onclick="openPartModal(${i})">Edit</button></td>` : ""}
               </tr>
             `;
           }).join("")}
@@ -976,28 +1675,31 @@ function renderPayroll(isOwner) {
         <div class="section-title">${isOwner ? "Tech Crew Productivity & Payroll" : "My Pay & Logged Hours"}</div>
         <div class="section-sub">${isOwner ? "Billed flat-rate hours vs. clocked hours across the shop." : "Your personal shift hours and estimated pay (other staff hidden)."}</div>
       </div>
-      ${isOwner ? `<button class="btn btn-primary btn-sm" onclick="exportPayrollCsv()">Export Payroll CSV</button>` : ""}
+      ${isOwner ? `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="openStaffModal()">+ Add Team Member</button><button class="btn btn-secondary btn-sm" onclick="exportPayrollCsv()">Export Payroll CSV</button></div>` : ""}
     </div>
+    ${isOwner && list.length === 0 ? `<div class="card" style="color:var(--muted);">No team members yet. Use <strong>+ Add Team Member</strong> for each mechanic and service advisor. Each one gets their own PIN.</div>` : ""}
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Employee</th><th>Role</th><th>Clocked Hrs</th><th>Billed Hrs</th><th>Efficiency</th><th>Rate</th><th>Est. Gross Pay</th>
+            <th>Employee</th><th>Role</th><th>Clocked Hrs</th><th>Billed Hrs</th><th>Efficiency</th><th>Rate</th><th>Est. Gross Pay</th>${isOwner ? "<th></th>" : ""}
           </tr>
         </thead>
         <tbody>
           ${list.map(u => {
-            const eff = u.clockedHrs > 0 && u.billedHrs > 0 ? Math.round((u.billedHrs / u.clockedHrs) * 100) + "%" : "—";
-            const pay = u.clockedHrs * u.hourlyRate;
+            const ch = Number(u.clockedHrs) || 0, bh = Number(u.billedHrs) || 0, hr = Number(u.hourlyRate) || 0;
+            const eff = ch > 0 && bh > 0 ? Math.round((bh / ch) * 100) + "%" : "—";
+            const pay = ch * hr;
             return `
               <tr>
                 <td><strong>${esc(u.name)}</strong></td>
                 <td>${esc(u.roleTitle)}</td>
-                <td>${u.clockedHrs.toFixed(1)}h</td>
-                <td>${u.billedHrs.toFixed(1)}h</td>
+                <td>${ch.toFixed(1)}h</td>
+                <td>${bh.toFixed(1)}h</td>
                 <td><span class="badge ${parseInt(eff)>=100 ? 'badge-green' : 'badge-muted'}">${eff}</span></td>
-                <td>${fmtMoney(u.hourlyRate)}/hr</td>
+                <td>${fmtMoney(hr)}/hr</td>
                 <td><strong>${fmtMoney(pay)}</strong></td>
+                ${isOwner ? `<td><button class="btn btn-secondary btn-sm" onclick="openStaffModal('${esc(u.id)}')">Edit</button></td>` : ""}
               </tr>
             `;
           }).join("")}
@@ -1012,32 +1714,19 @@ function renderBackup() {
   return `
     <div class="section-head">
       <div>
-        <div class="section-title">Master PC Backup Vault (OFFICE-DESK-PC)</div>
-        <div class="section-sub">All employee Android phones &amp; tablets auto-backup here over shop Wi-Fi. Zero cloud fees.</div>
+        <div class="section-title">Backup &amp; Activity Log</div>
+        <div class="section-sub">Everything is saved on this computer. Export a snapshot to a USB drive regularly, and restore it here if you ever replace the PC.</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" onclick="openQrModal()">Show Wi-Fi Pairing QR</button>
-        <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">Export JSON Snapshot</button>
-        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Restore from JSON<input type="file" accept="application/json,.json" class="hidden" onchange="importJsonBackup(event)"></label>
+        <button class="btn btn-primary btn-sm" onclick="exportJsonBackup()">Export Backup (JSON)</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Restore from Backup<input type="file" accept="application/json,.json" class="hidden" onchange="importJsonBackup(event)"></label>
       </div>
     </div>
-    <div class="card-grid">
-      ${state.devices.map(d => `
-        <div class="card">
-          <div class="wo-top">
-            <div class="wo-veh">${esc(d.name)}</div>
-            <span class="badge badge-green">${d.status}</span>
-          </div>
-          <div class="wo-meta">Assigned: ${esc(d.tech)} · Last Backup: <strong>${d.lastSync}</strong></div>
-          <div style="font-size:12px;color:var(--muted);margin-top:8px;">${d.packets} incremental packets stored in <code>Documents/WrenchFlow/Backups/</code></div>
-        </div>
-      `).join("")}
-    </div>
-    <div class="card" style="margin-top:14px;">
-      <div style="font-weight:800;margin-bottom:8px;">Live Sync &amp; Security Audit Log</div>
-      ${state.auditLog.slice(0, 10).map(a => `
+    <div class="card">
+      <div style="font-weight:800;margin-bottom:8px;">Activity Log</div>
+      ${state.auditLog.length === 0 ? `<div style="font-size:12px;color:var(--muted);">Nothing logged yet.</div>` : state.auditLog.slice(0, 15).map(a => `
         <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;">
-          <span style="color:var(--accent);font-weight:700;min-width:68px;">${a.time}</span>
+          <span style="color:var(--accent-ink);font-weight:700;min-width:68px;">${esc(a.time)}</span>
           <span>${esc(a.text)}</span>
         </div>
       `).join("")}
@@ -1073,21 +1762,15 @@ function declineFinding(id) {
   saveState(); renderApp();
   showToast(`Declined "${a.item}"`, () => { a.status = "Pending"; saveState(); renderApp(); });
 }
-function simulateTechReturn(woId) {
+function markWorkDone(woId) {
   const wo = state.workOrders.find(w => w.id === woId);
   if (!wo) return;
   const prev = wo.status;
   wo.status = "Returned from Tech";
-  wo.dviSummary = "7 Pass · 1 Attn · 0 Fail";
-  wo.photosCount = Math.max(wo.photosCount, 4);
-  addAudit(`Simulated Tech Return for ${wo.id} (DVI + Photos synced)`);
+  if (!wo.dviSummary || wo.dviSummary === "Not Started") wo.dviSummary = "Not recorded";
+  addAudit(`${currentUser.name} marked ${wo.id} work done`);
   saveState(); renderApp();
-  showToast(`${wo.id} returned from shop floor!`, () => { wo.status = prev; saveState(); renderApp(); });
-}
-function simulateTechClockIn() {
-  addAudit(`Jake M. clocked in from Bay 2 Android Phone`);
-  saveState(); renderApp();
-  showToast("Live Sync: Jake M. clocked in on shop floor");
+  showToast(`${wo.id} is ready for pickup`, () => { wo.status = prev; saveState(); renderApp(); });
 }
 function completeWo(woId) {
   const wo = state.workOrders.find(w => w.id === woId);
@@ -1115,15 +1798,16 @@ function copyPickupSms(woId) {
 function exportPayrollCsv() {
   const rows = [["Employee","Role","Clocked Hrs","Billed Hrs","Hourly Rate","Gross Pay"]];
   state.users.filter(u => u.role === "employee").forEach(u => {
-    rows.push([u.name, u.roleTitle, u.clockedHrs, u.billedHrs, u.hourlyRate, (u.clockedHrs * u.hourlyRate).toFixed(2)]);
+    rows.push([u.name, u.roleTitle, u.clockedHrs, u.billedHrs, u.hourlyRate, ((Number(u.clockedHrs) || 0) * (Number(u.hourlyRate) || 0)).toFixed(2)]);
   });
-  const csv = rows.map(r => r.join(",")).join("\n");
+  const cell = (v) => { let s = String(v == null ? "" : v); if (/^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const csv = rows.map(r => r.map(cell).join(",")).join("\n");
   downloadFile("wrenchflow-payroll.csv", csv, "text/csv");
   showToast("Payroll CSV downloaded!");
 }
 function exportJsonBackup() {
   downloadFile("wrenchflow-office-backup.json", JSON.stringify(state, null, 2), "application/json");
-  showToast("Master PC JSON Snapshot exported!");
+  showToast("Backup exported.");
 }
 function importJsonBackup(ev) {
   const input = ev.target;
@@ -1150,6 +1834,7 @@ function importJsonBackup(ev) {
     if (!confirm("Restore this backup? It replaces everything currently in the Office Hub.")) return;
     const fresh = createInitialState();
     state = Object.assign(fresh, data, { settings: Object.assign(fresh.settings, data.settings) });
+    if (state.users.length) state.settings.setupDone = true;
     const stillHere = currentUser && state.users.find(u => u.id === currentUser.id);
     if (!stillHere) { saveState(); lockSession(false); return; }
     currentUser = stillHere;
@@ -1178,7 +1863,7 @@ function closeModal() {
 
 function openSessionModal() {
   const opts = [
-    { label: "30s (Demo)", sec: 30 },
+    { label: "30s", sec: 30 },
     { label: "2m", sec: 120 },
     { label: "5m", sec: 300 },
     { label: "15m", sec: 900 },
@@ -1202,9 +1887,13 @@ function openSessionModal() {
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
       <button class="btn btn-primary" onclick="lockSession(false)">Lock Screen Now</button>
       <button class="btn btn-secondary" onclick="lockSession(false)">Switch User / PIN</button>
-      <button class="btn btn-danger" onclick="addAudit('${currentUser.name} signed out & ended session');lockSession(false)">Sign Out &amp; End Session</button>
+      <button class="btn btn-danger" onclick="signOut()">Sign Out &amp; End Session</button>
     </div>
   `);
+}
+function signOut() {
+  if (currentUser) addAudit(currentUser.name + " signed out and ended the session");
+  lockSession(false);
 }
 function setAutoLock(sec) {
   state.settings.autoLockSec = sec;
@@ -1221,30 +1910,35 @@ function openIntakeModal(preClientId) {
     <div class="field">
       <label>Client</label>
       <select id="inClient" class="input" onchange="toggleNewClientRow()">
-        ${state.clients.map(c => `<option value="${c.id}" ${c.id === preClientId ? 'selected' : ''}>${esc(c.name)} (${c.type})</option>`).join("")}
-        <option value="__new__">+ New Client</option>
+        ${state.clients.map(c => `<option value="${esc(c.id)}" ${c.id === preClientId ? 'selected' : ''}>${esc(c.name)} (${esc(c.type)})</option>`).join("")}
+        <option value="__new__" ${state.clients.length === 0 ? 'selected' : ''}>+ New Client</option>
       </select>
     </div>
-    <div id="newClientWrap" class="row-2 hidden">
-      <div class="field"><label>New Client Name</label><input id="inNewName" class="input" placeholder="e.g. Jordan Taylor"></div>
-      <div class="field"><label>Phone</label><input id="inNewPhone" class="input" placeholder="555-0199"></div>
+    <div id="newClientWrap" class="row-2 ${state.clients.length === 0 ? '' : 'hidden'}">
+      <div class="field"><label>New Client Name</label><input id="inNewName" class="input" maxlength="40"></div>
+      <div class="field"><label>Phone</label><input id="inNewPhone" class="input" maxlength="20"></div>
     </div>
     <div class="row-2">
-      <div class="field"><label>Vehicle (Year Make Model)</label><input id="inVeh" class="input" placeholder="2020 Toyota RAV4"></div>
-      <div class="field"><label>Plate #</label><input id="inPlate" class="input" placeholder="ABC-123"></div>
+      <div class="field"><label>Vehicle (Year Make Model)</label><input id="inVeh" class="input" maxlength="50"></div>
+      <div class="field"><label>Plate #</label><input id="inPlate" class="input" maxlength="16"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>VIN (optional)</label><input id="inVin" class="input" maxlength="20"></div>
+      <div class="field"><label>Mileage / km (optional)</label><input id="inMiles" class="input" maxlength="12"></div>
     </div>
     <div class="row-2">
       <div class="field"><label>Assign Bay</label>
-        <select id="inBay" class="input">${state.bays.map(b => `<option>${b}</option>`).join("")}</select>
+        <select id="inBay" class="input">${state.bays.map(b => `<option>${esc(b)}</option>`).join("")}</select>
       </div>
       <div class="field"><label>Total Est. Labor Hours</label><input id="inHrs" class="input" type="number" step="0.5" value="2.0"></div>
     </div>
     <div class="field">
       <label>Customer Concern</label>
-      <textarea id="inConcern" class="input" rows="2" placeholder="Describe issue or service requested..."></textarea>
+      <textarea id="inConcern" class="input" rows="2" maxlength="200"></textarea>
     </div>
     <div class="field">
       <label>Assign Multi-Mechanic Crew (Hours split evenly across checked techs)</label>
+      ${techs.length === 0 ? `<div style="font-size:12px;color:var(--muted);">No mechanics added yet. Add your team in the Crew &amp; Payroll tab, then assign them here.</div>` : ""}
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         ${techs.map((t, idx) => `
           <label style="display:inline-flex;align-items:center;gap:6px;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:13px;cursor:pointer;">
@@ -1261,38 +1955,42 @@ function toggleNewClientRow() {
 }
 function submitIntake() {
   let clientId = document.getElementById("inClient").value;
+  const vehicle = clean(document.getElementById("inVeh").value, 50);
+  if (!vehicle) { showToast("Enter the vehicle (year, make, model)."); return; }
   let clientName = "", phone = "";
   if (clientId === "__new__") {
-    clientName = clean(document.getElementById("inNewName").value, 40) || "Walk-In Customer";
-    phone = clean(document.getElementById("inNewPhone").value, 20) || "555-0100";
+    clientName = clean(document.getElementById("inNewName").value, 40);
+    if (!clientName) { showToast("Enter the client's name."); return; }
+    phone = clean(document.getElementById("inNewPhone").value, 20);
     clientId = "cli-" + Date.now();
-    state.clients.unshift({ id: clientId, name: clientName, phone, type: "Retail", terms: "Due on Pickup", vehicles: [clean(document.getElementById("inVeh").value, 50) || "Customer Vehicle"], nextService: "2027-06-01" });
+    state.clients.unshift({ id: clientId, name: clientName, phone, type: "Retail", terms: "Due on Pickup", vehicles: [vehicle], nextService: "" });
   } else {
     const c = state.clients.find(x => x.id === clientId);
-    clientName = c.name; phone = c.phone;
+    if (!c) { showToast("Pick a client."); return; }
+    clientName = c.name; phone = c.phone || "";
+    if (!(c.vehicles || []).includes(vehicle)) { c.vehicles = (c.vehicles || []).concat([vehicle]); }
   }
-  const vehicle = clean(document.getElementById("inVeh").value, 50) || "2020 Toyota RAV4";
-  const plate = clean(document.getElementById("inPlate").value, 16) || "NEW-101";
+  const plate = clean(document.getElementById("inPlate").value, 16);
   const bay = document.getElementById("inBay").value;
   const totalHrs = Math.max(0.5, Number(document.getElementById("inHrs").value) || 1.5);
   const concern = clean(document.getElementById("inConcern").value, 200) || "General inspection & diagnostics";
   const checked = [...document.querySelectorAll(".inTechChk:checked")];
-  const chosen = checked.length ? checked : [{ value: "tech-1", dataset: { name: "Austin F." } }];
-  const splitHrs = Number((totalHrs / chosen.length).toFixed(2));
-  const crew = chosen.map((ch, i) => ({ techId: ch.value, name: ch.dataset.name, hours: splitHrs, lead: i === 0 }));
+  const splitHrs = checked.length ? Number((totalHrs / checked.length).toFixed(2)) : 0;
+  const crew = checked.map((ch, i) => ({ techId: ch.value, name: ch.dataset.name, hours: splitHrs, lead: i === 0 }));
 
   const wo = {
     id: "WO-" + state.settings.nextInvoiceNum++,
     clientId, clientName, phone, vehicle, plate,
-    vin: "1HGCM82633A" + Math.floor(100000 + Math.random()*899999),
-    mileage: "54,200", bay, status: "In Progress", concern, crew,
+    vin: clean(document.getElementById("inVin").value, 20),
+    mileage: clean(document.getElementById("inMiles").value, 12),
+    bay, status: "In Progress", concern, crew,
     parts: [], dviSummary: "Not Started", photosCount: 0
   };
   state.workOrders.unshift(wo);
-  addAudit(`${currentUser.name} dispatched ${wo.id} (${vehicle}) to ${bay}`);
+  addAudit(`${currentUser.name} opened ${wo.id} (${vehicle}) in ${bay}`);
   broadcast("NEW_DISPATCH", wo);
   saveState(); closeModal(); renderApp();
-  showToast(`Dispatched ${wo.id} to shop floor!`, () => {
+  showToast(`Opened ${wo.id}`, () => {
     state.workOrders = state.workOrders.filter(x => x.id !== wo.id);
     saveState(); renderApp();
   });
@@ -1349,8 +2047,8 @@ function openInvoiceModal(woId) {
       </div>
     </div>
     <div style="margin-bottom:12px;font-size:13px;">
-      <strong>Customer:</strong> ${esc(wo.clientName)} (${esc(wo.phone)})<br>
-      <strong>Vehicle:</strong> ${esc(wo.vehicle)} · Plate: ${esc(wo.plate)} · ${esc(wo.mileage)} ${state.settings.unit}<br>
+      <strong>Customer:</strong> ${esc(wo.clientName)}${wo.phone ? " (" + esc(wo.phone) + ")" : ""}<br>
+      <strong>Vehicle:</strong> ${esc(wo.vehicle)}${wo.plate ? " · Plate: " + esc(wo.plate) : ""}${wo.mileage ? " · " + esc(wo.mileage) + " " + state.settings.unit : ""}<br>
       <strong>Concern:</strong> ${esc(wo.concern)}
     </div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
@@ -1380,26 +2078,6 @@ function openInvoiceModal(woId) {
   `);
 }
 
-function openQrModal() {
-  openModal(`
-    <div class="modal-head">
-      <div class="modal-title">Shop Wi-Fi Device Pairing</div>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div style="text-align:center;padding:12px;">
-      <svg width="160" height="160" viewBox="0 0 100 100" style="background:#fff;padding:10px;border-radius:12px;">
-        <rect x="6" y="6" width="26" height="26" fill="#0b0e14"/><rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="15" y="15" width="8" height="8" fill="#0b0e14"/>
-        <rect x="68" y="6" width="26" height="26" fill="#0b0e14"/><rect x="73" y="11" width="16" height="16" fill="#fff"/><rect x="77" y="15" width="8" height="8" fill="#0b0e14"/>
-        <rect x="6" y="68" width="26" height="26" fill="#0b0e14"/><rect x="11" y="73" width="16" height="16" fill="#fff"/><rect x="15" y="77" width="8" height="8" fill="#0b0e14"/>
-        <rect x="40" y="12" width="8" height="8" fill="#0b0e14"/><rect x="52" y="20" width="8" height="8" fill="#0b0e14"/><rect x="40" y="40" width="20" height="20" fill="#f59e0b"/>
-        <rect x="68" y="46" width="10" height="10" fill="#0b0e14"/><rect x="42" y="70" width="12" height="12" fill="#0b0e14"/><rect x="72" y="72" width="16" height="16" fill="#0b0e14"/>
-      </svg>
-      <div style="margin-top:12px;font-weight:800;">http://192.168.1.50:4848</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Scan with the WrenchFlow Android Tech App to pair over local Wi-Fi with zero cloud fees. WrenchFlow supports Windows and Android devices.</div>
-    </div>
-  `);
-}
-
 function openSettingsModal() {
   openModal(`
     <div class="modal-head">
@@ -1416,6 +2094,11 @@ function openSettingsModal() {
       <div class="field"><label>Shop Labor Rate (${state.settings.currency}/hr)</label><input id="setLabor" class="input" type="number" value="${state.settings.laborRate}"></div>
     </div>
     <div class="field"><label>Next Invoice #</label><input id="setInv" class="input" type="number" value="${state.settings.nextInvoiceNum}"></div>
+    <div class="field"><label>Bays (one per line)</label><textarea id="setBays" class="input" rows="3">${esc(state.bays.join("\n"))}</textarea></div>
+    <div class="row-2">
+      <div class="field"><label>Owner name</label><input id="setOwnerName" class="input" maxlength="40" value="${esc((state.users.find(u => u.role === "owner") || {}).name || "")}"></div>
+      <div class="field"><label>New owner PIN (blank = keep)</label><input id="setOwnerPin" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+    </div>
     <div class="field"><label>Brand Accent Colour</label>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         ${ACCENT_CHOICES.map(c => `<button type="button" class="accent-swatch" title="${c}" aria-label="Use ${c}" onclick="pickAccent('${c}')" style="width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:${c};"></button>`).join("")}
@@ -1424,7 +2107,7 @@ function openSettingsModal() {
     </div>
     <div style="display:flex;gap:8px;margin-top:12px;">
       <button class="btn btn-primary" style="flex:1;" onclick="saveSettings()">Save Settings</button>
-      <button class="btn btn-danger" onclick="if(confirm('Reset demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();saveState();closeModal();renderApp();broadcastBrand();}">Reset Demo</button>
+      <button class="btn btn-danger" onclick="eraseAllData()">Erase All Data</button>
     </div>
   `);
 }
@@ -1440,25 +2123,187 @@ function pickAccent(c) {
   root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
 }
 function saveSettings() {
-  state.settings.shopName = clean(document.getElementById("setShopName").value, 40) || "Apex Auto Works";
-  const rk = document.getElementById("setRegion").value;
+  const owner = state.users.find(u => u.role === "owner");
+  const newPin = val("setOwnerPin").trim();
+  if (newPin) {
+    if (!/^\d{4}$/.test(newPin)) { showToast("The PIN must be exactly 4 digits."); return; }
+    if (WEAK_PINS.includes(newPin)) { showToast("Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits)."); return; }
+    if (state.users.some(u => u.pin === newPin && u !== owner)) { showToast("That PIN is already used by someone else."); return; }
+  }
+  state.settings.shopName = clean(val("setShopName"), 40) || state.settings.shopName;
+  const rk = val("setRegion");
   const r = REGIONS[rk] || REGIONS.US;
   state.settings.region = rk;
   state.settings.currency = r.currency;
   state.settings.unit = r.unit;
   state.settings.taxLabel = r.taxLabel;
   state.settings.taxRate = r.taxRate;
-  state.settings.laborRate = Number(document.getElementById("setLabor").value) || 125;
-  state.settings.nextInvoiceNum = Number(document.getElementById("setInv").value) || 4086;
-  state.settings.accent = cleanAccent(document.getElementById("setAccent").value);
+  const lr = Number(val("setLabor"));
+  state.settings.laborRate = lr >= 0 ? lr : state.settings.laborRate;
+  state.settings.nextInvoiceNum = Math.round(Number(val("setInv"))) || state.settings.nextInvoiceNum;
+  state.settings.accent = cleanAccent(val("setAccent"));
+  const bays = val("setBays").split("\n").map(b => clean(b, 40)).filter(Boolean).slice(0, 40);
+  if (bays.length) state.bays = bays;
+  if (owner) {
+    const on = clean(val("setOwnerName"), 40);
+    if (on) owner.name = on;
+    if (newPin) owner.pin = newPin;
+  }
   saveState(); closeModal(); renderApp(); broadcastBrand();
   showToast("Shop settings saved!");
+}
+function eraseAllData() {
+  if (!confirm("Erase ALL shop data on this computer (staff, clients, work orders, parts, settings)?\n\nExport a backup first if you may need it. This cannot be undone.")) return;
+  if (!confirm("Last check: erase everything and start the setup over?")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = createInitialState();
+  clearInterval(idleInterval);
+  currentUser = null;
+  closeModal();
+  document.getElementById("appShell").classList.add("hidden");
+  renderPinGate();
+  broadcastBrand();
+}
+
+/* STAFF + PARTS EDITORS (owner) */
+const ROLE_HINTS = ["Lead Tech", "Mechanic", "Master Mechanic", "Apprentice Tech", "Service Advisor"];
+function openStaffModal(id) {
+  const u = id ? state.users.find(x => x.id === id) : null;
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">${u ? "Edit Team Member" : "Add Team Member"}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Name</label><input id="stName" class="input" maxlength="40" value="${u ? esc(u.name) : ""}"></div>
+      <div class="field"><label>Role</label><input id="stRole" class="input" maxlength="30" list="roleHints" value="${u ? esc(u.roleTitle) : ""}"><datalist id="roleHints">${ROLE_HINTS.map(r => `<option value="${esc(r)}">`).join("")}</datalist></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>4-digit PIN (their own)</label><input id="stPin" class="input" inputmode="numeric" maxlength="4" value="${u ? esc(u.pin) : ""}"></div>
+      <div class="field"><label>Hourly pay (${esc(state.settings.currency)})</label><input id="stRate" class="input" type="number" min="0" step="0.5" value="${u ? Number(u.hourlyRate) || 0 : ""}"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>Clocked hours this period</label><input id="stClocked" class="input" type="number" min="0" step="0.1" value="${u ? Number(u.clockedHrs) || 0 : 0}"></div>
+      <div class="field"><label>Billed (flat-rate) hours</label><input id="stBilled" class="input" type="number" min="0" step="0.1" value="${u ? Number(u.billedHrs) || 0 : 0}"></div>
+    </div>
+    <div id="stErr" style="color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="saveStaff('${u ? esc(u.id) : ""}')">Save</button>
+      ${u ? `<button class="btn btn-danger" onclick="removeStaff('${esc(u.id)}')">Remove</button>` : ""}
+    </div>
+  `);
+}
+function saveStaff(id) {
+  const err = (m) => { document.getElementById("stErr").textContent = m; };
+  const name = clean(val("stName"), 40), role = clean(val("stRole"), 30), pin = val("stPin").trim();
+  if (!name) return err("Enter a name.");
+  if (!role) return err("Enter a role, for example Mechanic.");
+  if (!/^\d{4}$/.test(pin)) return err("The PIN must be exactly 4 digits.");
+  if (WEAK_PINS.includes(pin)) return err("Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits).");
+  const existing = id ? state.users.find(x => x.id === id) : null;
+  if (state.users.some(x => x.pin === pin && x !== existing)) return err("Someone already uses that PIN.");
+  const num = (k) => Math.max(0, Number(val(k)) || 0);
+  const rec = { name, roleTitle: role, pin, hourlyRate: num("stRate"), clockedHrs: num("stClocked"), billedHrs: num("stBilled") };
+  if (existing) { Object.assign(existing, rec); addAudit(currentUser.name + " updated " + name); }
+  else { state.users.push(Object.assign({ id: "emp-" + Date.now(), role: "employee" }, rec)); addAudit(currentUser.name + " added " + name); }
+  saveState(); closeModal(); renderApp();
+  showToast(existing ? "Saved." : name + " added.");
+}
+function removeStaff(id) {
+  const u = state.users.find(x => x.id === id);
+  if (!u || u.role === "owner") return;
+  if (!confirm("Remove " + u.name + "? Their past work orders keep their name.")) return;
+  state.users = state.users.filter(x => x.id !== id);
+  addAudit(currentUser.name + " removed " + u.name);
+  saveState(); closeModal(); renderApp();
+}
+function openPartModal(idx) {
+  const p = idx === undefined ? null : state.partsCatalog[idx];
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-title">${p ? "Edit Part" : "Add Part"}</div>
+      <button class="icon-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>SKU / part number</label><input id="ptSku" class="input" maxlength="24" value="${p ? esc(p.sku) : ""}"></div>
+      <div class="field"><label>Part name</label><input id="ptName" class="input" maxlength="60" value="${p ? esc(p.name) : ""}"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>In stock</label><input id="ptStock" class="input" type="number" min="0" step="1" value="${p ? Number(p.stock) || 0 : 0}"></div>
+      <div class="field"><label>Shop cost (${esc(state.settings.currency)})</label><input id="ptCost" class="input" type="number" min="0" step="0.01" value="${p ? Number(p.shopCost) || 0 : ""}"></div>
+    </div>
+    <div class="field"><label>Markup (%)</label><input id="ptMarkup" class="input" type="number" min="0" step="1" value="${p ? Number(p.markupPct) || 0 : 60}"></div>
+    <div id="ptErr" style="color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="savePart(${p ? idx : -1})">Save</button>
+      ${p ? `<button class="btn btn-danger" onclick="deletePart(${idx})">Delete</button>` : ""}
+    </div>
+  `);
+}
+function savePart(idx) {
+  const err = (m) => { document.getElementById("ptErr").textContent = m; };
+  const sku = clean(val("ptSku"), 24), name = clean(val("ptName"), 60);
+  if (!sku || !name) return err("Enter a SKU and a part name.");
+  if (state.partsCatalog.some((x, i) => x.sku.toLowerCase() === sku.toLowerCase() && i !== idx)) return err("That SKU is already in the catalog.");
+  const num = (k) => Math.max(0, Number(val(k)) || 0);
+  const rec = { sku, name, stock: Math.round(num("ptStock")), shopCost: num("ptCost"), markupPct: num("ptMarkup") };
+  if (idx >= 0) state.partsCatalog[idx] = rec; else state.partsCatalog.push(rec);
+  saveState(); closeModal(); renderApp();
+}
+function deletePart(idx) {
+  const p = state.partsCatalog[idx];
+  if (!p || !confirm("Delete " + p.name + " from the catalog?")) return;
+  state.partsCatalog.splice(idx, 1);
+  saveState(); closeModal(); renderApp();
 }
 
 applyTheme();
 applyBrand();
 renderPinGate();
-broadcastBrand();
+try {
+  HexSync.init({ app: "wf-office", role: "office", source: "office", onMessage: handleFieldMessage,
+    onReady: function (r) { if (r && r.first && state.settings.setupDone) { broadcastBrand(); broadcastRoster(true); } } });
+} catch (e) {}
+</script>
+<script>
+/* HEX QOL: use the keyboard on a PC. Digits, Backspace and Esc work on the PIN pad; Enter finishes the first-time setup form. */
+document.addEventListener("keydown", function (e) {
+  try {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (e.key === "Enter" && tag === "INPUT") {
+      var h = t.closest && t.closest("#setupGate,#techSetup,#staffSetup");
+      if (h) {
+        e.preventDefault();
+        if (h.id === "setupGate" && typeof submitSetup === "function") submitSetup();
+        else if (h.id === "techSetup" && typeof submitTechSetup === "function") submitTechSetup();
+        else if (h.id === "staffSetup" && typeof submitStaffSetup === "function") submitStaffSetup();
+      }
+      return;
+    }
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var dots = document.getElementById("pinDots");
+    if (!dots || !dots.getClientRects().length) return;
+    var area = document.getElementById("pinArea");
+    if (area && !area.getClientRects().length) return;
+    if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
+    else if (e.key === "Backspace") { pinBack(); e.preventDefault(); }
+    else if (e.key === "Escape" || e.key === "Delete") { pinClear(); e.preventDefault(); }
+  } catch (_) {}
+});
+</script>
+<script id="demo-chips">
+(function(){
+  var pad=document.querySelector(".pin-key"); if(!pad) return;
+  var host=pad.parentElement; var box=document.createElement("div"); box.className="demo-pins";
+  var rows=(typeof state!=="undefined"&&state.users||[]).filter(function(u){return u.pin!=="4444"});
+  var h='<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick demo logins</div>';
+  rows.forEach(function(u){ var role=u.roleTitle||u.role||""; h+='<div class="demo-pin-row"><div><strong>'+esc(u.name)+'</strong> <span style="color:var(--muted)">('+esc(role)+')</span><div style="font-size:11px;color:var(--muted)">PIN: <strong>'+u.pin+'</strong></div></div><button class="demo-pin-btn" data-pin="'+u.pin+'">Login</button></div>'; });
+  h+='<div style="text-align:center"><button class="demo-reset" id="demoReset">Reset demo data</button></div>';
+  setInterval(function(){ document.querySelectorAll("div").forEach(function(d){ var f=d.firstElementChild; if(f&&/^(Office link|Front desk link)$/.test((f.textContent||"").trim())&&d.children.length<=3) d.style.display="none"; }); },800);
+  box.innerHTML=h; host.insertAdjacentElement("afterend",box);
+  box.addEventListener("click",function(e){ var b=e.target.closest(".demo-pin-btn"); if(b) loginWithPin(b.getAttribute("data-pin")); if(e.target.id==="demoReset"){ try{localStorage.removeItem("wrenchflow_office_hub_v200")}catch(_){} location.reload(); } });
+})();
 </script>
 </body>
 </html>

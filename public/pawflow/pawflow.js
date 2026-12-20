@@ -3,7 +3,7 @@
   "use strict";
 
   // Storage keys used by the two demo apps (see /demos/pawflow/*.html).
-  var DEMO_KEYS = ["pawflow_office_hub_v110", "pawflow_staff_app_v110"];
+  var DEMO_KEYS = ["pawflow_office_hub_v200", "pawflow_staff_app_v200"];
 
   var stage = document.getElementById("wf-stage");
   var hint = document.getElementById("wf-hint");
@@ -13,7 +13,7 @@
   var frames = [document.getElementById("wf-frame-hub"), document.getElementById("wf-frame-tech")];
 
   var HINTS = {
-    hub: "<strong>Office Hub.</strong> Sign in with PIN <strong>0000</strong> (Owner) for revenue, margin and payroll, or <strong>3333</strong> (Front Desk) to see the view with no financials. On first launch the setup wizard opens; use <em>Jump Straight Into Demo</em> to skip it.",
+    hub: "<strong>Office Hub.</strong> Sign in with PIN <strong>0000</strong> (Owner) for revenue, margin and payroll, or <strong>3333</strong> (Front Desk) to see the view with no financials.",
     tech: "<strong>Staff App.</strong> Sign in with PIN <strong>1111</strong> to clock in as the Lead Groomer, then open a pet and tap through the 8-point checklist.",
     both: "<strong>Side by side.</strong> Check a pet in at the Office Hub and it shows up on the Staff App. Request an add-on in the Staff App and approve it in the Office Hub."
   };

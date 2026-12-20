@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>PawFlow Office Hub v1.2.0 Polished</title>
+<title>PawFlow Office Hub</title>
 <style>
   :root {
     --bg: #0b0f14;
@@ -98,7 +98,7 @@
     font-size: 11px; font-weight: 700; color: var(--text); background: rgba(255,255,255,0.05);
     border: 1px solid var(--border); padding: 2px 8px; border-radius: 6px; display: inline-flex; align-items: center; gap: 4px;
   }
-  .strip-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .strip-btn:hover { border-color: var(--accent); color:var(--accent-ink); }
   .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   .dot-green { background: var(--green); box-shadow: 0 0 8px var(--green); }
 
@@ -135,7 +135,7 @@
     display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
     border-radius: 999px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em;
   }
-  .badge-accent { background: rgba(var(--accent-rgb),0.16); color: var(--accent); border: 1px solid rgba(var(--accent-rgb),0.38); }
+  .badge-accent { background: rgba(var(--accent-rgb),0.16); color:var(--accent-ink); border: 1px solid rgba(var(--accent-rgb),0.38); }
   .badge-amber { background: rgba(245,158,11,0.16); color: #fbbf24; border: 1px solid rgba(245,158,11,0.38); }
   .badge-blue { background: rgba(59,130,246,0.16); color: #60a5fa; border: 1px solid rgba(59,130,246,0.38); }
   .badge-green { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.38); }
@@ -162,13 +162,13 @@
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; }
   .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
   .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .ticket-id { font-weight: 900; color: var(--accent); font-size: 14px; }
+  .ticket-id { font-weight: 900; color:var(--accent-ink); font-size: 14px; }
   .pet-title { font-size: 16px; font-weight: 900; }
   .meta-line { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .note-box { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin: 9px 0; font-size: 13px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
   .crew-pill { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); }
-  .crew-pill.lead { border-color: var(--accent); color: var(--accent); }
+  .crew-pill.lead { border-color: var(--accent); color:var(--accent-ink); }
   .card-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
 
   /* TABLES */
@@ -225,137 +225,61 @@
     .row-2 { grid-template-columns: 1fr; }
     .card-grid { grid-template-columns: 1fr; }
   }
+  /* HEX QOL: small screens keep the shop name readable (buttons drop to their own line) */
+  @media (max-width: 600px) {
+    .header-main { gap: 8px; padding: 10px 12px; }
+    .header-left { flex: 1 1 100%; }
+    .header-right { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+    .shop-title { font-size: 16px; }
+    .user-sub #hdrUserName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55vw; }
+  }
   @media print {
     body * { visibility: hidden; }
     #printArea, #printArea * { visibility: visible; }
     #printArea { position: fixed; inset: 0; background: #fff; color: #000; padding: 24px; }
   }
+
+  /* ---- visual polish (2026-12) ---- */
+  :root { color-scheme: dark; --accent-ink: var(--accent); }
+  [data-theme="light"] { color-scheme: light; --accent-ink: color-mix(in srgb, var(--accent) 55%, #000); }
+  select.input option, select option { background: var(--surface); color: var(--text); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: padding-box; border: 2px solid transparent; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  .brand-mark img.hex-logo, img.hex-logo { display:block; max-width:100%; max-height:100%; object-fit:contain; }
+  [data-theme="light"] .badge-blue { color: #1d4ed8; background: rgba(59,130,246,0.12); }
+  [data-theme="light"] .badge-green { color: #047857; background: rgba(16,185,129,0.12); }
+  [data-theme="light"] .badge-red { color: #b91c1c; background: rgba(239,68,68,0.10); }
+  .nav-pill, .btn, .icon-btn { user-select: none; }
+  .nav-pill:hover:not(.active) { border-color: var(--muted); color: var(--text); }
+
+  /* full-width header / nav, content stays centred */
+  .app-shell { max-width: none; }
+  .header-main, .status-strip, .nav-bar, .header-cta-row, .main {
+    padding-left: max(16px, calc((100% - 1280px) / 2 + 16px));
+    padding-right: max(16px, calc((100% - 1280px) / 2 + 16px));
+  }
 </style>
-</head>
-<body>
-
-<div id="lockWarning" class="lock-warning hidden">
-  <span id="lockWarningText">Session locking in 10s...</span>
-  <button class="btn btn-sm btn-primary" onclick="resetInactivity()">Stay Logged In</button>
-  <button class="btn btn-sm btn-secondary" onclick="lockSession(false)">Lock Now</button>
-</div>
-
-<div id="toast" class="toast hidden">
-  <span id="toastMsg"></span>
-  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
-</div>
-
-<!-- FIRST-LAUNCH SETUP WIZARD / DEMO EXPLAINER -->
-<div id="wizardScreen" class="overlay-screen hidden">
-  <div class="gate-card" style="max-width:520px;" id="wizardCard"></div>
-</div>
-
-<!-- PIN LOGIN GATE -->
-<div id="pinGate" class="overlay-screen hidden">
-  <div class="gate-card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-      <div class="brand-mark">PF</div>
-      <div>
-        <div style="font-size:19px;font-weight:900;" id="gateShopName">Cedar Creek Paws</div>
-        <div style="font-size:12px;color:var(--muted);">PawFlow Office Hub · Role-Based Access</div>
-      </div>
-    </div>
-    <div id="autoLockBadge" class="badge badge-amber hidden" style="margin-bottom:10px;">Locked due to inactivity</div>
-    <div style="font-size:13px;color:var(--muted);text-align:center;">Enter your 4-digit PIN to unlock the Front Desk</div>
-    <div class="pin-dots" id="pinDots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    </div>
-    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
-    <div class="pin-pad">
-      <button class="pin-key" onclick="pinPress('1')">1</button>
-      <button class="pin-key" onclick="pinPress('2')">2</button>
-      <button class="pin-key" onclick="pinPress('3')">3</button>
-      <button class="pin-key" onclick="pinPress('4')">4</button>
-      <button class="pin-key" onclick="pinPress('5')">5</button>
-      <button class="pin-key" onclick="pinPress('6')">6</button>
-      <button class="pin-key" onclick="pinPress('7')">7</button>
-      <button class="pin-key" onclick="pinPress('8')">8</button>
-      <button class="pin-key" onclick="pinPress('9')">9</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
-      <button class="pin-key" onclick="pinPress('0')">0</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
-    </div>
-    <div style="border-top:1px solid var(--border);padding-top:12px;">
-      <div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick Demo Logins</div>
-      <div id="demoPinList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN APP -->
-<div id="appShell" class="app-shell hidden">
-  <header class="top-header">
-    <div class="header-main">
-      <div class="header-left">
-        <div class="brand-mark" style="width:38px;height:38px;font-size:16px;">PF</div>
-        <div class="shop-title-wrap">
-          <div class="shop-title" id="hdrShopName">Cedar Creek Paws</div>
-          <div class="user-sub">
-            <span id="hdrRoleBadge" class="badge badge-accent">OWNER</span>
-            <span id="hdrUserName">Maya L. · Salon Owner</span>
-          </div>
-        </div>
-      </div>
-      <div class="header-right">
-        <button class="btn btn-primary desktop-cta" onclick="openCheckinModal()">+ Pet Check-In &amp; Assign</button>
-        <button class="btn btn-secondary btn-sm" onclick="openSessionModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-          Log Out
-        </button>
-        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">☀</button>
-        <button id="ownerSettingsBtn" class="icon-btn" onclick="openSettingsModal()" title="Owner Settings">⚙</button>
-      </div>
-    </div>
-    <div class="header-cta-row">
-      <button class="btn btn-primary" style="width:100%;" onclick="openCheckinModal()">+ Pet Check-In &amp; Assign</button>
-    </div>
-    <div class="status-strip">
-      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-        <span class="dot dot-green"></span>
-        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FRONT-DESK-PC · Live Sync</span>
-        <button class="strip-btn" onclick="openQrModal()">📱 Pair Device (QR)</button>
-      </div>
-      <button class="strip-btn" onclick="openSessionModal()">
-        <span id="stripTimer">Auto-lock 5:00</span> ▾
-      </button>
-    </div>
-  </header>
-
-  <nav class="nav-bar" id="navBar"></nav>
-  <main class="main" id="mainView"></main>
-</div>
-
-<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
-  <div id="modalBox" class="modal"></div>
-</div>
-<div id="printArea" class="hidden"></div>
-
-<script>
-const STORAGE_KEY = "pawflow_office_hub_v110";
-const SYNC_CHANNEL = "pawflow_sync";
-let bc = null;
-try { bc = new BroadcastChannel(SYNC_CHANNEL); } catch(e) {}
-
-const REGIONS = {
-  CA: { label: "Canada (CAD · 15% HST)", currency: "$", taxLabel: "HST/GST", taxRate: 0.15 },
-  US: { label: "United States (USD · 8% Tax)", currency: "$", taxLabel: "Sales Tax", taxRate: 0.08 },
-  UK: { label: "United Kingdom (GBP · 20% VAT)", currency: "£", taxLabel: "VAT", taxRate: 0.20 },
-  AU: { label: "Australia (AUD · 10% GST)", currency: "$", taxLabel: "GST", taxRate: 0.10 },
-  EU: { label: "European Union (EUR · 19% VAT)", currency: "€", taxLabel: "VAT", taxRate: 0.19 }
-};
-const ACCENTS = ["#14b8a6", "#f59e0b", "#3b82f6", "#ec4899", "#8b5cf6", "#10b981"];
-
+<script id="demo-sync-shim">
+/* HEX demo: the two demo apps talk through the browser (BroadcastChannel) instead of the internet relay.
+   Same messages as the real HEX Sync, so Dispatch / Parts requests / Check-ins show up live in the other app. */
+(function(){
+  var bc=null, o=null, ls=[];
+  function init(opts){ o=opts||{}; var suite=String(o.app||"x").split("-")[0];
+    try{ bc=new BroadcastChannel("hex_demo_"+suite); bc.onmessage=function(ev){ var m=ev&&ev.data; if(!m||m.source===o.source) return; try{ o.onMessage&&o.onMessage(m); }catch(e){} }; }catch(e){}
+    setTimeout(function(){ try{ o.onReady&&o.onReady({first:true,gap:false}); }catch(e){} }, 60); }
+  function send(type,payload){ try{ bc&&bc.postMessage({source:o.source,type:type,payload:payload,ts:Date.now()}); }catch(e){} }
+  window.HexSync={ init:init, send:send, isLinked:function(){return true;}, onStatus:function(f){ls.push(f);}, openPanel:function(){}, link:function(){}, unlink:function(){}, testLink:function(){}, info:function(){return {linked:true,demo:true};}, setAddr:function(){}, mode:function(){return "demo";}, hubAddress:function(){return "";} };
+})();
+</script><script id="demo-seed">
+/* HEX demo: this public copy opens as an already set up shop with sample data. Real client builds start empty. */
 function makeSampleSvg(label, color) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#131a22"/><rect x="12" y="12" width="296" height="176" rx="14" fill="${color}" fill-opacity="0.18" stroke="${color}" stroke-width="2"/><circle cx="160" cy="84" r="32" fill="none" stroke="${color}" stroke-width="5"/><text x="160" y="156" fill="#f3f6f9" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-function createInitialState() {
+function __demoSeed() {
   return {
     setupDone: false,
     settings: {
@@ -462,6 +386,698 @@ function createInitialState() {
   };
 }
 
+(function(){ try { var K="pawflow_office_hub_v200"; if(!localStorage.getItem(K)){ var st=__demoSeed(); st.setupDone = true; localStorage.setItem(K, JSON.stringify(st)); } } catch(e) {} })();
+</script>
+<style id="demo-chips-css">
+.demo-pins{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+.demo-pin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-top:8px;font-size:13px;text-align:left}
+.demo-pin-btn{padding:6px 14px;border-radius:8px;font-weight:700;font-size:12px;background:var(--accent);color:var(--accent-fg,#111);border:0;cursor:pointer}
+.hxs-pill,.hxs-float,[onclick*="HexSync"]{display:none!important}
+.demo-reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="lockWarning" class="lock-warning hidden">
+  <span id="lockWarningText">Session locking in 10s...</span>
+  <button class="btn btn-sm btn-primary" onclick="resetInactivity()">Stay Logged In</button>
+  <button class="btn btn-sm btn-secondary" onclick="lockSession(false)">Lock Now</button>
+</div>
+
+<div id="toast" class="toast hidden">
+  <span id="toastMsg"></span>
+  <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
+</div>
+
+<!-- FIRST-LAUNCH SETUP WIZARD -->
+<div id="wizardScreen" class="overlay-screen hidden">
+  <div class="gate-card" style="max-width:520px;" id="wizardCard"></div>
+</div>
+
+<!-- PIN LOGIN GATE -->
+<div id="pinGate" class="overlay-screen hidden">
+  <div class="gate-card">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div class="brand-mark">PF</div>
+      <div>
+        <div style="font-size:19px;font-weight:900;" id="gateShopName">Cedar Creek Paws</div>
+        <div style="font-size:12px;color:var(--muted);">PawFlow Office Hub · Role-Based Access</div>
+      </div>
+    </div>
+    <div id="autoLockBadge" class="badge badge-amber hidden" style="margin-bottom:10px;">Locked due to inactivity</div>
+    <div style="font-size:13px;color:var(--muted);text-align:center;">Enter your 4-digit PIN to unlock the Front Desk</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:18px;margin-bottom:8px;"></div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="app-shell hidden">
+  <header class="top-header">
+    <div class="header-main">
+      <div class="header-left">
+        <div class="brand-mark" style="width:38px;height:38px;font-size:16px;">PF</div>
+        <div class="shop-title-wrap">
+          <div class="shop-title" id="hdrShopName">Cedar Creek Paws</div>
+          <div class="user-sub">
+            <span id="hdrRoleBadge" class="badge badge-accent">OWNER</span>
+            <span id="hdrUserName"></span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <span id="hexSyncSlot" style="display:none"></span>
+        <button class="btn btn-primary desktop-cta" onclick="openCheckinModal()">+ Pet Check-In &amp; Assign</button>
+        <button class="btn btn-secondary btn-sm" onclick="openSessionModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">☀</button>
+        <button id="ownerSettingsBtn" class="icon-btn" onclick="openSettingsModal()" title="Owner Settings">⚙</button>
+      </div>
+    </div>
+    <div class="header-cta-row">
+      <button class="btn btn-primary" style="width:100%;" onclick="openCheckinModal()">+ Pet Check-In &amp; Assign</button>
+    </div>
+    <div class="status-strip">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span class="dot dot-green"></span>
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Office Hub · data saved on this PC</span>
+      </div>
+      <button class="strip-btn" onclick="openSessionModal()">
+        <span id="stripTimer">Auto-lock 5:00</span> ▾
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" id="navBar"></nav>
+  <main class="main" id="mainView"></main>
+</div>
+
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
+  <div id="modalBox" class="modal"></div>
+</div>
+<div id="printArea" class="hidden"></div>
+
+<script>/*HEXSYNC-LIB*/
+/* HEX Sync client. Live, end-to-end encrypted link between a shop's Office Hub and its field apps.
+ * The relay only carries scrambled envelopes. The shop code never leaves the devices.
+ * Placeholder below is filled in by hex-license.mjs when a client build is made. */
+(function () {
+  "use strict";
+  if (window.HexSync) return;
+  /*HEXSOFT-BEGIN*/
+/* HEX soft-crypto: SHA-256, HMAC-SHA256 and AES-256-GCM in plain JavaScript.
+ * Used only when the browser refuses Web Crypto (phones opening the shop app from http://192.168.x.x).
+ * Output is byte-for-byte what Web Crypto produces; checked against it in the build tests. */
+var HexSoftCrypto = (function () {
+  "use strict";
+  /* ---- SHA-256 ---- */
+  var K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  function sha256(msg) {
+    var h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+    var len = msg.length, padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
+    padded.set(msg); padded[len] = 0x80;
+    var dv = new DataView(padded.buffer), bits = len * 8;
+    dv.setUint32(padded.length - 8, Math.floor(bits / 4294967296)); dv.setUint32(padded.length - 4, bits >>> 0);
+    var w = new Uint32Array(64);
+    for (var off = 0; off < padded.length; off += 64) {
+      for (var i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+      for (i = 16; i < 64; i++) {
+        var a = w[i - 15], b = w[i - 2];
+        var s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+        var s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      var A = h[0], B = h[1], C = h[2], D = h[3], E = h[4], F = h[5], G = h[6], H = h[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = ((E >>> 6) | (E << 26)) ^ ((E >>> 11) | (E << 21)) ^ ((E >>> 25) | (E << 7));
+        var ch = (E & F) ^ (~E & G);
+        var t1 = (H + S1 + ch + K256[i] + w[i]) | 0;
+        var S0 = ((A >>> 2) | (A << 30)) ^ ((A >>> 13) | (A << 19)) ^ ((A >>> 22) | (A << 10));
+        var mj = (A & B) ^ (A & C) ^ (B & C);
+        var t2 = (S0 + mj) | 0;
+        H = G; G = F; F = E; E = (D + t1) | 0; D = C; C = B; B = A; A = (t1 + t2) | 0;
+      }
+      h[0] = (h[0] + A) | 0; h[1] = (h[1] + B) | 0; h[2] = (h[2] + C) | 0; h[3] = (h[3] + D) | 0;
+      h[4] = (h[4] + E) | 0; h[5] = (h[5] + F) | 0; h[6] = (h[6] + G) | 0; h[7] = (h[7] + H) | 0;
+    }
+    var out = new Uint8Array(32), o = new DataView(out.buffer);
+    for (i = 0; i < 8; i++) o.setUint32(i * 4, h[i]);
+    return out;
+  }
+  function hmac(key, msg) {
+    if (key.length > 64) key = sha256(key);
+    var ipad = new Uint8Array(64 + msg.length), opad = new Uint8Array(96);
+    for (var i = 0; i < 64; i++) { var k = i < key.length ? key[i] : 0; ipad[i] = k ^ 0x36; opad[i] = k ^ 0x5c; }
+    ipad.set(msg, 64); opad.set(sha256(ipad), 64);
+    return sha256(opad);
+  }
+
+  /* ---- AES (encrypt only; GCM needs nothing else) ---- */
+  var SBOX = new Uint8Array(256), TE = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
+  (function () {
+    var p = 1, q = 1;
+    do {
+      p = p ^ ((p << 1) & 255) ^ (p & 128 ? 0x1b : 0);
+      q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255; if (q & 128) q ^= 0x09;
+      var x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
+      SBOX[p] = (x ^ 0x63) & 255;
+    } while (p !== 1);
+    SBOX[0] = 0x63;
+    for (var i = 0; i < 256; i++) {
+      var s = SBOX[i], s2 = ((s << 1) ^ (s & 128 ? 0x1b : 0)) & 255, s3 = s2 ^ s;
+      var t = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
+      TE[0][i] = t; TE[1][i] = ((t >>> 8) | (t << 24)) >>> 0; TE[2][i] = ((t >>> 16) | (t << 16)) >>> 0; TE[3][i] = ((t >>> 24) | (t << 8)) >>> 0;
+    }
+  })();
+  function subWord(x) { return ((SBOX[x >>> 24] << 24) | (SBOX[(x >>> 16) & 255] << 16) | (SBOX[(x >>> 8) & 255] << 8) | SBOX[x & 255]) >>> 0; }
+  function expandKey(key) {                       // 32-byte key -> 60 words
+    var w = new Uint32Array(60), dv = new DataView(key.buffer, key.byteOffset, 32), rcon = 1;
+    for (var i = 0; i < 8; i++) w[i] = dv.getUint32(i * 4);
+    for (i = 8; i < 60; i++) {
+      var t = w[i - 1];
+      if (i % 8 === 0) { t = subWord(((t << 8) | (t >>> 24)) >>> 0) ^ (rcon << 24); rcon = ((rcon << 1) ^ (rcon & 128 ? 0x1b : 0)) & 255; }
+      else if (i % 8 === 4) t = subWord(t);
+      w[i] = (w[i - 8] ^ t) >>> 0;
+    }
+    return w;
+  }
+  function encBlock(rk, s, out) {                 // s: 4 words in, out: 4 words out
+    var s0 = s[0] ^ rk[0], s1 = s[1] ^ rk[1], s2 = s[2] ^ rk[2], s3 = s[3] ^ rk[3], t0, t1, t2, t3, r = 4;
+    for (var round = 1; round < 14; round++) {
+      t0 = TE[0][s0 >>> 24] ^ TE[1][(s1 >>> 16) & 255] ^ TE[2][(s2 >>> 8) & 255] ^ TE[3][s3 & 255] ^ rk[r];
+      t1 = TE[0][s1 >>> 24] ^ TE[1][(s2 >>> 16) & 255] ^ TE[2][(s3 >>> 8) & 255] ^ TE[3][s0 & 255] ^ rk[r + 1];
+      t2 = TE[0][s2 >>> 24] ^ TE[1][(s3 >>> 16) & 255] ^ TE[2][(s0 >>> 8) & 255] ^ TE[3][s1 & 255] ^ rk[r + 2];
+      t3 = TE[0][s3 >>> 24] ^ TE[1][(s0 >>> 16) & 255] ^ TE[2][(s1 >>> 8) & 255] ^ TE[3][s2 & 255] ^ rk[r + 3];
+      s0 = t0; s1 = t1; s2 = t2; s3 = t3; r += 4;
+    }
+    out[0] = ((SBOX[s0 >>> 24] << 24) | (SBOX[(s1 >>> 16) & 255] << 16) | (SBOX[(s2 >>> 8) & 255] << 8) | SBOX[s3 & 255]) ^ rk[r];
+    out[1] = ((SBOX[s1 >>> 24] << 24) | (SBOX[(s2 >>> 16) & 255] << 16) | (SBOX[(s3 >>> 8) & 255] << 8) | SBOX[s0 & 255]) ^ rk[r + 1];
+    out[2] = ((SBOX[s2 >>> 24] << 24) | (SBOX[(s3 >>> 16) & 255] << 16) | (SBOX[(s0 >>> 8) & 255] << 8) | SBOX[s1 & 255]) ^ rk[r + 2];
+    out[3] = ((SBOX[s3 >>> 24] << 24) | (SBOX[(s0 >>> 16) & 255] << 16) | (SBOX[(s1 >>> 8) & 255] << 8) | SBOX[s2 & 255]) ^ rk[r + 3];
+  }
+
+  /* ---- GCM ---- */
+  function ghashTable(H) {                        // 16 entries x 4 words: multiples of H for 4-bit windows (Shoup)
+    var T = new Uint32Array(64), v0 = H[0], v1 = H[1], v2 = H[2], v3 = H[3], i, j;
+    // T[8] = H ; T[4] = H*x ; T[2] = H*x^2 ; T[1] = H*x^3   (x = shift right in GCM bit order)
+    function shr(a) { var lsb = a[3] & 1; a[3] = ((a[3] >>> 1) | (a[2] << 31)) >>> 0; a[2] = ((a[2] >>> 1) | (a[1] << 31)) >>> 0; a[1] = ((a[1] >>> 1) | (a[0] << 31)) >>> 0; a[0] = a[0] >>> 1; if (lsb) a[0] = (a[0] ^ 0xe1000000) >>> 0; }
+    var v = [v0, v1, v2, v3];
+    for (j = 0; j < 4; j++) { var k = 8 >> j; T[k * 4] = v[0]; T[k * 4 + 1] = v[1]; T[k * 4 + 2] = v[2]; T[k * 4 + 3] = v[3]; shr(v); }
+    for (i = 2; i < 16; i <<= 1) for (j = 1; j < i; j++) for (var w = 0; w < 4; w++) T[(i + j) * 4 + w] = T[i * 4 + w] ^ T[j * 4 + w];
+    return T;
+  }
+  // The reduction constants for a 4-bit right shift: LAST4[n] is XORed into the top 16 bits.
+  var LAST4 = new Uint32Array([0x0000,0x1c20,0x3840,0x2460,0x7080,0x6ca0,0x48c0,0x54e0,0xe100,0xfd20,0xd940,0xc560,0x9180,0x8da0,0xa9c0,0xb5e0]);
+  function gmul(T, x) {                            // x: 4 words (modified in place to x*H)
+    var z0 = 0, z1 = 0, z2 = 0, z3 = 0, i, nib, rem;
+    for (i = 0; i < 32; i++) {
+      // nibbles from the least significant end of the 128-bit big-endian value
+      nib = (x[3 - (i >> 3)] >>> ((i & 7) * 4)) & 15;
+      if (i !== 0) {
+        rem = z3 & 15;
+        z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = ((z0 >>> 4) ^ (LAST4[rem] << 16)) >>> 0;
+      }
+      z0 = (z0 ^ T[nib * 4]) >>> 0; z1 = (z1 ^ T[nib * 4 + 1]) >>> 0; z2 = (z2 ^ T[nib * 4 + 2]) >>> 0; z3 = (z3 ^ T[nib * 4 + 3]) >>> 0;
+    }
+    x[0] = z0; x[1] = z1; x[2] = z2; x[3] = z3;
+  }
+  function ghash(T, y, data) {                    // y: 4-word accumulator; data padded with zeros to 16
+    var dv = new DataView(data.buffer, data.byteOffset, data.length), full = data.length >> 4, i, off;
+    for (i = 0; i < full; i++) { off = i * 16; y[0] ^= dv.getUint32(off); y[1] ^= dv.getUint32(off + 4); y[2] ^= dv.getUint32(off + 8); y[3] ^= dv.getUint32(off + 12); gmul(T, y); }
+    if (data.length & 15) {
+      var last = new Uint8Array(16); last.set(data.subarray(full * 16)); var ld = new DataView(last.buffer);
+      y[0] ^= ld.getUint32(0); y[1] ^= ld.getUint32(4); y[2] ^= ld.getUint32(8); y[3] ^= ld.getUint32(12); gmul(T, y);
+    }
+  }
+  function gcm(key, iv, aad, input, decrypting) {
+    var rk = expandKey(key), zero = new Uint32Array(4), Hw = new Uint32Array(4);
+    encBlock(rk, zero, Hw); var T = ghashTable(Hw);
+    var j0 = new Uint32Array(4), idv = new DataView(iv.buffer, iv.byteOffset, 12);
+    j0[0] = idv.getUint32(0); j0[1] = idv.getUint32(4); j0[2] = idv.getUint32(8); j0[3] = 1;
+    var ctBytes = decrypting ? input.subarray(0, input.length - 16) : input;
+    if (decrypting && input.length < 16) throw new Error("short");
+    var y = new Uint32Array(4);
+    if (decrypting) { ghash(T, y, aad); ghash(T, y, ctBytes); }
+    else ghash(T, y, aad);
+    var out = new Uint8Array(ctBytes.length), ks = new Uint32Array(4), ctr = new Uint32Array(4), odv = new DataView(out.buffer);
+    ctr.set(j0);
+    var n = ctBytes.length, i, b;
+    for (i = 0; i < n; i += 16) {
+      ctr[3] = (ctr[3] + 1) >>> 0; encBlock(rk, ctr, ks);
+      var take = Math.min(16, n - i);
+      for (b = 0; b < take; b++) out[i + b] = ctBytes[i + b] ^ ((ks[b >> 2] >>> (24 - 8 * (b & 3))) & 255);
+    }
+    if (!decrypting) ghash(T, y, out);
+    var lens = new Uint8Array(16), ldv = new DataView(lens.buffer);
+    ldv.setUint32(4, aad.length * 8 >>> 0); ldv.setUint32(0, Math.floor(aad.length * 8 / 4294967296)); ldv.setUint32(12, (n * 8) >>> 0); ldv.setUint32(8, Math.floor(n * 8 / 4294967296));
+    ghash(T, y, lens);
+    var ej = new Uint32Array(4); encBlock(rk, j0, ej);
+    var tag = new Uint8Array(16), tdv = new DataView(tag.buffer);
+    for (i = 0; i < 4; i++) tdv.setUint32(i * 4, (y[i] ^ ej[i]) >>> 0);
+    if (!decrypting) { var res = new Uint8Array(n + 16); res.set(out); res.set(tag, n); return res; }
+    var given = input.subarray(n), diff = 0; for (i = 0; i < 16; i++) diff |= tag[i] ^ given[i];
+    if (diff) throw new Error("bad tag");
+    return out;
+  }
+  return {
+    sha256: sha256, hmac: hmac,
+    gcmEncrypt: function (key, iv, aad, pt) { return gcm(key, iv, aad, pt, false); },
+    gcmDecrypt: function (key, iv, aad, ct) { return gcm(key, iv, aad, ct, true); }
+  };
+})();
+  /*HEXSOFT-END*/
+  var RELAY = "__HEX_SYNC_URL__";            // a https:// relay address (cloud), or the word "local" (shop PC hub)
+  var LOCAL = RELAY === "local", HAS_SUBTLE = !!(window.crypto && window.crypto.subtle), HUB_PORT = 8765;
+  var KEEP_SEEN = 600, KEEP_OUTBOX = 300;
+  var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+
+  /* ---------- small helpers ---------- */
+  function cleanAddr(a) {
+    a = String(a || "").trim().replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "");
+    if (!/^[A-Za-z0-9]([A-Za-z0-9.\-]*[A-Za-z0-9])?(:\d{1,5})?$/.test(a)) return "";
+    var m = a.match(/:(\d+)$/); if (m && (+m[1] < 1 || +m[1] > 65535)) return "";
+    return m ? a : a + ":" + HUB_PORT;
+  }
+  function defaultAddr() {             // opened from the hub itself (http://pc:8765/): same address. Never a bare localhost.
+    try { if (/^https?:$/.test(location.protocol) && location.port) return location.host; } catch (e) {}
+    return "";
+  }
+  function hubAddr() { return (P && P.addr) || defaultAddr(); }
+  function relayBase() {
+    if (LOCAL) { var a = cleanAddr(hubAddr()); return a ? "ws://" + a : ""; }
+    var u = RELAY.indexOf("__HEX") > -1 ? (window.__HEXSYNC_TEST_URL || "") : RELAY;   // placeholder still there = not a client build
+    u = String(u || "").replace(/\/+$/, "");
+    if (!/^https?:\/\//i.test(u)) return "";
+    return u.replace(/^http/i, "ws");
+  }
+  function b32enc(bytes) {
+    var bits = 0, val = 0, out = "";
+    for (var i = 0; i < bytes.length; i++) { val = (val << 8) | bytes[i]; bits += 8; while (bits >= 5) { bits -= 5; out += B32[(val >> bits) & 31]; } }
+    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
+    return out;
+  }
+  function b32dec(str) {
+    var bits = 0, val = 0, out = [];
+    for (var i = 0; i < str.length; i++) {
+      var k = B32.indexOf(str[i]); if (k < 0) return null;
+      val = (val << 5) | k; bits += 5;
+      if (bits >= 8) { bits -= 8; out.push((val >> bits) & 255); }
+    }
+    return new Uint8Array(out);
+  }
+  function b64u(bytes) {
+    var s = "", CH = 0x2000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function unb64u(str) {
+    str = String(str).replace(/-/g, "+").replace(/_/g, "/"); while (str.length % 4) str += "=";
+    var bin = atob(str), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out;
+  }
+  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function rid(n) { return b64u(rnd(n)); }
+  var TE = new TextEncoder(), TD = new TextDecoder();
+  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
+  function checksum(body) { var h = fnv("HXS1" + body) & 1023; return B32[h >> 5] + B32[h & 31]; }
+
+  /* ---------- shop code ---------- */
+  function parseCode(input) {
+    var s = String(input || "").toUpperCase().replace(/[\s-]+/g, "");
+    if (s.indexOf("HXS1") !== 0) return null;
+    s = s.slice(4).replace(/0/g, "O").replace(/1/g, "I").replace(/8/g, "B");
+    if (s.length !== 36 || /[^A-Z2-7]/.test(s)) return null;
+    var body = s.slice(0, 34);
+    if (checksum(body) !== s.slice(34)) return null;
+    return { shop: body.slice(0, 8), key: body.slice(8) };
+  }
+  function formatCode(shop, key) {
+    var body = shop + key, full = "HXS1" + body + checksum(body), out = [];
+    for (var i = 0; i < full.length; i += 4) out.push(full.slice(i, i + 4));
+    return out.join("-");
+  }
+  async function deriveKeys(keyStr) {
+    var K = b32dec(keyStr).slice(0, 16);
+    if (!HAS_SUBTLE) {                // phone browsers refuse Web Crypto on plain http:// addresses: use the built-in copy
+      var tk = HexSoftCrypto.hmac(K, TE.encode("hexsync-auth-v1")), ekb = HexSoftCrypto.hmac(K, TE.encode("hexsync-enc-v1"));
+      return { token: b64u(tk), aes: ekb, soft: true };
+    }
+    var hk = await crypto.subtle.importKey("raw", K, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    var tok = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-auth-v1")));
+    var ek = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-enc-v1")));
+    var aes = await crypto.subtle.importKey("raw", ek, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+    return { token: b64u(tok), aes: aes };
+  }
+
+  /* ---------- state ---------- */
+  var opts = null, P = null, storeKey = "", keys = null, ws = null, status = "unlinked", peers = 0;
+  var backoff = 1000, retryTimer = null, hbTimer = null, lastRx = 0, pingSent = 0, helloSince = null, firstConnect = false, gapSeen = false, readyTimer = null;
+  var chain = Promise.resolve(), pendingTests = {}, listeners = [], closeOnOnline = false;
+
+  function load() { try { return JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(storeKey, JSON.stringify(P)); } catch (e) {} }
+  function setStatus(s) {
+    if (status !== s) { status = s; }
+    if (s === "online" && closeOnOnline) { closeOnOnline = false; testMsg = "Linked."; renderPanel(); setTimeout(function () { if (status === "online") closePanel(); }, 900); }
+    emit();
+  }
+  function emit() { var snap = info(); listeners.forEach(function (f) { try { f(snap); } catch (e) {} }); if (opts && opts.onStatus) { try { opts.onStatus(snap); } catch (e) {} } renderPill(); renderPanel(); }
+  function info() { return { state: status, peers: peers, queued: P ? P.outbox.length : 0, linked: !!(P && P.code), lastSeq: P ? P.lastSeq : 0 }; }
+
+  /* ---------- connection ---------- */
+  function clearTimers() { clearTimeout(retryTimer); clearInterval(hbTimer); clearTimeout(readyTimer); }
+  function schedule(ms) { clearTimeout(retryTimer); retryTimer = setTimeout(connect, ms); }
+  function connect() {
+    clearTimeout(retryTimer);
+    if (!P || !P.code || !keys) { setStatus("unlinked"); return; }
+    var base = relayBase();
+    if (!base) { setStatus(LOCAL ? "noaddr" : "noconfig"); return; }
+    if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
+    setStatus("connecting");
+    var shop = parseCode(P.code).shop, sock;
+    try { sock = new WebSocket(base + "/v1/room/" + shop); } catch (e) { setStatus("offline"); schedule(backoff = Math.min(backoff * 2, 30000)); return; }
+    ws = sock; helloSince = P.lastSeq > 0 ? P.lastSeq : (P.hasHistory ? 0 : null); gapSeen = false;
+    sock.onopen = function () {
+      lastRx = Date.now();
+      sock.send(JSON.stringify({ t: "hello", v: 1, token: keys.token, dev: P.dev, role: opts.role === "office" ? "office" : "field", since: helloSince }));
+      clearInterval(hbTimer);
+      hbTimer = setInterval(heartbeat, 15000);
+    };
+    sock.onmessage = function (ev) { lastRx = Date.now(); chain = chain.then(function () { return onFrame(sock, ev.data); }).catch(function () {}); };
+    sock.onclose = function (ev) {
+      if (ws !== sock) return;
+      ws = null; clearInterval(hbTimer); peers = 0;
+      var c = ev.code;
+      if (c === 4001) { setStatus("badkey"); return; }
+      if (c === 4004) { setStatus("unknown"); return; }
+      if (c === 4002) { setStatus("suspended"); schedule(60000); return; }
+      if (c === 4005) { setStatus("toomany"); schedule(30000); return; }
+      setStatus("offline"); schedule(backoff + Math.random() * 500); backoff = Math.min(backoff * 2, 30000);
+    };
+    sock.onerror = function () {};
+  }
+  function heartbeat() {
+    if (!ws || ws.readyState !== 1) return;
+    if (Date.now() - lastRx > 40000) { try { ws.close(); } catch (e) {} return; }   // silent drop (common on mobile): reconnect
+    try { ws.send('{"t":"ping"}'); } catch (e) {}
+  }
+  window.addEventListener("online", function () { if (status === "offline" || status === "connecting") { backoff = 1000; if (ws) { try { ws.close(); } catch (e) {} } schedule(200); } });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && P && P.code && (status === "offline")) { backoff = 1000; schedule(100); } });
+
+  async function onFrame(sock, data) {
+    if (typeof data !== "string") return;
+    var m; try { m = JSON.parse(data); } catch (e) { return; }
+    if (m.t === "ready") {
+      backoff = 1000; peers = m.peers || 1;
+      firstConnect = helloSince === null;
+      if (firstConnect) { P.lastSeq = m.seq; P.hasHistory = true; save(); }
+      setStatus("online"); flushOutbox();
+      clearTimeout(readyTimer);
+      readyTimer = setTimeout(function () { if (opts && opts.onReady) { try { opts.onReady({ first: firstConnect, gap: gapSeen }); } catch (e) {} } }, 400);
+    } else if (m.t === "gap") { gapSeen = true; }
+    else if (m.t === "peers") { peers = m.n || 0; emit(); }
+    else if (m.t === "ack") { var before = P.outbox.length; P.outbox = P.outbox.filter(function (o) { return o.id !== m.id; }); if (P.outbox.length !== before) { save(); emit(); } }
+    else if (m.t === "msg") { await onEnvelope(m); }
+    else if (m.t === "err") { /* connection is closed right after with a code */ }
+  }
+
+  async function onEnvelope(m) {
+    var inner = null;
+    try {
+      var pt = keys.soft ? HexSoftCrypto.gcmDecrypt(keys.aes, unb64u(m.iv), TE.encode(parseCode(P.code).shop), unb64u(m.ct))
+        : await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(m.iv), additionalData: TE.encode(parseCode(P.code).shop) }, keys.aes, unb64u(m.ct));
+      inner = JSON.parse(TD.decode(pt));
+    } catch (e) { inner = null; }
+    if (inner && inner.dev !== P.dev && typeof inner.type === "string" && inner.type.length <= 40 && typeof inner.mid === "string") {
+      if (P.seen.indexOf(inner.mid) === -1) {
+        P.seen.push(inner.mid); if (P.seen.length > KEEP_SEEN) P.seen.splice(0, P.seen.length - KEEP_SEEN);
+        if (inner.type === "SYNC_PING") { send("SYNC_PONG", { nonce: inner.payload && inner.payload.nonce }, true); }
+        else if (inner.type === "SYNC_PONG") { var t = pendingTests[inner.payload && inner.payload.nonce]; if (t) t(inner); }
+        else if (opts && opts.onMessage) { try { opts.onMessage({ source: inner.source, type: inner.type, payload: inner.payload, ts: inner.ts, from: inner.dev }); } catch (e) { try { console.error("HexSync handler", e); } catch (_) {} } }
+      }
+    }
+    if (typeof m.seq === "number" && m.seq > P.lastSeq) P.lastSeq = m.seq;
+    save();
+  }
+
+  /* ---------- sending ---------- */
+  async function seal(inner) {
+    var iv = rnd(12), shop = parseCode(P.code).shop;
+    var ct = keys.soft ? HexSoftCrypto.gcmEncrypt(keys.aes, iv, TE.encode(shop), TE.encode(JSON.stringify(inner)))
+      : await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: TE.encode(shop) }, keys.aes, TE.encode(JSON.stringify(inner)));
+    return { id: inner.mid, iv: b64u(iv), ct: b64u(new Uint8Array(ct)) };
+  }
+  function send(type, payload, internal) {
+    if (!P || !P.code || !keys) return null;
+    var mid = rid(12), inner = { mid: mid, dev: P.dev, source: opts.source, type: type, payload: payload === undefined ? {} : payload, ts: Date.now() };
+    chain = chain.then(async function () {
+      var env = await seal(inner);
+      if (!internal) { P.outbox.push(env); if (P.outbox.length > KEEP_OUTBOX) P.outbox.splice(0, P.outbox.length - KEEP_OUTBOX); save(); emit(); }
+      if (ws && ws.readyState === 1 && status === "online") { try { ws.send(JSON.stringify({ t: "pub", id: env.id, iv: env.iv, ct: env.ct })); } catch (e) {} }
+    }).catch(function () {});
+    return mid;
+  }
+  function flushOutbox() { if (!ws || ws.readyState !== 1) return; P.outbox.forEach(function (e) { try { ws.send(JSON.stringify({ t: "pub", id: e.id, iv: e.iv, ct: e.ct })); } catch (x) {} }); }
+
+  /* ---------- public API ---------- */
+  async function init(o) {
+    opts = o; storeKey = "hexsync_v1_" + o.app;
+    P = load() || { code: "", dev: rid(9), lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    if (!P.dev) P.dev = rid(9);
+    mountUi();
+    if (P.code) { var pc = parseCode(P.code); if (pc) { keys = await deriveKeys(pc.key); connect(); } else { P.code = ""; save(); } }
+    else setStatus("unlinked");
+    emit();
+    if (LOCAL && o.role === "office") localSetup();
+  }
+  async function link(code) {
+    var pc = parseCode(code);
+    if (!pc) return { ok: false, error: "That code is not valid. Check it and try again (it starts with HXS1)." };
+    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    keys = await deriveKeys(pc.key);
+    P = { code: formatCode(pc.shop, pc.key), dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    save(); backoff = 1000; closeOnOnline = true; connect();
+    return { ok: true };
+  }
+  function unlink() {
+    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    keys = null; peers = 0;
+    P = { code: "", dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
+    save(); setStatus("unlinked"); emit();
+  }
+  function setAddr(a) {
+    var c = cleanAddr(a);
+    if (!c) return { ok: false, error: "That address does not look right. It is numbers like 192.168.1.20 (the shop owner can read it from the Office Hub)." };
+    if (!P) return { ok: false, error: "Not ready yet." };
+    P.addr = c; save(); backoff = 1000;
+    if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
+    clearTimers(); if (P.code && keys) connect(); else emit();
+    return { ok: true, addr: c };
+  }
+  var setupInfo = null;
+  async function localSetup() {         // Office Hub only: the hub (same PC) hands over the shop code and the PC's network addresses
+    try {
+      var r = await fetch("/v1/local-setup", { cache: "no-store" }); if (!r.ok) return;
+      var j = await r.json(); if (!j || !j.code) return; setupInfo = j;
+      if (!P.code || (parseCode(P.code) || {}).key !== (parseCode(j.code) || {}).key || (parseCode(P.code) || {}).shop !== (parseCode(j.code) || {}).shop) { await link(j.code); closeOnOnline = false; }
+      emit();
+    } catch (e) {}
+  }
+  function testLink() {
+    return new Promise(function (resolve) {
+      if (status !== "online") return resolve({ ok: false, reason: "offline" });
+      if (peers < 2) return resolve({ ok: false, reason: "alone" });
+      var nonce = rid(8), t0 = Date.now(), done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; delete pendingTests[nonce]; resolve({ ok: false, reason: "timeout" }); } }, 8000);
+      pendingTests[nonce] = function (inner) { if (done) return; done = true; clearTimeout(timer); delete pendingTests[nonce]; resolve({ ok: true, ms: Date.now() - t0, from: inner.source }); };
+      send("SYNC_PING", { nonce: nonce }, true);
+    });
+  }
+
+  /* ---------- UI: a small status pill + a panel ---------- */
+  var pill = null, panel = null, panelOpen = false, testMsg = "", cssDone = false;
+  var STATE_TEXT = {
+    unlinked: ["#9aa7b5", "Not linked"], connecting: ["#fbbf24", "Connecting…"], online: ["#34d399", "Linked"], offline: ["#fbbf24", "Offline, saving here"],
+    suspended: ["#f87171", "Paused"], badkey: ["#f87171", "Code rejected"], unknown: ["#f87171", "Shop not found"], noconfig: ["#f87171", "Not set up"], noaddr: ["#fbbf24", "Needs hub address"], toomany: ["#fbbf24", "Too many devices"]
+  };
+  function css() {
+    if (cssDone) return; cssDone = true;
+    var st = document.createElement("style");
+    st.textContent = ".hxs-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,rgba(154,167,181,.35));background:var(--surface2,rgba(12,15,20,.55));color:var(--text,#e8edf3);border-radius:999px;padding:4px 10px;font:600 11px system-ui,Arial,sans-serif;cursor:pointer;white-space:nowrap;line-height:1.2}" +
+      ".hxs-dot{width:8px;height:8px;border-radius:50%;display:inline-block}" +
+      ".hxs-float{position:fixed;top:6px;right:8px;z-index:2147482000}" +
+      ".hxs-back{position:fixed;inset:0;z-index:2147482500;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;font-family:system-ui,Arial,sans-serif}" +
+      ".hxs-card{margin:auto;width:100%;max-width:440px;background:#151a22;border:1px solid #2a3340;border-radius:14px;padding:20px;color:#e8edf3}" +
+      ".hxs-card h3{margin:0 0 4px;font-size:18px}.hxs-sub{color:#9aa7b5;font-size:13px;line-height:1.45;margin:0 0 14px}" +
+      ".hxs-code{font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;background:#0c0f14;border:1px solid #2a3340;border-radius:10px;padding:12px;word-break:break-all;white-space:pre-line;user-select:all;margin:6px 0 10px}" +
+      ".hxs-card textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px}" +
+      ".hxs-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}" +
+      ".hxs-btn{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid #2a3340;background:#1d2530;color:#e8edf3;font:700 14px system-ui,Arial,sans-serif;cursor:pointer}" +
+      ".hxs-btn.p{background:#22d3ee;border-color:#22d3ee;color:#04222b}.hxs-btn.d{color:#f87171}" +
+      ".hxs-msg{font-size:13px;min-height:18px;margin-top:8px}";
+    document.head.appendChild(st);
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function mountUi() {
+    css();
+    if (pill) return;
+    pill = el("button", "hxs-pill"); pill.type = "button"; pill.setAttribute("data-hexsync", "pill");
+    pill.addEventListener("click", function () { openPanel(); });
+    var slot = document.getElementById("hexSyncSlot");
+    if (slot) slot.appendChild(pill); else { pill.className += " hxs-float"; document.body.appendChild(pill); }
+    renderPill();
+  }
+  function renderPill() {
+    if (!pill) return;
+    var t = STATE_TEXT[status] || STATE_TEXT.unlinked, label = t[1];
+    if (status === "online") label = "Linked · " + Math.max(peers, 1) + " online";
+    if (P && P.outbox.length && status !== "online") label += " · " + P.outbox.length + " waiting";
+    pill.textContent = ""; var d = el("span", "hxs-dot"); d.style.background = t[0]; pill.appendChild(d); pill.appendChild(document.createTextNode(label));
+    pill.title = "Shop link status";
+  }
+  function openPanel() { panelOpen = true; testMsg = ""; renderPanel(); }
+  function closePanel() { panelOpen = false; renderPanel(); }
+  function plain(s) {
+    var m = {
+      unlinked: "This device is not linked to a shop yet.", connecting: "Connecting to the shop…", online: "Linked and live. Changes appear on the other devices within a second.",
+      offline: "No connection right now. Work is saved on this device and will send itself when the connection is back.",
+      suspended: "This shop's link is paused. Contact HEX Digital Labs.", badkey: "The shop code was rejected. It may have been reset. Get the current code from the shop owner.",
+      unknown: "This shop was not found. Check the code, or contact HEX Digital Labs.", noconfig: "This copy of the app has no sync address. Contact HEX Digital Labs.",
+      toomany: "This shop already has the maximum number of devices online.",
+      noaddr: "Enter the shop PC's address below (the shop owner can read it from the Office Hub). Your phone must be on the shop Wi-Fi."
+    };
+    if (LOCAL) {
+      m.offline = "Can't reach the shop PC. Check that your phone is on the shop Wi-Fi and the Office Hub is open on the PC. Work is saved here and sends itself when it reconnects.";
+      m.connecting = "Connecting to the shop PC…";
+      m.unknown = "The shop PC answered but this code is for a different shop. Check the code.";
+      m.badkey = "The shop PC rejected this code. It may have been changed. Get the current code from the Office Hub.";
+    }
+    return m[s] || "";
+  }
+  function renderPanel() {
+    if (!panelOpen) { if (panel) { panel.remove(); panel = null; } return; }
+    var keepText = panel && panel.querySelector("textarea") ? panel.querySelector("textarea").value : "";
+    var addrEl = panel && panel.querySelector("[data-hexsync=addr]"), keepAddr = addrEl ? addrEl.value : null;
+    if (panel) panel.remove();
+    panel = el("div", "hxs-back"); panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
+    var card = el("div", "hxs-card"); panel.appendChild(card);
+    card.appendChild(el("h3", "", "Shop link"));
+    card.appendChild(el("p", "hxs-sub", plain(status)));
+    var snap = info();
+    if (snap.queued) card.appendChild(el("p", "hxs-sub", snap.queued + " update" + (snap.queued === 1 ? "" : "s") + " waiting to send."));
+    if (LOCAL && opts.role !== "office") {
+      card.appendChild(el("div", "hxs-sub", "Shop PC address (on the shop Wi-Fi)"));
+      var ai = el("input"); ai.type = "text"; ai.setAttribute("autocomplete", "off"); ai.setAttribute("inputmode", "decimal"); ai.setAttribute("data-hexsync", "addr"); ai.placeholder = "192.168.1.20";
+      ai.value = keepAddr !== null ? keepAddr : (hubAddr() || ""); ai.style.cssText = "width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px";
+      card.appendChild(ai);
+      var ab = el("button", "hxs-btn", "Save address"); ab.type = "button"; ab.setAttribute("data-hexsync", "saveaddr");
+      ab.addEventListener("click", function () { var r = setAddr(ai.value); testMsg = r.ok ? "Address saved." : r.error; renderPanel(); });
+      card.appendChild(ab);
+    }
+    if (LOCAL && opts.role === "office" && setupInfo && setupInfo.lan && setupInfo.lan.length) {
+      card.appendChild(el("div", "hxs-sub", "Phones and tablets: connect to this shop's Wi-Fi, then in the Android app enter this address (iPhone: open it in Safari):"));
+      card.appendChild(el("div", "hxs-code", setupInfo.lan.map(function (a) { return a + ":" + (setupInfo.port || HUB_PORT); }).join("\n")));
+    }
+    if (P && P.code) {
+      if (opts.role === "office") {
+        card.appendChild(el("div", "hxs-sub", "Shop code. Type or paste it into each phone or tablet once. Keep it private."));
+        card.appendChild(el("div", "hxs-code", P.code));
+        var cr = el("div", "hxs-row"); var cp = el("button", "hxs-btn", "Copy code"); cp.type = "button";
+        cp.addEventListener("click", function () { try { navigator.clipboard.writeText(P.code).then(function () { testMsg = "Code copied."; renderPanel(); }, function () { testMsg = "Select the code above and copy it."; renderPanel(); }); } catch (e) { testMsg = "Select the code above and copy it."; renderPanel(); } });
+        cr.appendChild(cp); card.appendChild(cr);
+      }
+      var row = el("div", "hxs-row");
+      var tb = el("button", "hxs-btn p", "Test sync"); tb.type = "button";
+      tb.addEventListener("click", function () {
+        testMsg = "Testing…"; renderPanel();
+        testLink().then(function (r) {
+          testMsg = r.ok ? "Working. The other device answered in " + (r.ms / 1000).toFixed(1) + " s." :
+            r.reason === "alone" ? "Connected, but no other device is online right now. Open the app on the other device and try again." :
+            r.reason === "offline" ? "Not connected right now." : "The other device did not answer. Make sure it is open and linked.";
+          renderPanel();
+        });
+      });
+      var ub = el("button", "hxs-btn d", "Unlink this device"); ub.type = "button";
+      ub.addEventListener("click", function () { if (confirm("Unlink this device from the shop? Updates will stop until you link it again.")) { unlink(); testMsg = ""; } });
+      row.appendChild(tb); row.appendChild(ub); card.appendChild(row);
+    } else {
+      card.appendChild(el("div", "hxs-sub", "Enter the shop code from the Office Hub (it starts with HXS1)."));
+      var ta = el("textarea"); ta.rows = 3; ta.setAttribute("autocomplete", "off"); ta.spellcheck = false; ta.value = keepText; ta.setAttribute("data-hexsync", "code"); card.appendChild(ta);
+      var lb = el("button", "hxs-btn p", "Link this device"); lb.type = "button"; lb.setAttribute("data-hexsync", "link");
+      lb.addEventListener("click", function () { link(ta.value).then(function (r) { testMsg = r.ok ? "" : r.error; if (!r.ok) { renderPanel(); } }); });
+      card.appendChild(lb);
+    }
+    card.appendChild(el("div", "hxs-msg", testMsg));
+    var cb = el("button", "hxs-btn", "Close"); cb.type = "button"; cb.style.marginTop = "10px"; cb.style.width = "100%"; cb.addEventListener("click", closePanel); card.appendChild(cb);
+    document.body.appendChild(panel);
+  }
+
+  window.HexSync = {
+    init: init, link: link, unlink: unlink, send: send, testLink: testLink, info: info, openPanel: openPanel,
+    onStatus: function (f) { listeners.push(f); },
+    isLinked: function () { return !!(P && P.code); },
+    setAddr: setAddr, mode: function () { return LOCAL ? "local" : "cloud"; }, hubAddress: function () { return cleanAddr(hubAddr()); },
+    _parseCode: parseCode, _formatCode: formatCode
+  };
+})();
+
+</script>
+<script>
+const STORAGE_KEY = "pawflow_office_hub_v200";
+
+const REGIONS = {
+  CA: { label: "Canada (CAD · 15% HST)", currency: "$", taxLabel: "HST/GST", taxRate: 0.15 },
+  US: { label: "United States (USD · 8% Tax)", currency: "$", taxLabel: "Sales Tax", taxRate: 0.08 },
+  UK: { label: "United Kingdom (GBP · 20% VAT)", currency: "£", taxLabel: "VAT", taxRate: 0.20 },
+  AU: { label: "Australia (AUD · 10% GST)", currency: "$", taxLabel: "GST", taxRate: 0.10 },
+  EU: { label: "European Union (EUR · 19% VAT)", currency: "€", taxLabel: "VAT", taxRate: 0.19 }
+};
+const ACCENTS = ["#14b8a6", "#f59e0b", "#3b82f6", "#ec4899", "#8b5cf6", "#10b981"];
+
+function createInitialState() {
+  return {
+    setupDone: false,
+    settings: {
+      shopName: "Cedar Creek Paws",
+      region: "CA",
+      currency: "$",
+      taxLabel: "HST/GST",
+      taxRate: 0.15,
+      accent: "#14b8a6",
+      nextTicketNum: 1001,
+      autoLockSec: 300,
+      theme: "dark"
+    },
+    stations: ["Table 1", "Tub 1", "Daycare Run"],
+    users: [
+      { id: "owner-1", name: "", roleTitle: "Salon Owner", role: "owner", pin: "", payType: "owner", rate: 0, clockedHrs: 0, salesTotal: 0, tips: 0 }
+    ],
+    families: [],
+    tickets: [],
+    approvals: [],
+    inventory: [],
+    devices: [],
+    auditLog: []
+  };
+}
+
 let state = loadState();
 let currentUser = null;
 let activeTab = "dashboard";
@@ -476,11 +1092,15 @@ let wizStep = 0;
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const s = JSON.parse(raw), base = createInitialState();
+      return Object.assign(base, s, { settings: Object.assign(base.settings, s.settings || {}) });
+    }
   } catch(e) {}
   return createInitialState();
 }
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {} }
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) { try { showToast("This device is out of storage space. Export a backup and clear old tickets."); } catch(_) {} }
+  try { maybeSendBrand(); } catch(e) {} }
 function fmtMoney(n) { return state.settings.currency + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
@@ -508,59 +1128,72 @@ function calcTicketTotals(t) {
   return { subtotal, addonsRetail, addonsCost, tax, tip, total, profit };
 }
 
-/* LIVE SYNC */
+/* LIVE LINK TO THE STAFF APPS (HEX Sync: encrypted, goes through the internet) */
 function broadcast(type, payload) {
-  if (!bc) return;
-  try { bc.postMessage({ source: "office", type, payload, ts: Date.now() }); } catch(e) {}
+  try { if (window.HexSync) HexSync.send(type, payload); } catch(e) {}
 }
-/* Push brand (accent colour + salon name) and the staff roster/PINs to paired Staff Apps. */
-function broadcastBrand() {
-  broadcast("BRAND", {
+/* Push brand (accent colour + salon name) and the staff roster/PINs to linked Staff Apps. */
+function brandPayload() {
+  return {
     accent: cleanAccent(state.settings.accent),
     shopName: state.settings.shopName || "",
     staff: state.users.filter(u => u.role === "employee").map(u => ({ id: u.id, name: u.name, role: u.roleTitle, pin: u.pin }))
-  });
-}
-if (bc) {
-  bc.onmessage = (ev) => {
-    const msg = ev.data || {};
-    if (msg.source !== "staff") return;
-    if (msg.type === "BRAND_REQUEST") {
-      broadcastBrand();
-    } else if (msg.type === "ADDON_REQUEST") {
-      const p = msg.payload;
-      state.approvals.unshift({
-        id: "ADD-" + Math.floor(310 + Math.random()*600),
-        ticketId: /^PF-\d+$/.test(String(p.ticketId)) ? p.ticketId : "PF-0", petName: clean(p.petName, 40), staffName: clean(p.staffName, 40),
-        item: clean(p.item, 80), note: clean(p.note, 160) || "Requested from grooming floor",
-        shopCost: 4, retailPrice: Number(p.estPrice || 20), status: "Pending"
-      });
-      addAudit(`Live Add-On Request from ${p.staffName} for ${p.petName}: ${p.item}`);
-      saveState(); renderApp();
-      showToast(`Live Add-On Request: ${p.item} (${p.petName})`);
-    } else if (msg.type === "PET_READY") {
-      const p = msg.payload;
-      const t = state.tickets.find(x => x.id === p.ticketId);
-      if (t) {
-        t.status = "Ready for Pickup";
-        t.checklistSummary = p.checklistSummary || "8/8 Done";
-        t.photosCount = p.photosCount ?? t.photosCount;
-        if (Array.isArray(p.photos)) {
-          t.photos = p.photos.slice(0, 6)
-            .filter(ph => ph && typeof ph.src === "string" && /^data:image\/(jpeg|png|webp|gif|svg\+xml)/.test(ph.src) && ph.src.length < 400000)
-            .map(ph => ({ type: ph.type === "after" ? "after" : "before", caption: clean(ph.caption, 40), src: ph.src }));
-          t.photosCount = t.photos.length || t.photosCount;
-        }
-      }
-      addAudit(`${p.staffName} marked ${p.petName} (${p.ticketId}) Ready for Pickup`);
-      saveState(); renderApp();
-      showToast(`${p.petName} is Ready for Pickup! Photos & report synced.`);
-    } else if (msg.type === "SHIFT_CLOCK") {
-      addAudit(`${msg.payload.staffName} ${msg.payload.action} via Staff App`);
-      saveState(); renderApp();
-      showToast(`${msg.payload.staffName} ${msg.payload.action}`);
-    }
   };
+}
+let lastBrandSig = "";
+function broadcastBrand() {
+  const p = brandPayload(); lastBrandSig = JSON.stringify(p);
+  broadcast("BRAND", p);
+}
+function maybeSendBrand() {
+  if (window.HexSync && HexSync.isLinked() && state.setupDone && JSON.stringify(brandPayload()) !== lastBrandSig) broadcastBrand();
+}
+function resyncStaffApps() {
+  broadcastBrand();
+  (state.tickets || []).filter(t => t.status === "In Progress").forEach(t => broadcast("NEW_CHECKIN", t));
+}
+function handleStaffMessage(msg) {
+  if (msg.source !== "staff") return;
+  const p = msg.payload || {};
+  if (msg.type === "BRAND_REQUEST" || msg.type === "RESYNC_REQUEST") {
+    if (!state.setupDone) return;
+    if (msg.type === "RESYNC_REQUEST") resyncStaffApps(); else broadcastBrand();
+  } else if (msg.type === "ADDON_REQUEST") {
+    state.approvals.unshift({
+      id: "ADD-" + Math.floor(310 + Math.random()*600),
+      ticketId: /^PF-\d+$/.test(String(p.ticketId)) ? p.ticketId : "PF-0", petName: clean(p.petName, 40), staffName: clean(p.staffName, 40),
+      item: clean(p.item, 80), note: clean(p.note, 160) || "Requested from grooming floor",
+      shopCost: 4, retailPrice: Number(p.estPrice || 20), status: "Pending"
+    });
+    addAudit(`Live Add-On Request from ${p.staffName} for ${p.petName}: ${p.item}`);
+    saveState(); renderApp();
+    showToast(`Live Add-On Request: ${p.item} (${p.petName})`);
+  } else if (msg.type === "PET_PHOTO") {
+    const t = state.tickets.find(x => x.id === p.ticketId);
+    if (t && typeof p.src === "string" && /^data:image\/(jpeg|png|webp|gif)/.test(p.src) && p.src.length < 600000) {
+      t.photos = Array.isArray(t.photos) ? t.photos : [];
+      const pid = String(p.id || "").slice(0, 40);
+      if (!(pid && t.photos.some(x => x.id === pid)) && t.photos.length < 6) {
+        t.photos.push({ id: pid, type: p.type === "after" ? "after" : "before", caption: clean(p.caption, 40), src: p.src });
+      }
+      t.photosCount = t.photos.length;
+      saveState(); renderApp();
+    }
+  } else if (msg.type === "PET_READY") {
+    const t = state.tickets.find(x => x.id === p.ticketId);
+    if (t) {
+      t.status = "Ready for Pickup";
+      t.checklistSummary = p.checklistSummary || "8/8 Done";
+      t.photosCount = (Array.isArray(t.photos) && t.photos.length) ? t.photos.length : (p.photosCount ?? t.photosCount);
+    }
+    addAudit(`${p.staffName} marked ${p.petName} (${p.ticketId}) Ready for Pickup`);
+    saveState(); renderApp();
+    showToast(`${p.petName} is Ready for Pickup! Photos & report synced.`);
+  } else if (msg.type === "SHIFT_CLOCK") {
+    addAudit(`${p.staffName} ${p.action} via Staff App`);
+    saveState(); renderApp();
+    showToast(`${p.staffName} ${p.action}`);
+  }
 }
 
 /* FIRST-LAUNCH SETUP WIZARD */
@@ -578,16 +1211,15 @@ function renderWizardStep() {
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
         <div class="brand-mark">PF</div>
         <div>
-          <div style="font-size:20px;font-weight:900;">Welcome to PawFlow Studio</div>
-          <div style="font-size:12px;color:var(--muted);">First-Launch Salon Setup &amp; Live Demo</div>
+          <div style="font-size:20px;font-weight:900;">Welcome to PawFlow</div>
+          <div style="font-size:12px;color:var(--muted);">First-launch setup</div>
         </div>
       </div>
       <div class="note-box" style="line-height:1.6;">
-        When a real grooming salon or doggy daycare installs <strong>PawFlow Office Hub (.exe)</strong>, this 60-second wizard configures their salon branding, tax rate, starting ticket #, grooming tables/runs, and staff pay models—100% locally with zero monthly cloud fees.
+        This takes about a minute. You will set your salon name, tax rate and starting ticket number, your grooming tables and daycare runs, and your team with their own PINs and pay models. Everything stays on this computer.
       </div>
       <div style="display:flex;flex-direction:column;gap:9px;margin-top:16px;">
-        <button class="btn btn-primary" onclick="wizStep=1;renderWizardStep()">Test-Drive Setup Wizard →</button>
-        <button class="btn btn-secondary" onclick="finishWizard()">Jump Straight Into Demo (PIN: 0000)</button>
+        <button class="btn btn-primary" onclick="wizStep=1;renderWizardStep()">Start setup →</button>
       </div>
     `;
   } else if (wizStep === 1) {
@@ -624,7 +1256,7 @@ function renderWizardStep() {
         `).join("")}
       </div>
       <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <input id="wNewStation" class="input" placeholder="e.g. Table 3 - Cat Grooming">
+        <input id="wNewStation" class="input" maxlength="40" placeholder="Add a table, tub or run">
         <button class="btn btn-secondary" onclick="addWizStation()">+ Add</button>
       </div>
       <div style="display:flex;justify-content:space-between;">
@@ -635,17 +1267,17 @@ function renderWizardStep() {
   } else if (wizStep === 3) {
     box.innerHTML = `
       <div class="badge badge-accent" style="margin-bottom:8px;">Step 3 of 3 &middot; Team &amp; Pay Models</div>
-      <div style="font-size:19px;font-weight:900;margin-bottom:4px;">Staff PINs (Hourly or Commission %)</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Edit names, 4-digit PINs and pay models. Changes sync to every paired Staff App.</div>
+      <div style="font-size:19px;font-weight:900;margin-bottom:4px;">Your PIN &amp; your team (Hourly or Commission %)</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Set your own 4-digit owner PIN first. Then add each staff member with their own PIN and pay model.</div>
       <div style="max-height:300px;overflow-y:auto;margin-bottom:12px;">
         ${state.users.map(u => `
           <div class="demo-row" style="display:block;">
             <div class="row-2">
-              <div class="field" style="margin-bottom:6px;"><label>Name</label><input class="input" value="${esc(u.name)}" onchange="wizSetUser('${u.id}','name',this.value)"></div>
+              <div class="field" style="margin-bottom:6px;"><label>${u.role === 'owner' ? 'Your name (owner)' : 'Name'}</label><input class="input" maxlength="30" value="${esc(u.name)}" onchange="wizSetUser('${u.id}','name',this.value)"></div>
               <div class="field" style="margin-bottom:6px;"><label>Role title</label><input class="input" value="${esc(u.roleTitle)}" onchange="wizSetUser('${u.id}','roleTitle',this.value)"></div>
             </div>
             <div class="row-2">
-              <div class="field" style="margin-bottom:6px;"><label>PIN</label><input class="input" inputmode="numeric" maxlength="4" value="${esc(u.pin)}" onchange="wizSetUser('${u.id}','pin',this.value)"></div>
+              <div class="field" style="margin-bottom:6px;"><label>${u.role === 'owner' ? 'Your 4-digit PIN' : 'PIN'}</label><input class="input" inputmode="numeric" maxlength="4" value="${esc(u.pin)}" onchange="wizSetUser('${u.id}','pin',this.value)"></div>
               ${u.role === 'owner' ? `<div class="field" style="margin-bottom:6px;"><label>Account</label><div class="badge badge-accent" style="margin-top:6px;">Owner &middot; full access</div></div>` : `
               <div class="field" style="margin-bottom:6px;"><label>Pay model &amp; rate</label>
                 <div style="display:flex;gap:6px;">
@@ -654,41 +1286,48 @@ function renderWizardStep() {
                 </div>
               </div>`}
             </div>
-            ${u.role === 'owner' ? '' : `<button class="btn btn-sm btn-danger" onclick="wizRemoveStaff('${u.id}')">Remove</button>`}
+            ${u.role === 'owner' ? '' : `${u.payType === 'hourly' ? `<div class="field" style="margin-bottom:6px;"><label>Hours clocked this pay period</label><input class="input" type="number" min="0" step="0.5" value="${Number(u.clockedHrs) || 0}" onchange="wizSetUser('${u.id}','clockedHrs',this.value)"></div>` : ''}<button class="btn btn-sm btn-danger" onclick="wizRemoveStaff('${u.id}')">Remove</button>`}
           </div>
         `).join("")}
       </div>
       <button class="btn btn-secondary btn-sm" style="margin-bottom:12px;" onclick="wizAddStaff()">+ Add Staff Member</button>
       <div style="display:flex;justify-content:space-between;">
         <button class="btn btn-secondary" onclick="wizStep=2;renderWizardStep()">&larr; Back</button>
-        <button class="btn btn-primary" onclick="finishWizard()">${currentUser ? 'Save &amp; Return &check;' : 'Launch PawFlow Office Hub &check;'}</button>
+        <button class="btn btn-primary" onclick="finishWizard()">${currentUser ? 'Save &amp; Return &check;' : 'Finish setup &check;'}</button>
       </div>
     `;
   }
 }
+const WEAK_PINS = ["0000","1111","2222","3333","4444","5555","6666","7777","8888","9999","1234","4321","1212","2580"];
 function wizSetUser(id, f, v) {
   const u = state.users.find(x => x.id === id); if (!u) return;
   if (f === "pin") {
     v = String(v).trim();
     if (!/^\d{4}$/.test(v) || state.users.some(x => x.id !== id && x.pin === v)) { showToast("PIN must be 4 digits and unique"); renderWizardStep(); return; }
+    if (WEAK_PINS.includes(v)) { showToast("Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits)"); renderWizardStep(); return; }
     u.pin = v;
   } else if (f === "rate") {
     u.rate = Math.min(u.payType === "commission" ? 100 : 500, Math.max(0, Number(v) || 0));
+  } else if (f === "clockedHrs") {
+    u.clockedHrs = Math.min(1000, Math.max(0, Number(v) || 0));
   } else if (f === "payType") {
     u.payType = v === "commission" ? "commission" : "hourly";
     u.rate = u.payType === "commission" ? 50 : 20;
   } else if (f === "name" || f === "roleTitle") {
     v = clean(v, 30); if (v) u[f] = v;
   }
-  saveState(); renderWizardStep();
+  saveState();
+  // Redraw only when needed. Redrawing on every change threw away the cursor, so Tab after the name sent the next keys to the wrong box.
+  const shown = f === "rate" ? u.rate : f === "clockedHrs" ? u.clockedHrs : f === "pin" ? u.pin : u[f];
+  if (f === "payType" || String(shown) !== String(v).trim()) renderWizardStep();
 }
 function wizAddStaff() {
-  let pin = 5555; while (state.users.some(x => x.pin === String(pin))) pin++;
-  state.users.push({ id: "staff-" + Date.now(), name: "New Staff", roleTitle: "Groomer", role: "employee", pin: String(pin), payType: "hourly", rate: 20, clockedHrs: 0, salesTotal: 0, tips: 0 });
+  let pin;
+  do { pin = String(1000 + Math.floor(Math.random() * 9000)); } while (state.users.some(x => x.pin === pin) || WEAK_PINS.includes(pin));
+  state.users.push({ id: "staff-" + Date.now(), name: "New Staff", roleTitle: "Groomer", role: "employee", pin, payType: "hourly", rate: 20, clockedHrs: 0, salesTotal: 0, tips: 0 });
   saveState(); renderWizardStep();
 }
 function wizRemoveStaff(id) {
-  if (state.users.filter(u => u.role === "employee").length <= 1) { showToast("Keep at least one staff member"); return; }
   state.users = state.users.filter(x => x.id !== id); saveState(); renderWizardStep();
 }
 function saveWiz1() {
@@ -704,6 +1343,10 @@ function addWizStation() {
   if (v) { state.stations.push(v); saveState(); renderWizardStep(); }
 }
 function finishWizard() {
+  const owner = state.users.find(u => u.role === "owner");
+  if (!owner || !owner.name.trim()) { wizStep = 3; renderWizardStep(); showToast("Enter your name as the owner"); return; }
+  if (!/^\d{4}$/.test(owner.pin)) { wizStep = 3; renderWizardStep(); showToast("Choose your own 4-digit owner PIN"); return; }
+  if (state.stations.length === 0) { wizStep = 2; renderWizardStep(); showToast("Add at least one table, tub or run"); return; }
   state.setupDone = true; saveState();
   document.getElementById("wizardScreen").classList.add("hidden");
   broadcastBrand();
@@ -743,25 +1386,25 @@ function toggleTheme() { state.settings.theme = state.settings.theme === "dark" 
 /* PIN GATE */
 function renderPinGate() {
   document.getElementById("gateShopName").textContent = state.settings.shopName;
-  document.getElementById("demoPinList").innerHTML = state.users.map(u => `
-    <div class="demo-row">
-      <div>
-        <strong>${esc(u.name)}</strong> <span style="color:var(--muted);">(${esc(u.roleTitle)})</span>
-        <div style="font-size:11px;color:var(--muted);">PIN: <strong>${esc(u.pin)}</strong> · ${u.role==='owner'?'Full Financials & Vault':'Check-In & Personal Pay Only'}</div>
-      </div>
-      <button class="btn btn-sm btn-primary" onclick="loginWithPin('${u.pin}')">Login</button>
-    </div>
-  `).join("");
   updatePinDots();
 }
+let pinFails = 0, pinLockUntil = 0;
 function updatePinDots() { document.querySelectorAll("#pinDots .pin-dot").forEach((d,i) => d.classList.toggle("filled", i < pinBuffer.length)); }
 function pinPress(d) { if (pinBuffer.length >= 4) return; pinBuffer += d; updatePinDots(); if (pinBuffer.length === 4) loginWithPin(pinBuffer); }
 function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
 function pinBack() { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
 function loginWithPin(pin) {
-  const user = state.users.find(u => u.pin === pin);
-  if (!user) { document.getElementById("pinError").textContent = "Invalid PIN. Try 0000 (Owner) or 1111 (Staff)."; pinBuffer=""; updatePinDots(); return; }
+  if (Date.now() < pinLockUntil) { document.getElementById("pinError").textContent = "Too many wrong PINs. Wait " + Math.ceil((pinLockUntil - Date.now()) / 1000) + "s."; pinBuffer = ""; updatePinDots(); return; }
+  const user = state.users.find(u => u.pin && u.pin === pin);
+  if (!user) {
+    pinFails++;
+    if (pinFails >= 5) { pinFails = 0; pinLockUntil = Date.now() + 30000; }
+    document.getElementById("pinError").textContent = pinLockUntil > Date.now() ? "Too many wrong PINs. Wait 30s." : "That PIN is not recognised.";
+    pinBuffer = ""; updatePinDots(); return;
+  }
+  pinFails = 0;
   currentUser = user; pinBuffer = ""; activeTab = "dashboard";
+  document.getElementById("pinError").textContent = "";
   document.getElementById("pinGate").classList.add("hidden");
   document.getElementById("appShell").classList.remove("hidden");
   addAudit(`${user.name} (${user.role.toUpperCase()}) unlocked Office Hub`);
@@ -809,6 +1452,7 @@ function renderApp() {
   if (!currentUser) return;
   const isOwner = currentUser.role === "owner";
   document.getElementById("hdrShopName").textContent = state.settings.shopName;
+  const hxSlot = document.getElementById("hexSyncSlot"); if (hxSlot) hxSlot.style.display = isOwner ? "" : "none";
   const rb = document.getElementById("hdrRoleBadge");
   rb.textContent = isOwner ? "OWNER" : "EMPLOYEE";
   rb.className = "badge " + (isOwner ? "badge-accent" : "badge-blue");
@@ -860,14 +1504,14 @@ function renderDashboard(isOwner) {
 
   const kpis = isOwner ? `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Today's Revenue</div><div class="kpi-val" style="color:var(--accent);">${fmtMoney(rev)}</div><div class="kpi-sub">${active.length} pets on floor</div></div>
+      <div class="kpi-card"><div class="kpi-label">Today's Revenue</div><div class="kpi-val" style="color:var(--accent-ink);">${fmtMoney(rev)}</div><div class="kpi-sub">${active.length} pets on floor</div></div>
       <div class="kpi-card"><div class="kpi-label">Gross Margin</div><div class="kpi-val" style="color:var(--green);">${margin}%</div><div class="kpi-sub">Tips Logged: ${fmtMoney(tips)}</div></div>
       <div class="kpi-card"><div class="kpi-label">Pending Add-Ons</div><div class="kpi-val" style="color:${pendingAdd?'var(--red)':'var(--green)'};">${pendingAdd}</div><div class="kpi-sub">Waiting on front desk</div></div>
       <div class="kpi-card"><div class="kpi-label">Ready for Pickup</div><div class="kpi-val" style="color:var(--blue);">${state.tickets.filter(t=>t.status==='Ready for Pickup').length}</div><div class="kpi-sub">Report cards ready</div></div>
     </div>
   ` : `
     <div class="kpi-grid">
-      <div class="kpi-card"><div class="kpi-label">Pets on Floor</div><div class="kpi-val" style="color:var(--accent);">${active.length}</div></div>
+      <div class="kpi-card"><div class="kpi-label">Pets on Floor</div><div class="kpi-val" style="color:var(--accent-ink);">${active.length}</div></div>
       <div class="kpi-card"><div class="kpi-label">Open Stations</div><div class="kpi-val" style="color:var(--green);">${Math.max(0, state.stations.length - new Set(active.map(t=>t.station)).size)} / ${state.stations.length}</div></div>
       <div class="kpi-card"><div class="kpi-label">Pending Add-Ons</div><div class="kpi-val" style="color:${pendingAdd?'var(--red)':'var(--green)'};">${pendingAdd}</div></div>
       <div class="kpi-card"><div class="kpi-label">My Assigned Pets</div><div class="kpi-val" style="color:var(--blue);">${myPets}</div></div>
@@ -879,10 +1523,11 @@ function renderDashboard(isOwner) {
     <div class="section-head">
       <div>
         <div class="section-title">Live Salon &amp; Daycare Floor</div>
-        <div class="section-sub">Multi-staff assignments synced live with PawFlow Staff App.</div>
+        <div class="section-sub">Pets on the floor and who is working on each one.</div>
       </div>
-      <input class="search-bar" placeholder="Search pet, family, breed, phone..." value="${searchQuery}" oninput="searchQuery=this.value;renderApp()">
+      <input class="search-bar" placeholder="Search pet, family, breed, phone..." value="${esc(searchQuery)}" oninput="searchQuery=this.value;renderApp()">
     </div>
+    ${state.tickets.length === 0 ? `<div class="card" style="color:var(--muted);">No pets on the floor yet. Tap <strong>+ Pet Check-In &amp; Assign</strong> to check in the first one.</div>` : ""}
     <div class="card-grid">
       ${filtered.map(t => {
         const c = calcTicketTotals(t);
@@ -890,8 +1535,8 @@ function renderDashboard(isOwner) {
         return `
           <div class="card">
             <div class="top-row">
-              <div><span class="ticket-id">${t.id}</span> <span class="badge ${stCls}">${t.status}</span></div>
-              <strong style="color:var(--accent);">${fmtMoney(c.total)}</strong>
+              <div><span class="ticket-id">${esc(t.id)}</span> <span class="badge ${stCls}">${esc(t.status)}</span></div>
+              <strong style="color:var(--accent-ink);">${fmtMoney(c.total)}</strong>
             </div>
             <div class="pet-title">${esc(t.petName)} <span style="font-weight:500;font-size:13px;color:var(--muted);">(${esc(t.breed)})</span></div>
             <div class="meta-line">${esc(t.owner)} · ${esc(t.station)} · Vaccines: <strong>${esc(t.vaccines)}</strong>${t.waiverSigned ? ` · Waiver ✓${t.waiverTime ? ' ' + esc(t.waiverTime) : ''}` : ''}</div>
@@ -907,7 +1552,7 @@ function renderDashboard(isOwner) {
               <button class="btn btn-secondary btn-sm" onclick="openEditTeamModal('${t.id}')">+ Edit Team</button>
               <button class="btn btn-secondary btn-sm" onclick="openReportCardModal('${t.id}')">Pup Report Card</button>
               <button class="btn btn-secondary btn-sm" onclick="openReceiptModal('${t.id}')">Receipt</button>
-              ${t.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="simStaffReady('${t.id}')">Sim Staff Ready</button>` : ""}
+              ${t.status === "In Progress" ? `<button class="btn btn-primary btn-sm" onclick="markReady('${t.id}')">Mark Ready for Pickup</button>` : ""}
               ${t.status === "Ready for Pickup" ? `<button class="btn btn-green btn-sm" onclick="openCheckoutModal('${t.id}')">Checkout &amp; Rebook ✓</button>` : ""}
             </div>
           </div>
@@ -973,8 +1618,9 @@ function renderFamilies() {
   return `
     <div class="section-head">
       <div><div class="section-title">Pets &amp; Families CRM</div><div class="section-sub">Vaccination status, allergy/behavior flags, coat notes, and rebooking reminders.</div></div>
-      <input class="search-bar" placeholder="Search pets or owners..." value="${searchQuery}" oninput="searchQuery=this.value;renderApp()">
+      <input class="search-bar" placeholder="Search pets or owners..." value="${esc(searchQuery)}" oninput="searchQuery=this.value;renderApp()">
     </div>
+    ${state.families.length === 0 ? `<div class="card" style="color:var(--muted);">No pets yet. Each pet is saved when you check them in with <strong>+ New Pet &amp; Family</strong>.</div>` : ""}
     <div class="card-grid">
       ${list.map(f => `
         <div class="card">
@@ -982,7 +1628,7 @@ function renderFamilies() {
             <div class="pet-title">${esc(f.petName)} <span style="font-size:13px;font-weight:500;color:var(--muted);">(${esc(f.breed)})</span></div>
             <span class="badge ${f.vaccines==='Verified'?'badge-green':'badge-red'}">Vaccines: ${esc(f.vaccines)}</span>
           </div>
-          <div class="meta-line">${esc(f.owner)} · ${esc(f.phone)} · Next Groom Due: <strong>${f.nextDue}</strong></div>
+          <div class="meta-line">${esc(f.owner)} · ${esc(f.phone)} · Next Groom Due: <strong>${esc(f.nextDue || "not set")}</strong></div>
           <div class="chip-row">${(f.flags||[]).map(fl => `<span class="badge ${flagClass(fl)}">⚠ ${esc(fl)}</span>`).join("")}</div>
           <div class="note-box">${esc(f.notes)}</div>
           <div class="card-actions">
@@ -1002,20 +1648,24 @@ function renderRetail(isOwner) {
   return `
     <div class="section-head">
       <div><div class="section-title">${isOwner ? "Retail & Grooming Supplies" : "Retail Price Catalog"}</div><div class="section-sub">${isOwner ? "Automatic low-stock alerts (< 5 units) with 1-tap restock list." : "Customer-facing retail pricing (wholesale costs hidden)."}</div></div>
-      ${isOwner && lowItems.length ? `<button class="btn btn-primary btn-sm" onclick="copyRestockList()">Copy Restock List (${lowItems.length})</button>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${isOwner ? `<button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Add Product</button>` : ""}
+        ${isOwner && lowItems.length ? `<button class="btn btn-secondary btn-sm" onclick="copyRestockList()">Copy Restock List (${lowItems.length})</button>` : ""}
+      </div>
     </div>
+    ${state.inventory.length === 0 ? `<div class="card" style="color:var(--muted);">No products yet.${isOwner ? " Use <strong>+ Add Product</strong> for the shampoos, treats and retail items you stock." : ""}</div>` : ""}
     <div class="table-wrap">
       <table>
-        <thead><tr><th>SKU</th><th>Product</th><th>Stock</th>${isOwner?"<th>Wholesale</th>":""}<th>Retail</th>${isOwner?"<th>Margin</th>":""}</tr></thead>
+        <thead><tr><th>SKU</th><th>Product</th><th>Stock</th>${isOwner?"<th>Wholesale</th>":""}<th>Retail</th>${isOwner?"<th>Margin</th><th></th>":""}</tr></thead>
         <tbody>
-          ${state.inventory.map(i => `
+          ${state.inventory.map((i, idx) => `
             <tr>
-              <td><strong>${i.sku}</strong></td>
+              <td><strong>${esc(i.sku)}</strong></td>
               <td>${esc(i.name)}</td>
               <td>${i.stock < 5 ? `<span class="badge badge-red">Low: ${i.stock}</span>` : i.stock}</td>
               ${isOwner ? `<td>${fmtMoney(i.shopCost)}</td>` : ""}
               <td><strong>${fmtMoney(i.retailPrice)}</strong></td>
-              ${isOwner ? `<td style="color:var(--green);font-weight:700;">+${fmtMoney(i.retailPrice - i.shopCost)}</td>` : ""}
+              ${isOwner ? `<td style="color:var(--green);font-weight:700;">+${fmtMoney(i.retailPrice - i.shopCost)}</td><td><button class="btn btn-secondary btn-sm" onclick="openProductModal(${idx})">Edit</button></td>` : ""}
             </tr>
           `).join("")}
         </tbody>
@@ -1030,8 +1680,9 @@ function renderPayroll(isOwner) {
   return `
     <div class="section-head">
       <div><div class="section-title">${isOwner ? "Team Commission, Hourly & Tips Payroll" : "My Pay & Tips"}</div><div class="section-sub">${isOwner ? "Supports both Hourly and Commission % groomers plus automatic tip splits." : "Your personal earnings & tips (other staff hidden)."}</div></div>
-      ${isOwner ? `<button class="btn btn-primary btn-sm" onclick="exportPayrollCsv()">Export Payroll CSV</button>` : ""}
+      ${isOwner ? `<div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="openWizard(3)">Edit Staff, PINs &amp; Pay</button><button class="btn btn-secondary btn-sm" onclick="exportPayrollCsv()">Export Payroll CSV</button></div>` : ""}
     </div>
+    ${isOwner && list.length === 0 ? `<div class="card" style="color:var(--muted);">No staff yet. Use <strong>Edit Staff, PINs &amp; Pay</strong> to add each groomer and daycare attendant with their own PIN.</div>` : ""}
     <div class="table-wrap">
       <table>
         <thead><tr><th>Staff Member</th><th>Model</th><th>Hours / Sales</th><th>Base Pay</th><th>Tips</th><th>Total Pay</th></tr></thead>
@@ -1060,24 +1711,15 @@ function renderPayroll(isOwner) {
 function renderBackup() {
   return `
     <div class="section-head">
-      <div><div class="section-title">Master PC Backup Vault (FRONT-DESK-PC)</div><div class="section-sub">All employee Android phones and tablets sync locally over shop Wi-Fi.</div></div>
+      <div><div class="section-title">Backup &amp; Activity Log</div><div class="section-sub">Everything is saved on this computer. Export a backup to a USB drive regularly, and restore it here if you ever replace the PC.</div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-primary btn-sm" onclick="openQrModal()">Show Wi-Fi Pairing QR</button>
-        <button class="btn btn-secondary btn-sm" onclick="exportJsonBackup()">Export JSON Snapshot</button>
+        <button class="btn btn-primary btn-sm" onclick="exportJsonBackup()">Export Backup (JSON)</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Restore from Backup<input type="file" accept="application/json,.json" class="hidden" onchange="importJsonBackup(event)"></label>
       </div>
     </div>
-    <div class="card-grid">
-      ${state.devices.map(d => `
-        <div class="card">
-          <div class="top-row"><div class="pet-title">${esc(d.name)}</div><span class="badge badge-green">${d.status}</span></div>
-          <div class="meta-line">Assigned: ${d.staff} · Last Backup: <strong>${d.lastSync}</strong></div>
-          <div style="font-size:12px;color:var(--muted);margin-top:6px;">${d.packets} incremental packets saved to <code>Documents/PawFlow/Backups/</code></div>
-        </div>
-      `).join("")}
-    </div>
     <div class="card">
-      <div style="font-weight:800;margin-bottom:8px;">Live Sync &amp; Security Audit Log</div>
-      ${state.auditLog.slice(0,10).map(a => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span style="color:var(--accent);font-weight:700;min-width:66px;">${esc(a.time)}</span><span>${esc(a.text)}</span></div>`).join("")}
+      <div style="font-weight:800;margin-bottom:8px;">Activity Log</div>
+      ${state.auditLog.length === 0 ? `<div style="font-size:12px;color:var(--muted);">Nothing logged yet.</div>` : state.auditLog.slice(0,15).map(a => `<div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:10px;"><span style="color:var(--accent-ink);font-weight:700;min-width:66px;">${esc(a.time)}</span><span>${esc(a.text)}</span></div>`).join("")}
     </div>
   `;
 }
@@ -1111,13 +1753,13 @@ function declineAddon(id) {
   saveState(); renderApp();
   showToast(`Declined "${a.item}"`, () => { a.status = "Pending"; saveState(); renderApp(); });
 }
-function simStaffReady(id) {
+function markReady(id) {
   const t = state.tickets.find(x => x.id === id); if (!t) return;
   const prev = t.status;
-  t.status = "Ready for Pickup"; t.checklistSummary = "8/8 Done"; t.photosCount = Math.max(t.photosCount, 4);
-  addAudit(`Simulated Staff Ready for ${t.petName} (${t.id})`);
+  t.status = "Ready for Pickup";
+  addAudit(`${currentUser.name} marked ${t.petName} (${t.id}) ready for pickup`);
   saveState(); renderApp();
-  showToast(`${t.petName} is Ready for Pickup!`, () => { t.status = prev; saveState(); renderApp(); });
+  showToast(`${t.petName} is ready for pickup`, () => { t.status = prev; saveState(); renderApp(); });
 }
 function copyText(txt, msg) { navigator.clipboard?.writeText(txt).catch(()=>{}); showToast(msg || "Copied!"); }
 function copyPickupSms(id) {
@@ -1133,62 +1775,73 @@ function copyReportText(id) {
   copyText(`\u{1F43E} ${t.petName} Report Card from ${state.settings.shopName}: Behavior: ${t.behaviorRating}. Service: ${t.service}. Notes: ${t.coatNotes}`, "Report Card text copied!");
 }
 function copyRestockList() {
-  const lines = state.inventory.filter(i => i.stock < 5).map(i => `- ${esc(i.name)} (${i.sku}) — Only ${i.stock} left`);
+  const lines = state.inventory.filter(i => i.stock < 5).map(i => `- ${i.name} (${i.sku}) — Only ${i.stock} left`);
   copyText("PawFlow Restock List:\n" + lines.join("\n"), "Restock list copied!");
 }
 function exportPayrollCsv() {
   const rows = [["Staff","Role","Pay Model","Rate","Hours","Sales","Tips","Total Pay"]];
   state.users.filter(u => u.role === "employee").forEach(u => {
     const base = u.payType === "commission" ? u.salesTotal*(u.rate/100) : u.clockedHrs*u.rate;
-    rows.push([u.name, u.roleTitle, u.payType, u.rate, u.clockedHrs, u.salesTotal, u.tips, (base+u.tips).toFixed(2)]);
+    rows.push([u.name, u.roleTitle, u.payType, u.rate, u.clockedHrs, Number(u.salesTotal).toFixed(2), Number(u.tips).toFixed(2), (base+u.tips).toFixed(2)]);
   });
-  downloadFile("pawflow-payroll.csv", rows.map(r=>r.join(",")).join("\n"), "text/csv");
+  const cell = (v) => { let s = String(v == null ? "" : v); if (/^[=+\-@]/.test(s) && isNaN(Number(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  downloadFile("pawflow-payroll.csv", rows.map(r=>r.map(cell).join(",")).join("\n"), "text/csv");
   showToast("Payroll CSV downloaded!");
 }
-function exportJsonBackup() { downloadFile("pawflow-office-backup.json", JSON.stringify(state, null, 2), "application/json"); showToast("Backup JSON exported!"); }
+function exportJsonBackup() { downloadFile("pawflow-office-backup.json", JSON.stringify(state, null, 2), "application/json"); showToast("Backup exported."); }
+function importJsonBackup(ev) {
+  const input = ev.target, file = input.files && input.files[0];
+  input.value = "";
+  if (!file) return;
+  if (file.size > 8 * 1024 * 1024) { showToast("That file is too large to be a PawFlow backup."); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(String(reader.result)); } catch (e) { showToast("Restore failed: not a valid JSON file."); return; }
+    const ok = data && typeof data === "object" && data.settings && typeof data.settings === "object" && Array.isArray(data.users) && Array.isArray(data.tickets) && Array.isArray(data.families);
+    if (!ok) { showToast("Restore failed: this is not a PawFlow backup."); return; }
+    let unsafe = false;
+    (function scan(v) {
+      if (unsafe) return;
+      if (typeof v === "string") { if (/[<>]/.test(v) && !/^data:image\//.test(v)) unsafe = true; }
+      else if (Array.isArray(v)) v.forEach(scan);
+      else if (v && typeof v === "object") Object.keys(v).forEach(k => { if (/[<>]/.test(k)) unsafe = true; else scan(v[k]); });
+    })(data);
+    if (unsafe) { showToast("Restore refused: the file contains unsupported characters."); return; }
+    if (!confirm("Restore this backup? It replaces everything currently in the Office Hub.")) return;
+    const fresh = createInitialState();
+    state = Object.assign(fresh, data, { settings: Object.assign(fresh.settings, data.settings) });
+    if (state.users.some(u => u.role === "owner" && u.pin)) state.setupDone = true;
+    saveState();
+    currentUser = null;
+    lockSession(false);
+    showToast("Backup restored. Unlock with your PIN.");
+  };
+  reader.onerror = () => showToast("Restore failed: could not read the file.");
+  reader.readAsText(file);
+}
 function downloadFile(name, content, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content], { type })); a.download = name; a.click(); }
 
 /* MODALS */
 function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.remove("hidden"); }
 function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
 
-function openQrModal() {
-  openModal(`
-    <div class="modal-head">
-      <div class="modal-title">Pair Employee Phone / Tablet</div>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div style="text-align:center;">
-      <svg width="164" height="164" viewBox="0 0 100 100" style="background:#fff;padding:10px;border-radius:12px;">
-        <rect x="6" y="6" width="26" height="26" fill="#0b0f14"/><rect x="11" y="11" width="16" height="16" fill="#fff"/><rect x="15" y="15" width="8" height="8" fill="#0b0f14"/>
-        <rect x="68" y="6" width="26" height="26" fill="#0b0f14"/><rect x="73" y="11" width="16" height="16" fill="#fff"/><rect x="77" y="15" width="8" height="8" fill="#0b0f14"/>
-        <rect x="6" y="68" width="26" height="26" fill="#0b0f14"/><rect x="11" y="73" width="16" height="16" fill="#fff"/><rect x="15" y="77" width="8" height="8" fill="#0b0f14"/>
-        <rect x="40" y="12" width="8" height="8" fill="#0b0f14"/><rect x="52" y="20" width="8" height="8" fill="#0b0f14"/><rect x="40" y="40" width="20" height="20" fill="${state.settings.accent}"/>
-        <rect x="68" y="46" width="10" height="10" fill="#0b0f14"/><rect x="42" y="70" width="12" height="12" fill="#0b0f14"/><rect x="72" y="72" width="16" height="16" fill="#0b0f14"/>
-      </svg>
-      <div style="font-size:18px;font-weight:900;margin-top:10px;letter-spacing:0.08em;color:var(--accent);">CODE: ${state.settings.pairCode}</div>
-      <div style="font-size:13px;font-weight:700;margin-top:4px;">${state.settings.localUrl}</div>
-      <button class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="copyText('${state.settings.localUrl}','Local Wi-Fi URL copied!')">Copy Local Wi-Fi Link</button>
-    </div>
-    <div class="note-box" style="margin-top:14px;font-size:12px;line-height:1.6;">
-      <strong>Android Phones &amp; Tablets (.apk):</strong> Open PawFlow Staff App → Tap <em>Pair</em> → Scan QR or enter code.<br>
-      <strong>Android only:</strong> PawFlow supports Windows and Android devices. Everything syncs locally over your salon Wi-Fi, with zero cloud fees.
-    </div>
-  `);
+function signOut() {
+  if (currentUser) addAudit(currentUser.name + " signed out");
+  lockSession(false);
 }
-
 function openSessionModal() {
-  const opts = [{l:"30s (Demo)",s:30},{l:"2m",s:120},{l:"5m",s:300},{l:"15m",s:900},{l:"Off",s:0}];
+  const opts = [{l:"30s",s:30},{l:"2m",s:120},{l:"5m",s:300},{l:"15m",s:900},{l:"Off",s:0}];
   openModal(`
     <div class="modal-head"><div class="modal-title">Session &amp; Lock Out</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
-    <div class="note-box"><strong>${currentUser.name}</strong> · ${currentUser.roleTitle} (${currentUser.role.toUpperCase()})</div>
+    <div class="note-box"><strong>${esc(currentUser.name)}</strong> · ${esc(currentUser.roleTitle)} (${currentUser.role.toUpperCase()})</div>
     <div class="field"><label>Auto-Lock Inactivity Timeout</label>
       <div class="seg-bar">${opts.map(o => `<button class="seg-btn ${state.settings.autoLockSec===o.s?'active':''}" onclick="state.settings.autoLockSec=${o.s};saveState();startIdleTimer();openSessionModal()">${o.l}</button>`).join("")}</div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
       <button class="btn btn-primary" onclick="lockSession(false)">Lock Screen Now</button>
       <button class="btn btn-secondary" onclick="lockSession(false)">Switch User / PIN</button>
-      <button class="btn btn-danger" onclick="addAudit('${currentUser.name} signed out');lockSession(false)">Sign Out &amp; End Session</button>
+      <button class="btn btn-danger" onclick="signOut()">Sign Out &amp; End Session</button>
     </div>
   `);
 }
@@ -1199,30 +1852,30 @@ function openCheckinModal(preFamId) {
     <div class="modal-head"><div class="modal-title">Pet Check-In &amp; Floor Dispatch</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
     <div class="field"><label>Pet / Family</label>
       <select id="ciFam" class="input" onchange="document.getElementById('ciNewWrap').classList.toggle('hidden',this.value!=='__new__')">
-        ${state.families.map(f => `<option value="${f.id}" ${f.id===preFamId?'selected':''}>${esc(f.petName)} (${esc(f.breed)}) — ${esc(f.owner)}</option>`).join("")}
-        <option value="__new__">+ New Pet &amp; Family</option>
+        ${state.families.map(f => `<option value="${esc(f.id)}" ${f.id===preFamId?'selected':''}>${esc(f.petName)} (${esc(f.breed)}) — ${esc(f.owner)}</option>`).join("")}
+        <option value="__new__" ${state.families.length === 0 ? 'selected' : ''}>+ New Pet &amp; Family</option>
       </select>
     </div>
-    <div id="ciNewWrap" class="hidden">
+    <div id="ciNewWrap" class="${state.families.length === 0 ? '' : 'hidden'}">
       <div class="row-2">
-        <div class="field"><label>Pet Name</label><input id="ciPet" class="input" placeholder="e.g. Daisy"></div>
-        <div class="field"><label>Breed &amp; Weight</label><input id="ciBreed" class="input" placeholder="Corgi (26 lbs)"></div>
+        <div class="field"><label>Pet Name</label><input id="ciPet" class="input" maxlength="40"></div>
+        <div class="field"><label>Breed &amp; Weight</label><input id="ciBreed" class="input" maxlength="50" placeholder="Breed and weight"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>Owner Name</label><input id="ciOwner" class="input" placeholder="Alex Morgan"></div>
-        <div class="field"><label>Phone</label><input id="ciPhone" class="input" placeholder="555-0190"></div>
+        <div class="field"><label>Owner Name</label><input id="ciOwner" class="input" maxlength="40"></div>
+        <div class="field"><label>Phone</label><input id="ciPhone" class="input" maxlength="20"></div>
       </div>
     </div>
     <div class="row-2">
-      <div class="field"><label>Service Package</label><input id="ciSvc" class="input" value="Full Groom & Spa"></div>
-      <div class="field"><label>Base Price (${state.settings.currency})</label><input id="ciPrice" class="input" type="number" value="85"></div>
+      <div class="field"><label>Service Package</label><input id="ciSvc" class="input" maxlength="60" placeholder="e.g. Full Groom"></div>
+      <div class="field"><label>Base Price (${state.settings.currency})</label><input id="ciPrice" class="input" type="number" min="0" step="0.5"></div>
     </div>
     <div class="row-2">
       <div class="field"><label>Station / Daycare Run</label><select id="ciStation" class="input">${state.stations.map(s=>`<option>${esc(s)}</option>`).join("")}</select></div>
-      <div class="field"><label>Vaccines Status</label><select id="ciVax" class="input"><option>Verified</option><option>Expiring Soon</option></select></div>
+      <div class="field"><label>Vaccines Status</label><select id="ciVax" class="input"><option>Verified</option><option>Expiring Soon</option><option>Not on file</option></select></div>
     </div>
-    <div class="field"><label>Daycare Feeding / Medication Timer (Optional)</label><input id="ciFeed" class="input" placeholder="e.g. 12:30 PM — 1 cup kibble + hip chew"></div>
-    <div class="field"><label>Coat / Grooming Notes</label><textarea id="ciNotes" class="input" rows="2" placeholder="Cut length, shampoo preference..."></textarea></div>
+    <div class="field"><label>Daycare Feeding / Medication Timer (Optional)</label><input id="ciFeed" class="input" maxlength="120"></div>
+    <div class="field"><label>Coat / Grooming Notes</label><textarea id="ciNotes" class="input" rows="2" maxlength="200"></textarea></div>
     <div class="field">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
         <input type="checkbox" id="ciWaiver"> <strong>Matting / Senior Pet Waiver Signed by Owner</strong>
@@ -1239,42 +1892,43 @@ function openCheckinModal(preFamId) {
 function submitCheckin() {
   let famId = document.getElementById("ciFam").value;
   let fam = state.families.find(f => f.id === famId);
+  const svc = clean(document.getElementById("ciSvc").value, 60);
+  const priceRaw = document.getElementById("ciPrice").value;
   if (!fam) {
+    const pet = clean(document.getElementById("ciPet").value, 40), owner = clean(document.getElementById("ciOwner").value, 40);
+    if (!pet || !owner) { showToast("Enter the pet's name and the owner's name."); return; }
     fam = {
-      id: "fam-" + Date.now(),
-      owner: clean(document.getElementById("ciOwner").value, 40) || "Walk-In Owner",
-      phone: clean(document.getElementById("ciPhone").value, 20) || "555-0100",
-      petName: clean(document.getElementById("ciPet").value, 40) || "Daisy",
-      breed: clean(document.getElementById("ciBreed").value, 50) || "Mixed Breed",
+      id: "fam-" + Date.now(), owner, phone: clean(document.getElementById("ciPhone").value, 20),
+      petName: pet, breed: clean(document.getElementById("ciBreed").value, 50),
       vaccines: document.getElementById("ciVax").value,
-      flags: [], notes: clean(document.getElementById("ciNotes").value, 200) || "Standard groom",
-      nextDue: "2027-03-01"
+      flags: [], notes: clean(document.getElementById("ciNotes").value, 200),
+      nextDue: ""
     };
-    state.families.unshift(fam);
   }
+  if (!svc || priceRaw === "" || !(Number(priceRaw) >= 0)) { showToast("Enter the service and its price."); return; }
+  if (!state.families.includes(fam)) state.families.unshift(fam);
   const chks = [...document.querySelectorAll(".ciStaff:checked")];
-  const chosen = chks.length ? chks : [{ value: "staff-1", dataset: { name: "Chloe R." } }];
-  const pct = Math.round(100 / chosen.length);
-  const team = chosen.map((c,i) => ({ staffId: c.value, name: c.dataset.name, sharePct: pct, lead: i===0 }));
+  const pct = chks.length ? Math.round(100 / chks.length) : 0;
+  const team = chks.map((c,i) => ({ staffId: c.value, name: c.dataset.name, sharePct: pct, lead: i===0 }));
   const waiver = document.getElementById("ciWaiver").checked;
   const ticket = {
     id: "PF-" + state.settings.nextTicketNum++,
     famId: fam.id, owner: fam.owner, phone: fam.phone, petName: fam.petName, breed: fam.breed,
-    service: clean(document.getElementById("ciSvc").value, 60) || "Full Groom",
-    basePrice: Number(document.getElementById("ciPrice").value) || 80,
+    service: svc,
+    basePrice: Number(priceRaw),
     station: document.getElementById("ciStation").value, status: "In Progress",
     vaccines: document.getElementById("ciVax").value,
     flags: [...(fam.flags || [])],
     waiverSigned: waiver, waiverTime: waiver ? nowStr() : "",
     feedingNote: clean(document.getElementById("ciFeed").value, 120),
-    coatNotes: clean(document.getElementById("ciNotes").value, 200) || fam.notes,
-    team, addons: [], tip: 0, checklistSummary: "0/8 Done", photosCount: 0, behaviorRating: "Good"
+    coatNotes: clean(document.getElementById("ciNotes").value, 200) || fam.notes || "",
+    team, addons: [], tip: 0, checklistSummary: "0/8 Done", photosCount: 0, behaviorRating: "Not rated yet"
   };
   state.tickets.unshift(ticket);
   addAudit(`${currentUser.name} checked in ${ticket.petName} (${ticket.id}) → ${ticket.station}`);
   broadcast("NEW_CHECKIN", ticket);
   saveState(); closeModal(); renderApp();
-  showToast(`Checked in ${ticket.petName} & synced to Staff App!`, () => {
+  showToast(`Checked in ${ticket.petName}`, () => {
     state.tickets = state.tickets.filter(x => x.id !== ticket.id); saveState(); renderApp();
   });
 }
@@ -1309,8 +1963,8 @@ function openEditFamilyModal(id) {
       <div class="field"><label>Breed</label><input id="efBreed" class="input" value="${esc(f.breed)}"></div>
     </div>
     <div class="row-2">
-      <div class="field"><label>Vaccines</label><select id="efVax" class="input"><option ${f.vaccines==='Verified'?'selected':''}>Verified</option><option ${f.vaccines==='Expiring Soon'?'selected':''}>Expiring Soon</option></select></div>
-      <div class="field"><label>Next Due Date</label><input id="efDue" class="input" value="${f.nextDue}"></div>
+      <div class="field"><label>Vaccines</label><select id="efVax" class="input"><option ${f.vaccines==='Verified'?'selected':''}>Verified</option><option ${f.vaccines==='Expiring Soon'?'selected':''}>Expiring Soon</option><option ${f.vaccines==='Not on file'?'selected':''}>Not on file</option></select></div>
+      <div class="field"><label>Next Due Date</label><input id="efDue" class="input" maxlength="12" placeholder="YYYY-MM-DD" value="${esc(f.nextDue || "")}"></div>
     </div>
     <div class="field"><label>Safety / Allergy Flags (comma separated)</label><input id="efFlags" class="input" value="${esc((f.flags||[]).join(', '))}"></div>
     <div class="field"><label>Coat &amp; Care Notes</label><textarea id="efNotes" class="input" rows="2">${esc(f.notes)}</textarea></div>
@@ -1322,7 +1976,7 @@ function saveFamily(id) {
   f.petName = clean(document.getElementById("efPet").value, 40) || f.petName;
   f.breed = clean(document.getElementById("efBreed").value, 50) || f.breed;
   f.vaccines = document.getElementById("efVax").value;
-  f.nextDue = clean(document.getElementById("efDue").value, 12) || f.nextDue;
+  f.nextDue = clean(document.getElementById("efDue").value, 12);
   f.flags = document.getElementById("efFlags").value.split(",").map(s=>clean(s, 30)).filter(Boolean).slice(0, 8);
   f.notes = clean(document.getElementById("efNotes").value, 300);
   saveState(); closeModal(); renderApp(); showToast(`Updated ${f.petName}'s profile!`);
@@ -1337,7 +1991,7 @@ function openCheckoutModal(id) {
       Service &amp; Add-Ons: <strong>${fmtMoney(c.subtotal)}</strong> · ${state.settings.taxLabel}: <strong>${fmtMoney(c.tax)}</strong><br>
       Team Split: ${(t.team||[]).map(m => `${esc(m.name)} (${m.sharePct}%)`).join(" + ")}
     </div>
-    <div class="field"><label>Add Tip (${state.settings.currency}) — Splits automatically across assigned staff</label><input id="coTip" class="input" type="number" value="${t.tip || 15}"></div>
+    <div class="field"><label>Add Tip (${state.settings.currency}) — Splits automatically across assigned staff</label><input id="coTip" class="input" type="number" value="${t.tip || 0}"></div>
     <div class="field"><label>1-Tap Rebooking Cycle (Auto-updates CRM &amp; copies a confirmation text for you to send)</label>
       <div class="seg-bar">
         <button class="seg-btn active" id="rb6" onclick="setRebook(6)">+6 Weeks</button>
@@ -1452,7 +2106,7 @@ function openSettingsModal() {
       <button class="btn btn-primary" onclick="saveSettings()">Save Settings</button>
       <button class="btn btn-secondary" onclick="closeModal();openWizard(3)">Edit Staff, PINs &amp; Pay Models</button>
       <button class="btn btn-secondary" onclick="closeModal();openWizard(1)">Re-run First-Launch Setup Wizard</button>
-      <button class="btn btn-danger" onclick="if(confirm('Reset all PawFlow demo data?')){localStorage.removeItem(STORAGE_KEY);state=createInitialState();currentUser=null;saveState();applyTheme();broadcastBrand();closeModal();openWizard(0);}">Reset Demo Data</button>
+      <button class="btn btn-danger" onclick="eraseAllData()">Erase All Data</button>
     </div>
   `);
 }
@@ -1460,14 +2114,107 @@ function saveSettings() {
   state.settings.shopName = clean(document.getElementById("stName").value, 40) || "Cedar Creek Paws";
   const rk = document.getElementById("stReg").value; const r = REGIONS[rk] || REGIONS.CA;
   state.settings.region = rk; state.settings.currency = r.currency; state.settings.taxLabel = r.taxLabel; state.settings.taxRate = r.taxRate;
-  state.settings.nextTicketNum = Number(document.getElementById("stNum").value) || 2045;
+  state.settings.nextTicketNum = Math.round(Number(document.getElementById("stNum").value)) || state.settings.nextTicketNum;
   saveState(); closeModal(); renderApp(); broadcastBrand(); showToast("Salon settings saved!");
+}
+function eraseAllData() {
+  if (!confirm("Erase ALL salon data on this computer (staff, pets, tickets, products, settings)?\n\nExport a backup first if you may need it. This cannot be undone.")) return;
+  if (!confirm("Last check: erase everything and start the setup over?")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = createInitialState();
+  clearInterval(idleInterval);
+  currentUser = null;
+  closeModal();
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("pinGate").classList.add("hidden");
+  applyTheme(); applyAccent(state.settings.accent);
+  openWizard(0);
+}
+function openProductModal(idx) {
+  const p = idx === undefined ? null : state.inventory[idx];
+  openModal(`
+    <div class="modal-head"><div class="modal-title">${p ? "Edit Product" : "Add Product"}</div><button class="icon-btn" onclick="closeModal()">✕</button></div>
+    <div class="row-2">
+      <div class="field"><label>SKU</label><input id="pdSku" class="input" maxlength="24" value="${p ? esc(p.sku) : ""}"></div>
+      <div class="field"><label>Product name</label><input id="pdName" class="input" maxlength="60" value="${p ? esc(p.name) : ""}"></div>
+    </div>
+    <div class="row-2">
+      <div class="field"><label>In stock</label><input id="pdStock" class="input" type="number" min="0" step="1" value="${p ? Number(p.stock) || 0 : 0}"></div>
+      <div class="field"><label>Wholesale cost (${esc(state.settings.currency)})</label><input id="pdCost" class="input" type="number" min="0" step="0.01" value="${p ? Number(p.shopCost) || 0 : ""}"></div>
+    </div>
+    <div class="field"><label>Retail price (${esc(state.settings.currency)})</label><input id="pdRetail" class="input" type="number" min="0" step="0.01" value="${p ? Number(p.retailPrice) || 0 : ""}"></div>
+    <div id="pdErr" style="color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="saveProduct(${p ? idx : -1})">Save</button>
+      ${p ? `<button class="btn btn-danger" onclick="deleteProduct(${idx})">Delete</button>` : ""}
+    </div>
+  `);
+}
+function saveProduct(idx) {
+  const v = (id) => document.getElementById(id).value;
+  const err = (m) => { document.getElementById("pdErr").textContent = m; };
+  const sku = clean(v("pdSku"), 24), name = clean(v("pdName"), 60);
+  if (!sku || !name) return err("Enter a SKU and a product name.");
+  if (state.inventory.some((x, i) => x.sku.toLowerCase() === sku.toLowerCase() && i !== idx)) return err("That SKU is already listed.");
+  const num = (id) => Math.max(0, Number(v(id)) || 0);
+  const rec = { sku, name, stock: Math.round(num("pdStock")), shopCost: num("pdCost"), retailPrice: num("pdRetail") };
+  if (idx >= 0) state.inventory[idx] = rec; else state.inventory.push(rec);
+  saveState(); closeModal(); renderApp();
+}
+function deleteProduct(idx) {
+  const p = state.inventory[idx];
+  if (!p || !confirm("Delete " + p.name + "?")) return;
+  state.inventory.splice(idx, 1);
+  saveState(); closeModal(); renderApp();
 }
 
 applyTheme();
-broadcastBrand();
 if (!state.setupDone) openWizard(0);
 else { document.getElementById("pinGate").classList.remove("hidden"); renderPinGate(); }
+try {
+  HexSync.init({ app: "pf-office", role: "office", source: "office", onMessage: handleStaffMessage,
+    onReady: function (r) { if (r && r.first && state.setupDone) broadcastBrand(); } });
+} catch (e) {}
+</script>
+<script>
+/* HEX QOL: use the keyboard on a PC. Digits, Backspace and Esc work on the PIN pad; Enter finishes the first-time setup form. */
+document.addEventListener("keydown", function (e) {
+  try {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (e.key === "Enter" && tag === "INPUT") {
+      var h = t.closest && t.closest("#setupGate,#techSetup,#staffSetup");
+      if (h) {
+        e.preventDefault();
+        if (h.id === "setupGate" && typeof submitSetup === "function") submitSetup();
+        else if (h.id === "techSetup" && typeof submitTechSetup === "function") submitTechSetup();
+        else if (h.id === "staffSetup" && typeof submitStaffSetup === "function") submitStaffSetup();
+      }
+      return;
+    }
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    var dots = document.getElementById("pinDots");
+    if (!dots || !dots.getClientRects().length) return;
+    var area = document.getElementById("pinArea");
+    if (area && !area.getClientRects().length) return;
+    if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
+    else if (e.key === "Backspace") { pinBack(); e.preventDefault(); }
+    else if (e.key === "Escape" || e.key === "Delete") { pinClear(); e.preventDefault(); }
+  } catch (_) {}
+});
+</script>
+<script id="demo-chips">
+(function(){
+  var pad=document.querySelector(".pin-key"); if(!pad) return;
+  var host=pad.parentElement; var box=document.createElement("div"); box.className="demo-pins";
+  var rows=(typeof state!=="undefined"&&state.users||[]).filter(function(u){return u.pin!=="4444"});
+  var h='<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick demo logins</div>';
+  rows.forEach(function(u){ var role=u.roleTitle||u.role||""; h+='<div class="demo-pin-row"><div><strong>'+esc(u.name)+'</strong> <span style="color:var(--muted)">('+esc(role)+')</span><div style="font-size:11px;color:var(--muted)">PIN: <strong>'+u.pin+'</strong></div></div><button class="demo-pin-btn" data-pin="'+u.pin+'">Login</button></div>'; });
+  h+='<div style="text-align:center"><button class="demo-reset" id="demoReset">Reset demo data</button></div>';
+  setInterval(function(){ document.querySelectorAll("div").forEach(function(d){ var f=d.firstElementChild; if(f&&/^(Office link|Front desk link)$/.test((f.textContent||"").trim())&&d.children.length<=3) d.style.display="none"; }); },800);
+  box.innerHTML=h; host.insertAdjacentElement("afterend",box);
+  box.addEventListener("click",function(e){ var b=e.target.closest(".demo-pin-btn"); if(b) loginWithPin(b.getAttribute("data-pin")); if(e.target.id==="demoReset"){ try{localStorage.removeItem("pawflow_office_hub_v200")}catch(_){} location.reload(); } });
+})();
 </script>
 </body>
 </html>
