@@ -1,11 +1,11 @@
 {
-  "version": "1.9.1",
-  "notes": "One Scouts tab: pay and sales plus app access",
-  "pub_date": "2026-12-20T01:10:46.390Z",
+  "version": "1.11.0",
+  "notes": "Warranty and care dates, Delivered on field",
+  "pub_date": "2026-12-20T23:29:58.873Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRG1DTXFZUG9KWkpNY3VJWTJYY0FFUy9vbWhGSndJT2VXclN6UzhReEZHM1NXWlQvWUxqRHJwd1M5b2gyMGJ2Q3d4N0JkYkhxaG9mQlVXOVBoTjAwRVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NzI5MDQ1CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuOS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjoxLjkuMQpzQnNBZHBYR1llQWtXUm9xcWVsY0RZSTAxNEhGQy9mK0pLakpaV1h1aitLU0xkSE1YSmpVT3cyd0dweXovTmsrU21ZYUw5WTBtekRVd3kyblBDK3lEZz09Cg==",
-      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.9.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTbEYxKzR2SXVnRGtoNUtPMnRBWEMzbkg2cStKeVhQT1drM25aTm1nTi9uY0luK3YybEc2bEw1RmRnSTlocG5ScERxZm5IeURESXgxZGRGWEFiclBYWDJ6aXVBQzdoTGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3ODA5MzM4CWZpbGU6U3R1ZGlvIENvbW1hbmQgQ2VudGVyXzEuMTEuMF94NjQtc2V0dXAuZXhlCXZlcnNpb246MS4xMS4wCkpOMGtVQVRMWWpONDh5NTkzSWhzb3B4b01DYnFjTktNYzgzTVJNcmFsUmJKcVNKbEpmbnM3Y28rcXdXd0l2d0pPZUpvVDg5aHdQVXM5WWJFUGRpOENRPT0K",
+      "url": "https://hexdigitallabs.com/updates/studio-command-center/Studio-Command-Center_1.11.0_x64-setup.exe"
     }
   }
 }
