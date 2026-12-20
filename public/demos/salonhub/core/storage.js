@@ -1,6 +1,6 @@
-// SalonHub — Local-First Storage, Persistent Theme Store, Demo Seeder & JSON Backup
+// SalonHub — Local-First Storage, Persistent Theme Store, Fresh-Start State & JSON Backup
 window.SHStorage = (function () {
-  var KEY = "salonhub_state_v1";
+  var KEY = "salonhub_demo_v2";
 
   function getThemeKey() {
     return (window.BRAND_CONFIG && window.BRAND_CONFIG.themeStorageKey) || "salonhub_theme_v1";
@@ -19,17 +19,18 @@ window.SHStorage = (function () {
     try { localStorage.setItem(getThemeKey(), themeKey); } catch (e) {}
   }
 
-  function buildDemoState(customSalon) {
+  // PUBLIC DEMO: opens as an already set up salon with sample data. Real client builds start empty.
+  function buildStartState(customSalon) {
     var cfg = window.BRAND_CONFIG;
     var persistedTheme = (customSalon && customSalon.theme) || loadSavedTheme();
     return {
-      setupComplete: !!customSalon,
+      setupComplete: true,
       settings: {
         salonName: (customSalon && customSalon.salonName) || cfg.appName,
         taxRate: (customSalon && customSalon.taxRate !== undefined) ? Number(customSalon.taxRate) : cfg.defaultTaxRate,
         currency: (customSalon && customSalon.currency) || cfg.defaultCurrency,
         theme: persistedTheme,
-        ownerPin: (customSalon && customSalon.ownerPin) || cfg.defaultOwnerPin,
+        ownerPin: (customSalon && customSalon.ownerPin) || "1234",
         receiptFooter: "Thank you for visiting! Ask us about booking your next visit."
       },
       services: [
@@ -114,7 +115,8 @@ window.SHStorage = (function () {
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (!parsed.chairs) parsed.chairs = buildDemoState(null).chairs;
+        if (!parsed.chairs) parsed.chairs = buildStartState(null).chairs;
+        ["services", "modifiers", "staff", "clients", "queue", "stock", "transactions"].forEach(function (k) { if (!Array.isArray(parsed[k])) parsed[k] = []; });
         if (parsed.settings) {
           parsed.settings.theme = parsed.settings.theme || savedTheme;
           saveTheme(parsed.settings.theme);
@@ -122,7 +124,7 @@ window.SHStorage = (function () {
         return parsed;
       }
     } catch (e) {}
-    var fresh = buildDemoState(null);
+    var fresh = buildStartState(null);
     fresh.settings.theme = savedTheme;
     return fresh;
   }
@@ -131,7 +133,8 @@ window.SHStorage = (function () {
     if (state && state.settings && state.settings.theme) {
       saveTheme(state.settings.theme);
     }
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { try { window.SHApp.toast("This device is out of storage space. Export a backup now."); } catch (_) {} }
   }
 
   function exportJson(state) {
@@ -192,7 +195,7 @@ window.SHStorage = (function () {
   }
 
   return {
-    load: load, save: save, loadSavedTheme: loadSavedTheme, saveTheme: saveTheme, buildDemoState: buildDemoState, exportJson: exportJson,
+    load: load, save: save, loadSavedTheme: loadSavedTheme, saveTheme: saveTheme, buildStartState: buildStartState, exportJson: exportJson,
     canEncrypt: canEncrypt, encryptState: encryptState, decryptState: decryptState, downloadText: downloadText
   };
 })();

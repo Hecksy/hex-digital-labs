@@ -19,13 +19,14 @@ window.SHSettings = (function () {
     });
   }
 
-  function resetDemoData() {
+  function eraseAllData() {
     window.SHAuth.requireOwnerPin(function () {
-      if (!confirm("Reset all data back to the clean SalonHub Demo dataset? (Your selected theme will be preserved.)")) return;
-      var currentSettings = window.SHApp.state.settings;
-      window.SHApp.setState(window.SHStorage.buildDemoState(currentSettings));
+      if (!confirm("Erase ALL salon data on this device (clients, staff, sales, stock, settings)? Export a backup first if you may need it. This cannot be undone.")) return;
+      var theme = window.SHApp.state.settings.theme;
+      window.SHApp.setState(window.SHStorage.buildStartState(null));
+      window.SHApp.state.settings.theme = theme;
       window.SHApp.saveAndRender();
-      window.SHApp.toast("Demo dataset restored!");
+      window.SHAuth.openSetupWizard();
     });
   }
 
@@ -81,7 +82,9 @@ window.SHSettings = (function () {
 
   function applyRestoredState(parsed, note) {
     if (!parsed || !parsed.settings || !parsed.services || !parsed.staff || !parsed.stock) throw new Error("Invalid");
-    if (!parsed.chairs) parsed.chairs = window.SHStorage.buildDemoState(null).chairs;
+    if (!parsed.chairs) parsed.chairs = window.SHStorage.buildStartState(null).chairs;
+    ["modifiers", "clients", "queue", "transactions"].forEach(function (k) { if (!Array.isArray(parsed[k])) parsed[k] = []; });
+    if (parsed.settings.ownerPin) parsed.setupComplete = true;
     window.SHApp.setState(parsed);
     if (parsed.settings.theme) window.SHStorage.saveTheme(parsed.settings.theme);
     window.SHApp.saveAndRender();
@@ -139,7 +142,7 @@ window.SHSettings = (function () {
   }
 
   return {
-    render: render, changeTheme: changeTheme, editServicePrice: editServicePrice, resetDemoData: resetDemoData,
+    render: render, changeTheme: changeTheme, editServicePrice: editServicePrice, eraseAllData: eraseAllData,
     importBackup: importBackup, exportBackup: exportBackup, submitPassphrase: submitPassphrase, cancelPassphrase: cancelPassphrase
   };
 })();

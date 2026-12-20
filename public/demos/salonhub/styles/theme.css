@@ -32,6 +32,13 @@ html, body {
 }
 
 button, input, select, textarea { font-family: inherit; color: inherit; }
+input, select, textarea { min-width: 0; }
+select option { background: var(--surface); color: var(--text); }
+.nav-btn, .top-pill, .cat-tab, .tile-name { user-select: none; }
+:root { color-scheme: light; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); background-clip: content-box; border: 2px solid transparent; }
 
 button {
   cursor: pointer;
@@ -106,6 +113,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 :root[data-theme="obsidian"] {
+  color-scheme: dark;
   --bg: #161414; --surface: #221F1F; --surface-alt: #2B2727; --text: #F5EFEA;
   --muted: #B3A8A2; --primary: #D49A89; --accent: #D49A89; --accent-text: #161414;
   --border: #3A3434; --danger: #E06363; --success: #59A878; --warning: #E0A44B;

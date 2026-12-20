@@ -276,7 +276,7 @@ window.SHPos = (function () {
     }
     document.getElementById("pos-service-grid").innerHTML = tiles;
 
-    document.getElementById("pos-modifier-strip").innerHTML = '<span style="font-size:12px;font-weight:700;color:var(--muted);">Quick Add:</span>' +
+    document.getElementById("pos-modifier-strip").innerHTML = (st.modifiers.length ? '<span style="font-size:12px;font-weight:700;color:var(--muted);">Quick Add:</span>' : "") +
       st.modifiers.map(function (m) {
         return '<button class="mod-btn" onclick="SHPos.addModifier(\'' + m.id + '\')">' + esc(m.name) + ' ' + fmt(m.price) + '</button>';
       }).join("");

@@ -18,8 +18,8 @@
 <body>
   <div class="app-shell">
     <header class="top-bar">
-      <div class="brand-cluster">
-        <div class="brand-mark">SH</div>
+      <div class="brand-cluster" id="brand-cluster">
+        <div class="brand-mark" id="brand-mark">SH</div>
         <div>
           <div class="brand-title" id="brand-salon-name">SalonHub</div>
           <div class="brand-sub" id="brand-build-tag">v1.0.0</div>
@@ -27,24 +27,24 @@
       </div>
 
       <div class="top-search-wrap">
-        <input id="top-client-search" type="search" placeholder="Search client name or phone (formulas & history)..." oninput="SHApp.handleQuickSearch(this.value)" />
+        <input id="top-client-search" type="search" placeholder="Search clients by name or phone" oninput="SHApp.handleQuickSearch(this.value)" />
         <div id="top-search-dropdown" class="search-dropdown"></div>
       </div>
 
       <div class="top-actions">
-        <button class="top-pill" onclick="SHAuth.openStaffClock()">⏱ Staff Clock <span class="badge badge-success" id="top-staff-count">0 In</span></button>
-        <button class="top-pill" id="top-low-stock-pill" onclick="SHStock.openRestockList()">📦 Low Stock <span class="badge" id="top-low-stock-count">0</span></button>
-        <button class="top-pill" onclick="SHApp.switchView('settings')">⚙ Settings</button>
+        <button class="top-pill" onclick="SHAuth.openStaffClock()"><span>Staff Clock</span> <span class="badge badge-success" id="top-staff-count">0 In</span></button>
+        <button class="top-pill" id="top-low-stock-pill" onclick="SHStock.openRestockList()"><span>Low Stock</span> <span class="badge" id="top-low-stock-count">0</span></button>
+        <button class="top-pill" onclick="SHApp.switchView('settings')"><span>Settings</span></button>
       </div>
     </header>
 
     <div class="app-body">
       <nav class="nav-rail">
-        <button class="nav-btn active" data-view="pos" onclick="SHApp.switchView('pos')"><span class="nav-icon">💳</span>Checkout</button>
-        <button class="nav-btn" data-view="queue" onclick="SHApp.switchView('queue')"><span class="nav-icon">💈</span>Floor</button>
-        <button class="nav-btn" data-view="clients" onclick="SHApp.switchView('clients')"><span class="nav-icon">📒</span>Clients</button>
-        <button class="nav-btn" data-view="staff" onclick="SHApp.switchView('staff')"><span class="nav-icon">✂</span>Staff</button>
-        <button class="nav-btn" data-view="stock" onclick="SHApp.switchView('stock')"><span class="nav-icon">🧴</span>Stock</button>
+        <button class="nav-btn active" data-view="pos" onclick="SHApp.switchView('pos')"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span>Checkout</button>
+        <button class="nav-btn" data-view="queue" onclick="SHApp.switchView('queue')"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 11V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v4"/><path d="M4 13a2 2 0 0 1 4 0v3h8v-3a2 2 0 0 1 4 0v5H4z"/><path d="M7 18v2M17 18v2"/></svg></span>Floor</button>
+        <button class="nav-btn" data-view="clients" onclick="SHApp.switchView('clients')"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>Clients</button>
+        <button class="nav-btn" data-view="staff" onclick="SHApp.switchView('staff')"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5L20 20M8.5 15.5L20 4"/></svg></span>Staff</button>
+        <button class="nav-btn" data-view="stock" onclick="SHApp.switchView('stock')"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>Stock</button>
       </nav>
 
       <main class="main-stage">
@@ -167,20 +167,30 @@
             <button class="btn-ghost" style="padding:9px 14px;" onclick="SHAuth.openSetupWizardGated()">Re-run Setup Wizard (PIN)</button>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div class="settings-pair">
             <div class="card">
               <h3 style="margin-bottom:10px;">Visual Theme (Auto-Saved)</h3>
               <div id="settings-themes" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
             </div>
             <div class="card">
-              <h3 style="margin-bottom:10px;">Backup &amp; Demo Mode</h3>
+              <h3 style="margin-bottom:10px;">Backup &amp; Data</h3>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <button class="btn-dark" style="padding:10px 14px;" onclick="SHSettings.exportBackup()">Export Encrypted Backup (PIN)</button>
                 <label class="btn-ghost" style="padding:10px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;">
                   Restore Backup (PIN) <input id="restore-file" type="file" accept=".json" style="display:none;" onchange="SHSettings.importBackup(this)" />
                 </label>
-                <button class="btn-danger" style="padding:10px 14px;" onclick="SHSettings.resetDemoData()">Reset Demo Data</button>
+                <button class="btn-danger" style="padding:10px 14px;" onclick="SHSettings.eraseAllData()">Erase All Data (PIN)</button>
               </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:16px;">
+            <h3 style="margin-bottom:10px;">Salon Logo</h3>
+            <div class="logo-row">
+              <div class="logo-preview" id="set-logo-preview">No logo</div>
+              <label class="btn-dark" style="padding:10px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;">Choose image <input id="set-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" onchange="SHLogo.pick(this,'set')" /></label>
+              <button class="btn-ghost" id="set-logo-remove" style="padding:10px 14px;display:none;" onclick="SHLogo.clear('set')">Remove</button>
+              <span style="font-size:12px;color:var(--muted);">PNG or JPG, at least 500 px wide, under 2 MB. Shown top left and on the first screen.</span>
             </div>
           </div>
 
@@ -201,7 +211,7 @@
   <!-- Modal: 4-Step First-Launch Setup Wizard -->
   <div id="modal-setup" class="modal-backdrop">
     <div class="modal-box">
-      <h2>SalonHub First-Launch Setup</h2>
+      <div class="wiz-head"><div id="wiz-logo-slot"></div><div><h2 id="wiz-title">Welcome! Let's set up your salon</h2><p>About 3 minutes. You can change everything later in Settings.</p></div></div>
       <div class="wiz-steps">
         <div id="wiz-pill-1" class="wiz-step-pill active">1. Basics</div>
         <div id="wiz-pill-2" class="wiz-step-pill">2. Services</div>
@@ -212,6 +222,15 @@
       <!-- Step 1 -->
       <div id="wiz-step-1" style="display:flex;flex-direction:column;gap:12px;">
         <label style="font-size:12px;font-weight:700;">Salon Name<input id="wiz-salon-name" style="width:100%;margin-top:4px;" /></label>
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:4px;">Salon Logo (optional)</div>
+          <div class="logo-row">
+            <div class="logo-preview" id="wiz-logo-preview">No logo</div>
+            <label class="btn-ghost" style="padding:10px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;">Choose image <input id="wiz-logo-file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none;" onchange="SHLogo.pick(this,'wiz')" /></label>
+            <button class="btn-ghost" id="wiz-logo-remove" style="padding:10px 14px;display:none;" onclick="SHLogo.clear('wiz')">Remove</button>
+          </div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px;">PNG or JPG, at least 500 px wide, under 2 MB. A transparent PNG looks best.</div>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <label style="font-size:12px;font-weight:700;">Tax Rate (%)<input id="wiz-tax-rate" type="number" inputmode="decimal" step="0.1" style="width:100%;margin-top:4px;" /></label>
           <label style="font-size:12px;font-weight:700;">Currency<input id="wiz-currency" style="width:100%;margin-top:4px;" /></label>
@@ -224,10 +243,10 @@
               <option value="sage">Sage &amp; Ivory</option>
             </select>
           </label>
-          <label style="font-size:12px;font-weight:700;">Owner 4-Digit PIN<input id="wiz-owner-pin" type="password" inputmode="numeric" maxlength="4" style="width:100%;margin-top:4px;" /></label>
+          <label style="font-size:12px;font-weight:700;">Owner 4-Digit PIN<input id="wiz-owner-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" style="width:100%;margin-top:4px;" /></label>
         </div>
         <div style="display:flex;gap:8px;margin-top:6px;">
-          <button class="btn-ghost" style="flex:1;padding:12px;" onclick="SHAuth.submitSetupWizard()">⚡ Quick Demo Launch</button>
+          <button class="btn-ghost" style="flex:1;padding:12px;" onclick="SHAuth.submitSetupWizard()">Finish now (add the rest later)</button>
           <button class="btn-primary" style="flex:1;padding:12px;" onclick="SHAuth.wizNext()">Next: Services →</button>
         </div>
       </div>
@@ -241,6 +260,13 @@
           <button class="btn-dark" style="padding:0 12px;" onclick="SHAuth.wizAddService()">+ Add</button>
         </div>
         <div id="wiz-services-list" class="wiz-list"></div>
+        <div style="font-size:12px;font-weight:700;margin-top:4px;">Quick-add extras (for example Long Hair add-on)</div>
+        <div style="display:grid;grid-template-columns:2fr 1fr auto;gap:6px;">
+          <input id="wiz-mod-name" placeholder="Extra name" />
+          <input id="wiz-mod-price" type="number" inputmode="decimal" placeholder="$" />
+          <button class="btn-dark" style="padding:0 12px;" onclick="SHAuth.wizAddModifier()">+ Add</button>
+        </div>
+        <div id="wiz-mods-list" class="wiz-list" style="max-height:90px;"></div>
         <div style="display:flex;gap:8px;">
           <button class="btn-ghost" style="flex:1;" onclick="SHAuth.wizPrev()">← Back</button>
           <button class="btn-primary" style="flex:1;" onclick="SHAuth.wizNext()">Next: Retail →</button>
@@ -268,9 +294,13 @@
         <div style="display:grid;grid-template-columns:1.5fr 1fr 0.8fr 1fr auto;gap:6px;">
           <input id="wiz-st-name" placeholder="Name" />
           <input id="wiz-st-role" placeholder="Role" />
-          <input id="wiz-st-pin" inputmode="numeric" maxlength="4" placeholder="PIN" />
-          <select id="wiz-st-model"><option value="commission">Commission</option><option value="hourly">Hourly</option><option value="chair_rent">Chair Rent</option></select>
+          <input id="wiz-st-pin" inputmode="numeric" maxlength="4" placeholder="PIN (blank = auto)" />
+          <select id="wiz-st-model" onchange="SHAuth.wizModelChanged()"><option value="commission">Commission</option><option value="hourly">Hourly</option><option value="chair_rent">Chair Rent</option></select>
           <button class="btn-dark" style="padding:0 10px;" onclick="SHAuth.wizAddStaff()">+</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <input id="wiz-st-rate" type="number" inputmode="decimal" placeholder="Service %" />
+          <input id="wiz-st-retail" type="number" inputmode="decimal" placeholder="Retail %" />
         </div>
         <div id="wiz-staff-list" class="wiz-list" style="max-height:110px;"></div>
 
@@ -366,6 +396,7 @@
 
   <script src="brand-config.js"></script>
   <script src="core/storage.js"></script>
+  <script src="core/logo.js"></script>
   <script src="core/auth.js"></script>
   <script src="modules/pos.js"></script>
   <script src="modules/queue.js"></script>
@@ -374,5 +405,33 @@
   <script src="modules/stock.js"></script>
   <script src="modules/settings.js"></script>
   <script src="core/app.js"></script>
+<script>
+/* HEX QOL: use the keyboard on a PC. Digits, Backspace and Esc work on the PIN pad; Enter adds the row you are typing in the setup wizard. */
+document.addEventListener("keydown", function (e) {
+  try {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target, tag = t && t.tagName;
+    var pin = document.getElementById("modal-pin");
+    if (pin && pin.classList.contains("open") && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+      if (/^[0-9]$/.test(e.key)) { SHAuth.pressPin(e.key); e.preventDefault(); }
+      else if (e.key === "Backspace") { SHAuth.pressPin("B"); e.preventDefault(); }
+      else if (e.key === "Escape" || e.key === "Delete") { SHAuth.pressPin("C"); e.preventDefault(); }
+      return;
+    }
+    if (e.key !== "Enter" || tag !== "INPUT" || !t.closest || !t.closest("#modal-setup")) return;
+    var rows = [["wiz-svc-", "wizAddService", "wiz-svc-name"], ["wiz-mod-", "wizAddModifier", "wiz-mod-name"], ["wiz-ret-", "wizAddRetail", "wiz-ret-name"],
+                ["wiz-st-", "wizAddStaff", "wiz-st-name"], ["wiz-ch-", "wizAddChair", "wiz-ch-name"]];
+    for (var i = 0; i < rows.length; i++) {
+      if (String(t.id).indexOf(rows[i][0]) === 0) {
+        var btn = document.querySelector("#modal-setup button[onclick*='" + rows[i][1] + "']");
+        if (btn) { e.preventDefault(); btn.click(); var f = document.getElementById(rows[i][2]); if (f) f.focus(); }
+        return;
+      }
+    }
+  } catch (_) {}
+});
+</script>
+<div id="demoBar" style="position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;background:rgba(20,20,24,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font:600 12px system-ui,Arial,sans-serif;display:flex;gap:10px;align-items:center;max-width:94vw;flex-wrap:wrap;justify-content:center">Demo: Owner PIN <b>1234</b> &middot; Staff PINs <b>1111</b>, <b>2222</b>, <b>3333</b> <button id="demoReset" style="background:none;border:0;color:#cbd5e1;text-decoration:underline;font:inherit;cursor:pointer">Reset demo</button> <button id="demoHide" aria-label="Hide demo tips" style="background:none;border:0;color:#cbd5e1;font:700 15px system-ui;cursor:pointer;padding:0 2px">&times;</button></div>
+<script>document.getElementById("demoReset").onclick=function(){try{localStorage.removeItem("salonhub_demo_v2")}catch(e){}location.reload();};document.getElementById("demoHide").onclick=function(){document.getElementById("demoBar").style.display="none"};</script>
 </body>
 </html>

@@ -4,16 +4,16 @@ window.BRAND_CONFIG = {
   appName: "SalonHub",
   tagline: "Front-Desk Salon Command Center",
   packageId: "com.hexdigitallabs.salonhub",
-  version: "v1.0.1",
-  buildNumber: 4,
+  version: "v1.1.0",
+  buildNumber: 5,
   APP_IS_TEST_BUILD: false,
   buildStage: "Release",
   payAutoLockSeconds: 30,
+  logoData: "",   // the client's logo (set by the HEX Client Builder); empty = the standard SH badge
   themeStorageKey: "salonhub_theme_v1",
   defaultCurrency: "$",
   defaultTaxRate: 15,
   defaultTheme: "champagne",
-  defaultOwnerPin: "1234",
   themes: {
     champagne: {
       name: "Warm Champagne & Espresso",
@@ -69,10 +69,20 @@ window.BRAND_CONFIG = {
     staff: true,
     stock: true,
     thermalReceipt80mm: true,
-    letterReceiptPdf: true,
-    demoSeeder: true
+    letterReceiptPdf: true
   },
   whatsNew: [
+    {
+      version: "v1.1.0 (Build 5)",
+      date: "2026-12-19",
+      notes: [
+        "Starts clean: no sample clients, staff, prices or PINs. The first-launch setup asks for your salon name, your Owner PIN, services, retail, staff pay plans and chairs.",
+        "Owner PIN is chosen by you (easy PINs like 1234 are refused). Too many wrong PIN tries locks the keypad for 30 seconds.",
+        "Staff pay plans (commission %, hourly rate or chair rent) are now entered in setup instead of filled in for you.",
+        "Quick-add extras (such as long-hair add-ons) are set up by you.",
+        "Erase All Data replaces the old reset option."
+      ]
+    },
     {
       version: "v1.0.1 (Build 4)",
       date: "2026-12-19",
@@ -88,9 +98,9 @@ window.BRAND_CONFIG = {
       version: "v1.0.0 Release (Build 3)",
       date: "2026-12-19",
       notes: [
-        "Persistent Theme Engine: selected theme saves to dedicated localStorage key + app state, applies instantly on boot with zero flash, previews live in Setup Wizard, and persists across Demo Data resets.",
+        "Persistent Theme Engine: selected theme saves to dedicated localStorage key + app state, applies instantly on boot with zero flash, previews live in Setup Wizard, and persists across data erases.",
         "Live Chair & Station Board on the Floor tab: add/name chairs, tag Rented chairs, seat waiting clients into Open stations, and auto-free chairs on Ready to Pay.",
-        "4-Step First-Launch Setup Wizard: configure Salon Basics, Services & Prices, Retail Items, and Staff & Chairs — or tap Quick Demo Launch.",
+        "4-Step First-Launch Setup Wizard: configure Salon Basics, Services & Prices, Retail Items, and Staff & Chairs.",
         "Employee Pay Privacy: roster hides rates/models/PINs; Staff PIN reveals own pay only, Owner PIN unlocks full payroll, with 30-second inactivity auto-lock.",
         "1-Tap POS, 80mm Thermal & Letter/PDF receipts, Color Formula Book, Dual-Mode Stock Tracker with 5-second Undo toasts."
       ]

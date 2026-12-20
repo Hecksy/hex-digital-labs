@@ -1,6 +1,6 @@
 // SalonHub — Client Profiles, Pinned Color Formula Book & Alert Banners
 window.SHClients = (function () {
-  var selectedId = "cl-1";
+  var selectedId = "";
   function esc(v) { return window.SHApp.esc(v); }
 
   function select(id) {
@@ -11,7 +11,7 @@ window.SHClients = (function () {
   function addClient() {
     var name = prompt("Client Full Name:");
     if (!name || !name.trim()) return;
-    var phone = prompt("Phone Number:", "555-555-");
+    var phone = prompt("Phone Number (optional):", "");
     var alerts = prompt("Allergy / Scalp / Chair Preference Alert (optional):", "");
     var st = window.SHApp.state;
     var cl = {
@@ -73,7 +73,8 @@ window.SHClients = (function () {
   function render() {
     var st = window.SHApp.state;
     var listEl = document.getElementById("clients-list");
-    listEl.innerHTML = st.clients.map(function (c) {
+    listEl.parentNode.classList.toggle('is-empty', st.clients.length === 0);
+    listEl.innerHTML = st.clients.length === 0 ? '' : st.clients.map(function (c) {
       return '<div class="client-row ' + (selectedId === c.id ? "active" : "") + '" onclick="SHClients.select(\'' + c.id + '\')">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + esc(c.name) + '</strong>' +
         (c.formulas.length ? '<span class="badge badge-accent">' + c.formulas.length + ' Formula</span>' : '') + '</div>' +
@@ -84,7 +85,7 @@ window.SHClients = (function () {
     var cl = st.clients.find(function (c) { return c.id === selectedId; }) || st.clients[0];
     var detailEl = document.getElementById("client-detail");
     if (!cl) {
-      detailEl.innerHTML = '<div style="color:var(--muted);">No clients yet.</div>';
+      detailEl.innerHTML = '<div class="empty-state"><strong>No clients yet</strong><span>Add a client to keep their phone number, alerts and colour formulas in one place.</span><button class="btn-primary" style="padding:10px 18px;" onclick="SHClients.addClient()">+ New Client</button></div>';
       return;
     }
     var cur = st.settings.currency || "$";

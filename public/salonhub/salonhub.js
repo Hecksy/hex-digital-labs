@@ -3,7 +3,7 @@
   "use strict";
 
   // Storage keys used by the demo app (see /demos/salonhub/index.html).
-  var DEMO_KEYS = ["salonhub_state_v1", "salonhub_theme_v1"];
+  var DEMO_KEYS = ["salonhub_demo_v2", "salonhub_state_v1", "salonhub_theme_v1"];
 
   var stage = document.getElementById("wf-stage");
   var hint = document.getElementById("wf-hint");

@@ -92,7 +92,8 @@ window.SHApp = (function () {
 
   function renderTopBar() {
     var cfg = window.BRAND_CONFIG;
-    document.getElementById("brand-salon-name").textContent = state.settings.salonName;
+    document.getElementById("brand-salon-name").textContent = state.settings.salonName || (cfg.appName || "SalonHub");
+    if (window.SHLogo) window.SHLogo.renderBrand();
     document.getElementById("brand-build-tag").textContent = cfg.version + (cfg.APP_IS_TEST_BUILD ? " " + cfg.buildStage : "");
     var clockedInCount = state.staff.filter(function (m) { return m.clockedIn; }).length;
     document.getElementById("top-staff-count").textContent = clockedInCount + " In";
@@ -113,7 +114,7 @@ window.SHApp = (function () {
     window.SHSettings.render();
   }
 
-  // Swap in a whole new state (backup restore, demo reset) so the app's own
+  // Swap in a whole new state (backup restore, erase all) so the app's own
   // copy and the public SHApp.state always point at the same object.
   function setState(next) {
     state = next;

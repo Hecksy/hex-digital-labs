@@ -111,6 +111,7 @@ p { margin: 0; }
 
 /* Pause Banner */
 .pause-banner { background: rgba(251, 191, 36, 0.08); border: 1px solid var(--warning); border-radius: var(--radius-card); padding: 20px 24px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 6px; }
+.pause-banner[hidden] { display: none; } /* the display:flex above would otherwise override the hidden attribute */
 .pause-banner .card-tag { color: var(--warning); }
 .pause-banner p { color: var(--muted); }
 
