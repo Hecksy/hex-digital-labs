@@ -12,5 +12,11 @@
   "addonQuickbooks": 200,
   "careStandard": 40,
   "carePro": 75,
-  "bookingUrl": ""
+  "bookingUrl": "",
+  "deals": {
+    "solo": true,
+    "wrenchflow": true,
+    "pawflow": true,
+    "salonhub": true
+  }
 }

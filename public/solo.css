@@ -6,6 +6,7 @@
 .solo-stage[data-view="laptop"] .solo-frame { border: 1px solid var(--border-strong); border-radius: var(--radius-card); }
 .solo-stage .wf-frame { height: clamp(600px, 78vh, 800px); }
 .solo-hint { min-height: 0; }
+.solo-tabs .wf-tab[aria-pressed="true"] { color: var(--primary-fg); background: var(--primary); border-color: var(--primary); }
 .solo-tour { margin-top: 20px; }
 .solo-tour .wf-steps { max-width: 82ch; }
 /* A small screen only fits the phone view */

@@ -35,6 +35,16 @@ const DEFAULT_CONFIG = {
 
 let siteConfig = Object.assign({}, DEFAULT_CONFIG);
 
+// Ready-made apps in the quote form. "deal" matches the switches in /deals.js. Keep prices the same as each app's own page.
+const READY = {
+  "WrenchFlow Shop Suite": { price: "$1,800–$2,200", low: 1800, high: 2200, deal: "wrenchflow", dealPrice: "$1,300–$1,600", spots: "first 2–3 shops", care: "$65–$95 a month" },
+  "PawFlow Salon Suite": { price: "$1,300–$1,600", low: 1300, high: 1600, deal: "pawflow", dealPrice: "$1,000–$1,250", spots: "first 2–3 salons", care: "$65–$95 a month" },
+  "SalonHub Salon Suite": { price: "$1,200–$1,500", low: 1200, high: 1500, deal: "salonhub", dealPrice: "$950–$1,200", spots: "first 2–3 salons", care: "$65–$95 a month" },
+  "WrenchFlow SOLO": { price: "$499", low: 499, high: 499, both: 599, solo: true, deal: "solo", dealPrice: "$349", spots: "first 3–5 buyers", care: "$99 a year" },
+  "PawFlow SOLO": { price: "$499", low: 499, high: 499, both: 599, solo: true, deal: "solo", dealPrice: "$349", spots: "first 3–5 buyers", care: "$99 a year" }
+};
+const dealOn = (k) => !window.HEX_DEALS || window.HEX_DEALS[k] !== false;
+
 // ============================================================
 // 0. Mobile Navigation Toggle
 // ============================================================
@@ -78,10 +88,12 @@ function applySiteConfig(cfg) {
   const proCare = Number(siteConfig.carePro) || 75;
 
   const starterStr = `$${sMin}–$${sMax} CAD`;
-  const heroRange = document.getElementById("hero-starter-range");
+  const whichStarter = document.getElementById("price-which-starter");
+  const whichScratch = document.getElementById("price-which-scratch");
   const cardStarter = document.getElementById("price-card-starter");
   const cardCare = document.getElementById("price-card-care");
-  if (heroRange) heroRange.textContent = starterStr;
+  if (whichStarter) whichStarter.textContent = `$${sMin}–$${sMax}`;
+  if (whichScratch) whichScratch.textContent = `$${cMin}–$${cMax}`;
   if (cardStarter) cardStarter.textContent = starterStr;
   if (cardCare) cardCare.textContent = `$${stdCare}–$${proCare} / mo`;
 
@@ -89,20 +101,15 @@ function applySiteConfig(cfg) {
   const liLabels = document.getElementById("price-li-labels");
   const liSync = document.getElementById("price-li-sync");
   const liWin = document.getElementById("price-li-win");
-  if (liCloud) liCloud.textContent = `Cloud backup & Excel (.xlsx) export (+$${siteConfig.addonCloud})`;
-  if (liLabels) liLabels.textContent = `4x6 thermal shipping & barcode labels (+$${siteConfig.addonLabels})`;
-  if (liSync) liSync.textContent = `Shopify, QuickBooks, or webhook sync (+$${siteConfig.addonShopify})`;
-  if (liWin) liWin.textContent = `Windows desktop packaging (.exe) (+$${siteConfig.addonWin})`;
+  if (liCloud) liCloud.textContent = `Cloud backup and Excel export (+$${siteConfig.addonCloud})`;
+  if (liLabels) liLabels.textContent = `Shipping and barcode labels (+$${siteConfig.addonLabels})`;
+  if (liSync) liSync.textContent = `Shopify or QuickBooks sync (+$${siteConfig.addonShopify})`;
+  if (liWin) liWin.textContent = `Windows version (+$${siteConfig.addonWin})`;
 
-  // Update Quote Builder options & labels
+  // Quote form: prices in the "made for you" options
   Array.from(baseSelect.options).forEach((opt) => {
-    if (opt.dataset.tier === "starter") {
-      const starterLabels = { "BayScan WMS": "Simple warehouse & inventory app", "PawFlow Studio": "Simple grooming appointment log", "CounterLedger": "Simple counter sales & ledger" };
-      const starterName = opt.value.replace("Starter App: ", "");
-      opt.textContent = `Starter build: ${starterLabels[starterName] || starterName} ($${sMin}–$${sMax} CAD)`;
-    } else if (opt.dataset.tier === "scratch") {
-      opt.textContent = `Build a Custom App from Scratch ($${cMin}–$${cMax} CAD)`;
-    }
+    if (opt.dataset.tier === "starter") opt.textContent = `${opt.value} ($${sMin}–$${sMax})`;
+    else if (opt.dataset.tier === "scratch") opt.textContent = `${opt.value} ($${cMin}–$${cMax})`;
   });
 
   const lblWin = document.getElementById("lbl-addon-win");
@@ -110,16 +117,16 @@ function applySiteConfig(cfg) {
   const lblLabels = document.getElementById("lbl-addon-labels");
   const lblShopify = document.getElementById("lbl-addon-shopify");
   const lblQb = document.getElementById("lbl-addon-quickbooks");
-  if (lblWin) lblWin.textContent = `Windows (.exe) +$${siteConfig.addonWin}`;
-  if (lblCloud) lblCloud.textContent = `Cloud Backup & Excel Export (+$${siteConfig.addonCloud})`;
-  if (lblLabels) lblLabels.textContent = `4x6 Thermal Labels (+$${siteConfig.addonLabels})`;
-  if (lblShopify) lblShopify.textContent = `Shopify / Store Sync (+$${siteConfig.addonShopify})`;
-  if (lblQb) lblQb.textContent = `QuickBooks / Webhooks (+$${siteConfig.addonQuickbooks})`;
+  if (lblWin) lblWin.textContent = `Windows (+$${siteConfig.addonWin})`;
+  if (lblCloud) lblCloud.textContent = `Cloud backup and Excel export (+$${siteConfig.addonCloud})`;
+  if (lblLabels) lblLabels.textContent = `Shipping and barcode labels (+$${siteConfig.addonLabels})`;
+  if (lblShopify) lblShopify.textContent = `Shopify or store sync (+$${siteConfig.addonShopify})`;
+  if (lblQb) lblQb.textContent = `QuickBooks sync (+$${siteConfig.addonQuickbooks})`;
 
   const optStd = document.getElementById("opt-care-std");
   const optPro = document.getElementById("opt-care-pro");
-  if (optStd) optStd.textContent = `Standard Care — updates & priority fixes ($${stdCare}/mo)`;
-  if (optPro) optPro.textContent = `Pro Care — backup checks, monitoring & monthly tweaks ($${proCare}/mo)`;
+  if (optStd) optStd.textContent = `Standard: updates and priority fixes ($${stdCare} a month)`;
+  if (optPro) optPro.textContent = `Pro: adds backup checks and small monthly changes ($${proCare} a month)`;
 
   // Pause intake state
   const pauseBanner = document.getElementById("pause-banner");
@@ -129,10 +136,12 @@ function applySiteConfig(cfg) {
   if (pauseMsg && siteConfig.pauseMessage) pauseMsg.textContent = siteConfig.pauseMessage;
   if (submitBtn) {
     submitBtn.disabled = isPaused;
-    submitBtn.textContent = isPaused ? "Quote Intake Paused" : "Send Quote Request";
+    submitBtn.textContent = isPaused ? "Paused" : "Send";
   }
 
-  // Booking links
+  // Booking links: a calendar if one is set up, otherwise the quote form
+  const bookHow = document.getElementById("book-how");
+  if (bookHow) bookHow.textContent = siteConfig.bookingUrl ? "Pick a time that works for you on our calendar." : "This takes you to the form. Tell us a few times that work and we'll confirm one.";
   document.querySelectorAll(".booking-link").forEach((link) => {
     if (siteConfig.bookingUrl) {
       link.href = siteConfig.bookingUrl;
@@ -194,23 +203,29 @@ const saasTotalEl = document.getElementById("calc-saas-total");
 const hexTotalEl = document.getElementById("calc-hex-total");
 const savingsEl = document.getElementById("calc-savings");
 
+const calcAppEl = document.getElementById("calc-app");
 function updateSaasCalc() {
-  if (!seatsEl || !feeEl) return;
+  if (!seatsEl || !feeEl || !calcAppEl) return;
+  const app = calcAppEl.options[calcAppEl.selectedIndex];
+  const solo = !!app.dataset.solo;
+  if (solo) seatsEl.value = 1;
+  seatsEl.disabled = solo;
   const seats = Number(seatsEl.value);
   const fee = Number(feeEl.value);
   const saas3yr = seats * fee * 36;
-  const hexBuild = Math.round(((Number(siteConfig.starterMin) || 350) + (Number(siteConfig.starterMax) || 500)) / 2);
-  const saved = Math.max(0, saas3yr - hexBuild);
-  seatsValEl.textContent = seats + (seats === 1 ? " user" : " users");
+  const once = app.value === "starter" ? Math.round(((Number(siteConfig.starterMin) || 350) + (Number(siteConfig.starterMax) || 500)) / 2) : Number(app.value);
+  const saved = Math.max(0, saas3yr - once);
+  seatsValEl.textContent = seats + (seats === 1 ? " person" : " people");
   feeValEl.textContent = "$" + fee + " CAD";
   saasTotalEl.textContent = "$" + saas3yr.toLocaleString("en-CA");
-  if (hexTotalEl) hexTotalEl.textContent = "$" + hexBuild.toLocaleString("en-CA");
-  savingsEl.textContent = "$" + saved.toLocaleString("en-CA") + " CAD";
+  hexTotalEl.textContent = "$" + once.toLocaleString("en-CA");
+  savingsEl.textContent = saved ? "$" + saved.toLocaleString("en-CA") + " CAD" : "Nothing yet";
 }
 
 if (seatsEl && feeEl) {
   seatsEl.addEventListener("input", updateSaasCalc);
   feeEl.addEventListener("input", updateSaasCalc);
+  if (calcAppEl) calcAppEl.addEventListener("change", updateSaasCalc);
 }
 
 // Booking fallback click handler
@@ -218,9 +233,9 @@ document.querySelectorAll(".booking-link").forEach((link) => {
   link.addEventListener("click", () => {
     if (siteConfig.bookingUrl) return;
     const notes = document.getElementById("q-notes");
-    const session = link.dataset.session || "Discovery Call";
+    const session = link.dataset.session || "15-minute call";
     if (notes && !notes.value.trim()) {
-      notes.value = `Interested in booking a ${session}. Preferred days/times: `;
+      notes.value = `I'd like to book a free ${session}. Days and times that work for me: `;
       saveDraft();
     }
   });
@@ -238,51 +253,55 @@ function getAddonCost(key) {
   return 0;
 }
 
+const picked = (name) => Array.from(form.querySelectorAll('input[name="' + name + '"]:checked'));
+const dollars = (n) => "$" + Math.round(n).toLocaleString("en-CA");
+const range = (a, b) => (a === b ? dollars(a) : dollars(a) + "–" + dollars(b));
+
 function computeQuote() {
-  const baseOpt = baseSelect.options[baseSelect.selectedIndex];
-  let minTotal = baseOpt.dataset.tier === "scratch" ? Number(siteConfig.scratchMin) : Number(siteConfig.starterMin);
-  let maxTotal = baseOpt.dataset.tier === "scratch" ? Number(siteConfig.scratchMax) : Number(siteConfig.starterMax);
-
-  const platforms = Array.from(form.querySelectorAll('input[name="platform"]:checked'));
-  const addons = Array.from(form.querySelectorAll('input[name="addon"]:checked'));
-
-  const items = [baseOpt.value];
-  platforms.forEach((el) => {
-    const cost = getAddonCost(el.dataset.costKey);
-    minTotal += cost;
-    maxTotal += cost;
-    items.push("Platform: " + el.value);
-  });
-  addons.forEach((el) => {
-    const cost = getAddonCost(el.dataset.costKey);
-    minTotal += cost;
-    maxTotal += cost;
-    items.push("Add-on: " + el.value);
+  const opt = baseSelect.options[baseSelect.selectedIndex] || baseSelect.options[0];
+  const tier = opt.dataset.tier, app = READY[opt.value], custom = tier === "starter" || tier === "scratch";
+  form.querySelectorAll("[data-for]").forEach((el) => {
+    const k = el.dataset.for;
+    el.hidden = !(k === "custom" ? custom : k === "ready" ? !!app : !!(app && app.solo));
   });
 
-  const careOpt = careSelect.options[careSelect.selectedIndex];
-  const careKey = careOpt.dataset.careKey;
-  const careMo = careKey === "standard" ? Number(siteConfig.careStandard) : careKey === "pro" ? Number(siteConfig.carePro) : 0;
+  const items = [], out = { platforms: [], addons: [], carePlan: "None", estimateRange: "To be discussed" };
+  let price = "Let's talk", deposit = "Pick something on the form to see its price.", care = "None", deal = "";
 
-  estBuildEl.textContent = `$${minTotal.toLocaleString("en-CA")}–$${maxTotal.toLocaleString("en-CA")} CAD`;
-  estDepositEl.textContent = `50% deposit to start: $${Math.round(minTotal / 2).toLocaleString("en-CA")}–$${Math.round(maxTotal / 2).toLocaleString("en-CA")} CAD`;
-  estCareEl.textContent = careMo > 0 ? `$${careMo} / mo` : "$0 / mo";
+  if (app) {
+    const device = app.solo ? (picked("device")[0] || {}).value : "", both = device === "Android and Windows";
+    const low = both ? app.both : app.low, high = both ? app.both : app.high;
+    items.push(opt.value);
+    if (device) { items.push(both ? "Phone and laptop" : device); out.platforms.push(device); }
+    price = range(low, high) + " CAD";
+    deposit = "50% deposit to start: " + range(low / 2, high / 2) + " CAD";
+    if (dealOn(app.deal)) deal = both ? "The founding price is for one device. Ask us about two." : `Founding deal: ${app.dealPrice} for the ${app.spots}. We'll tell you if a spot is open.`;
+    document.getElementById("ready-care-price").textContent = app.care;
+    if (picked("readyCare").length) { care = app.care; out.carePlan = "Wants to hear about it (" + app.care + ")"; }
+    out.estimateRange = price + (deal && !both ? ` (founding deal ${app.dealPrice})` : "");
+  } else if (custom) {
+    let low = Number(tier === "scratch" ? siteConfig.scratchMin : siteConfig.starterMin), high = Number(tier === "scratch" ? siteConfig.scratchMax : siteConfig.starterMax);
+    items.push(opt.value);
+    picked("platform").forEach((el) => { const c = getAddonCost(el.dataset.costKey); low += c; high += c; items.push("Runs on: " + el.value); out.platforms.push(el.value); });
+    picked("addon").forEach((el) => { const c = getAddonCost(el.dataset.costKey); low += c; high += c; items.push(el.value); out.addons.push(el.value); });
+    price = range(low, high) + " CAD";
+    deposit = "50% deposit to start: " + range(low / 2, high / 2) + " CAD";
+    const c = careSelect.options[careSelect.selectedIndex] || careSelect.options[0], mo = c.dataset.careKey === "standard" ? Number(siteConfig.careStandard) : c.dataset.careKey === "pro" ? Number(siteConfig.carePro) : 0;
+    if (mo > 0) { care = `$${mo} a month`; out.carePlan = `${c.value} ($${mo}/mo)`; }
+    out.estimateRange = price;
+  } else items.push("Not sure yet. We'll help you pick.");
 
+  estBuildEl.textContent = price;
+  estDepositEl.textContent = deposit;
+  estCareEl.textContent = care;
+  const dealEl = document.getElementById("est-deal");
+  dealEl.textContent = deal;
+  dealEl.hidden = !deal;
   estItemsEl.innerHTML = "";
-  items.forEach((txt) => {
-    const li = document.createElement("li");
-    li.textContent = txt;
-    estItemsEl.appendChild(li);
-  });
-
-  return {
-    estimateRange: estBuildEl.textContent,
-    carePlan: careMo > 0 ? `${careOpt.value} ($${careMo}/mo)` : "None ($0/mo)",
-    items,
-    platforms: platforms.map((p) => p.value),
-    addons: addons.map((a) => a.value)
-  };
+  items.forEach((txt) => { const li = document.createElement("li"); li.textContent = txt; estItemsEl.appendChild(li); });
+  return out;
 }
+document.addEventListener("hexdeals", computeQuote);
 
 function saveDraft() {
   const draft = {
@@ -293,8 +312,10 @@ function saveDraft() {
     startingPoint: baseSelect.value,
     carePlan: careSelect.value,
     notes: form.elements.notes.value,
-    platforms: Array.from(form.querySelectorAll('input[name="platform"]:checked')).map((el) => el.value),
-    addons: Array.from(form.querySelectorAll('input[name="addon"]:checked')).map((el) => el.value)
+    platforms: picked("platform").map((el) => el.value),
+    addons: picked("addon").map((el) => el.value),
+    device: (picked("device")[0] || {}).value,
+    readyCare: picked("readyCare").length > 0
   };
   try { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); } catch (e) {}
 }
@@ -308,10 +329,13 @@ function loadDraft() {
     if (d.business) form.elements.business.value = d.business;
     if (d.email) form.elements.email.value = d.email;
     if (d.phone) form.elements.phone.value = d.phone;
-    if (d.startingPoint) baseSelect.value = d.startingPoint;
-    if (d.carePlan) careSelect.value = d.carePlan;
+    const has = (sel, v) => Array.from(sel.options).some((o) => o.value === v); // an old draft can name something we no longer list
+    if (has(baseSelect, d.startingPoint)) baseSelect.value = d.startingPoint;
+    if (has(careSelect, d.carePlan)) careSelect.value = d.carePlan;
+    form.querySelectorAll('input[name="device"]').forEach((el) => { if (el.value === d.device) el.checked = true; });
+    if (d.readyCare) form.querySelector('input[name="readyCare"]').checked = true;
     if (d.notes) form.elements.notes.value = d.notes;
-    if (Array.isArray(d.platforms)) {
+    if (Array.isArray(d.platforms) && d.platforms.length) {
       form.querySelectorAll('input[name="platform"]').forEach((el) => {
         el.checked = d.platforms.includes(el.value);
       });
@@ -324,23 +348,6 @@ function loadDraft() {
   } catch (e) {}
 }
 
-document.querySelectorAll("[data-prefill-app]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const appName = btn.dataset.prefillApp;
-    const targetVal = "Starter App: " + appName;
-    if (Array.from(baseSelect.options).some((o) => o.value === targetVal)) {
-      baseSelect.value = targetVal;
-    }
-    if (appName === "CounterLedger") {
-      const cloudBox = form.querySelector('input[data-cost-key="cloud"]');
-      if (cloudBox) cloudBox.checked = true;
-    }
-    computeQuote();
-    saveDraft();
-    document.getElementById("quote").scrollIntoView({ behavior: "smooth" });
-  });
-});
-
 form.addEventListener("input", () => { computeQuote(); saveDraft(); });
 form.addEventListener("change", () => { computeQuote(); saveDraft(); });
 
@@ -348,17 +355,17 @@ document.getElementById("quote-print-btn").addEventListener("click", () => { win
 document.getElementById("quote-clear-btn").addEventListener("click", () => {
   form.reset();
   try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-  statusEl.textContent = "Draft cleared.";
+  statusEl.textContent = "Cleared.";
   statusEl.className = "help-text";
   computeQuote();
 });
 
 function buildMailto(payload) {
-  const subject = encodeURIComponent(`Project Quote Request — ${payload.business}`);
+  const subject = encodeURIComponent(`Quote request: ${payload.business}`);
   const body = encodeURIComponent(
     `Name: ${payload.name}\nBusiness: ${payload.business}\nEmail: ${payload.email}\nPhone: ${payload.phone || "N/A"}\n\n` +
-    `Starting Point: ${payload.startingPoint}\nPlatforms: ${payload.platforms}\nAdd-Ons: ${payload.addons}\n` +
-    `Care Plan: ${payload.carePlan}\nBallpark Estimate: ${payload.estimateRange}\n\nWorkflow & Goals:\n${payload.notes}`
+    `Looking for: ${payload.startingPoint}\nRuns on: ${payload.platforms}\nAdd-ons: ${payload.addons}\n` +
+    `Care Plan: ${payload.carePlan}\nEstimate: ${payload.estimateRange}\n\nAbout the business:\n${payload.notes}`
   );
   return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 }
@@ -370,7 +377,7 @@ function openMailto(url) {
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   if (siteConfig.paused) {
-    statusEl.textContent = siteConfig.pauseMessage || "Quote intake is currently paused.";
+    statusEl.textContent = siteConfig.pauseMessage || "We're not taking new quotes right now.";
     statusEl.className = "help-text err";
     return;
   }
@@ -410,7 +417,7 @@ form.addEventListener("submit", async (e) => {
     }
 
     if (result && result.ok) {
-      statusEl.textContent = "Quote request sent! We will follow up within one business day.";
+      statusEl.textContent = "Sent! We'll get back to you within one business day.";
       statusEl.className = "help-text ok";
       try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
     } else if (result) {
@@ -422,14 +429,14 @@ form.addEventListener("submit", async (e) => {
     } else {
       // Network failure, HTTP error, or an unreadable response: hand the quote to the visitor's email app.
       openMailto(buildMailto(payload));
-      statusEl.textContent = "We couldn't reach our server, so we're opening your email app with your quote summary instead.";
+      statusEl.textContent = "We couldn't reach our server, so we're opening your email app with everything filled in instead.";
       statusEl.className = "help-text";
     }
     submitBtn.disabled = !!siteConfig.paused;
-    submitBtn.textContent = siteConfig.paused ? "Quote Intake Paused" : "Send Quote Request";
+    submitBtn.textContent = siteConfig.paused ? "Paused" : "Send";
   } else {
     openMailto(buildMailto(payload));
-    statusEl.textContent = "Opening your email app with the pre-filled quote summary.";
+    statusEl.textContent = "Opening your email app with everything filled in.";
     statusEl.className = "help-text ok";
   }
 });
@@ -573,30 +580,35 @@ adminForm.addEventListener("submit", async (e) => {
 });
 
 // Arriving from a demo page (/?ask=wrenchflow#quote, /?ask=pawflow-solo#quote and so on): show a short
-// note and start the notes box with a prompt. A note the visitor already typed is never replaced.
+// note, pick that app in the form and start the notes box with a few questions.
 const ASK_PRODUCTS = {
   wrenchflow: {
     name: "WrenchFlow",
+    pick: "WrenchFlow Shop Suite",
     link: "/wrenchflow/#packages",
     notes: "I'd like a quote for WrenchFlow (garage shop management).\nNumber of bays: \nNumber of mechanics: \nAnything else: "
   },
   pawflow: {
     name: "PawFlow",
+    pick: "PawFlow Salon Suite",
     link: "/pawflow/#packages",
     notes: "I'd like a quote for PawFlow (grooming salon / daycare management).\nNumber of grooming tables or daycare runs: \nNumber of staff: \nAnything else: "
   },
   "wrenchflow-solo": {
     name: "WrenchFlow SOLO",
+    pick: "WrenchFlow SOLO",
     link: "/wrenchflow-solo/#packages",
-    notes: "I'd like a quote for WrenchFlow SOLO (one mechanic).\nDo you drive to customers, or do they come to you: \nPhone, laptop, or both: \nWhat phone do you have: \nAnything else: "
+    notes: "I'd like a quote for WrenchFlow SOLO (one mechanic).\nDo you drive to customers, or do they come to you: \nWhat phone do you have: \nAnything else: "
   },
   "pawflow-solo": {
     name: "PawFlow SOLO",
+    pick: "PawFlow SOLO",
     link: "/pawflow-solo/#packages",
-    notes: "I'd like a quote for PawFlow SOLO (one groomer).\nDo you drive to customers, or do they come to you: \nPhone, laptop, or both: \nWhat phone do you have: \nAnything else: "
+    notes: "I'd like a quote for PawFlow SOLO (one groomer).\nDo you drive to customers, or do they come to you: \nWhat phone do you have: \nAnything else: "
   },
   salonhub: {
     name: "SalonHub",
+    pick: "SalonHub Salon Suite",
     link: "/salonhub/#packages",
     notes: "I'd like a quote for SalonHub (hair salon checkout and client formulas).\nNumber of chairs: \nNumber of stylists: \nWindows counter PC, Android tablet, or both: \nAnything else: "
   }
@@ -606,19 +618,18 @@ function applyAskParam() {
   try { ask = new URLSearchParams(location.search).get("ask") || ""; } catch (e) {}
   const info = Object.prototype.hasOwnProperty.call(ASK_PRODUCTS, ask) ? ASK_PRODUCTS[ask] : null;
   if (!info) return;
+  baseSelect.value = info.pick;
   const note = document.getElementById("ask-note");
   if (note) {
-    const nm = document.getElementById("ask-name");
-    const lk = document.getElementById("ask-link");
-    if (nm) nm.textContent = info.name;
-    if (lk) { lk.href = info.link; lk.textContent = info.name + " packages"; }
+    document.getElementById("ask-name").textContent = info.name;
+    document.getElementById("ask-link").href = info.link;
     note.hidden = false;
   }
-  const notes = document.getElementById("q-notes");
-  if (notes && !notes.value.trim()) {
-    notes.value = info.notes;
-    saveDraft();
-  }
+  // Start the notes box with a few questions, but never replace something the visitor typed
+  const notes = document.getElementById("q-notes"), typed = notes.value.trim();
+  if (!typed || Object.values(ASK_PRODUCTS).some((p) => p.notes.trim() === typed)) notes.value = info.notes;
+  computeQuote();
+  saveDraft();
   try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
 }
 

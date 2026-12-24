@@ -8,7 +8,7 @@
 
   function setView(v) {
     stage.setAttribute("data-view", v);
-    tabs.forEach(function (t) { var on = t.getAttribute("data-view") === v; t.setAttribute("aria-pressed", on ? "true" : "false"); t.setAttribute("aria-selected", on ? "true" : "false"); });
+    tabs.forEach(function (t) { var on = t.getAttribute("data-view") === v; t.setAttribute("aria-pressed", on ? "true" : "false"); });
   }
   tabs.forEach(function (t) { t.addEventListener("click", function () { setView(t.getAttribute("data-view")); }); });
   setView("phone");
