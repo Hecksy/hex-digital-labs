@@ -2,8 +2,10 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>WrenchFlow Tech App v1.3.2 Polished</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>WrenchFlow Tech App: live demo</title>
+<!-- WrenchFlow Tech App 2.2.0 (public demo with made-up data) -->
 <style>
   :root {
     --bg: #0b0e14;
@@ -245,136 +247,82 @@
   [data-theme="light"] .sync-pill:not(.offline) { color: #047857; }
   .tech-pill, .staff-pill { min-width: 0; flex: 0 1 auto; }
   @media (max-width: 440px) { .tech-pill, .staff-pill { max-width: 42vw; } .top-header { padding: 0 8px; gap: 6px; } }
-</style>
-<script id="demo-sync-shim">
-/* HEX demo: the two demo apps talk through the browser (BroadcastChannel) instead of the internet relay.
-   Same messages as the real HEX Sync, so Dispatch / Parts requests / Check-ins show up live in the other app. */
-(function(){
-  var bc=null, o=null, ls=[];
-  function init(opts){ o=opts||{}; var suite=String(o.app||"x").split("-")[0];
-    try{ bc=new BroadcastChannel("hex_demo_"+suite); bc.onmessage=function(ev){ var m=ev&&ev.data; if(!m||m.source===o.source) return; try{ o.onMessage&&o.onMessage(m); }catch(e){} }; }catch(e){}
-    setTimeout(function(){ try{ o.onReady&&o.onReady({first:true,gap:false}); }catch(e){} }, 60); }
-  function send(type,payload){ try{ bc&&bc.postMessage({source:o.source,type:type,payload:payload,ts:Date.now()}); }catch(e){} }
-  window.HexSync={ init:init, send:send, isLinked:function(){return true;}, onStatus:function(f){ls.push(f);}, openPanel:function(){}, link:function(){}, unlink:function(){}, testLink:function(){}, info:function(){return {linked:true,demo:true};}, setAddr:function(){}, mode:function(){return "demo";}, hubAddress:function(){return "";} };
-})();
-</script><script id="demo-seed">
-/* HEX demo: this public copy opens as an already set up shop with sample data. Real client builds start empty. */
-function makeSampleSvg(label, color) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#131823"/><rect x="12" y="12" width="296" height="176" rx="14" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="2"/><circle cx="160" cy="88" r="34" fill="none" stroke="${color}" stroke-width="6"/><text x="160" y="156" fill="#f3f4f6" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">${label}</text></svg>`;
-  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
 
-function __demoSeed() {
-  return {
-    theme: "dark",
-    gloveMode: false,
-    offlineMode: false,
-    techs: [
-      { id: "tech-1", name: "Austin F.", role: "Lead Tech", pin: "1111", clockedInAt: null },
-      { id: "tech-2", name: "Jake M.", role: "Master Mechanic", pin: "2222", clockedInAt: Date.now() - 3600000 },
-      { id: "tech-3", name: "Sarah B.", role: "Service Advisor", pin: "3333", clockedInAt: null },
-      { id: "tech-4", name: "Devon K.", role: "Apprentice Tech", pin: "4444", clockedInAt: Date.now() - 1800000 }
-    ],
-    jobs: [
-      {
-        id: "WO-4082", vehicle: "2019 Ford F-150 XLT", plate: "JKL-482", vin: "1FTEW1EP5KFA40821",
-        mileage: "91,450 mi", bay: "Bay 1 - 2-Post Hoist", status: "Active",
-        concern: "Grinding noise from front right under braking + steering vibration",
-        handoff: "Lug nuts hand-tight only on RF wheel — waiting on replacement caliper.",
-        crew: [{ techId: "tech-1", name: "Austin F.", hours: 2.0, lead: true }, { techId: "tech-2", name: "Jake M.", hours: 1.5, lead: false }],
-        dvi: { 0: { st: "fail", note: "Pads < 2mm" }, 1: { st: "pass", note: "" }, 2: { st: "attn", note: "Tread Low" } },
-        photos: [
-          { id: "ph-1", type: "before", caption: "Worn Brake Pad (RF)", src: makeSampleSvg("Worn Brake Pad", "#ef4444") },
-          { id: "ph-2", type: "before", caption: "Scored Rotor Face", src: makeSampleSvg("Scored Rotor", "#f59e0b") },
-          { id: "ph-3", type: "after", caption: "Cleaned Hub Surface", src: makeSampleSvg("Clean Hub", "#10b981") }
-        ],
-        parts: [
-          { id: "pr-1", item: "RF Brake Caliper Assembly", note: "Seized piston", status: "Pending Office" }
-        ],
-        logs: [
-          { time: "09:15 AM", by: "Austin F.", text: "Racked truck on Bay 1, pulled RF wheel for brake inspection." }
-        ]
-      },
-      {
-        id: "WO-4083", vehicle: "2021 Ford Transit 250", plate: "MEV-104", vin: "1FTYR2XM7MKA84200",
-        mileage: "84,200 mi", bay: "Bay 3 - Heavy Duty Hoist", status: "Active",
-        concern: "80k fleet maintenance + rear brake service",
-        handoff: "",
-        crew: [{ techId: "tech-1", name: "Austin F.", hours: 2.5, lead: true }],
-        dvi: {}, photos: [], parts: [], logs: []
-      },
-      {
-        id: "WO-4085", vehicle: "2017 Chevy Silverado 2500", plate: "SML-221", vin: "1GC1KWEG8HF122109",
-        mileage: "118,900 mi", bay: "Bay 4 - Quick Lube", status: "Active",
-        concern: "Battery load test + seasonal fluid top-off",
-        handoff: "",
-        crew: [{ techId: "tech-4", name: "Devon K.", hours: 1.0, lead: true }],
-        dvi: { 0:{st:"pass",note:""},1:{st:"pass",note:""},2:{st:"pass",note:""},3:{st:"pass",note:""},4:{st:"pass",note:""},5:{st:"pass",note:""},6:{st:"pass",note:""},7:{st:"pass",note:""} },
-        photos: [{ id: "ph-4", type: "after", caption: "New AGM Battery", src: makeSampleSvg("New Battery", "#10b981") }],
-        parts: [], logs: [{ time: "09:40 AM", by: "Devon K.", text: "Tested alternator 14.2V, topped off washer fluid." }]
-      }
-    ],
-    syncQueue: [],
-    syncLog: [
-      { time: "09:18 AM", text: "Paired to OFFICE-DESK-PC (192.168.1.50:4848)" }
-    ]
-  };
-}
+  /* ---- HEX 2.1 phone apps ---- */
+  body { --base-font: 15px; padding-bottom: calc(96px + env(safe-area-inset-bottom)); } body.glove-mode { --base-font: 17px; }
+  .input { font-size: 16px; min-height: 48px; } .field { margin-bottom: 14px; } .field label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .btn { min-height: 46px; font-size: 14px; padding: 10px 14px; } .btn-sm { min-height: 40px; font-size: 13px; padding: 8px 12px; } .btn-lg { min-height: 56px; font-size: 16px; } .glove-mode .btn { min-height: 56px; font-size: 16px; } .glove-mode .gp { min-height: 54px; } .glove-mode .btn-lg { min-height: 66px; font-size: 18px; }
+  .btn:disabled { opacity: .45; } .wide { width: 100%; } .btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; } .card > .btns { margin-top: 12px; } .btns > .btn { flex: 1 1 auto; } .stack { display: grid; gap: 10px; } .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .icon-btn { width: 44px; height: 44px; } .tech-pill { min-height: 40px; } .tab-btn { min-height: 48px; font-size: 14px; } .sub-pill { min-height: 46px; font-size: 13px; padding: 6px 2px; } .filter-pill { min-height: 42px; font-size: 14px; }
+  .hint { font-size: 13px; color: var(--muted); } .empty { text-align: center; color: var(--muted); padding: 30px 16px; } .err { color: #f87171; font-size: 14px; font-weight: 700; min-height: 20px; margin: 6px 0; text-align: center; } [data-theme="light"] .err { color: #b91c1c; }
+  .card-h { font-size: 15px; font-weight: 800; margin-bottom: 8px; } .top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; } .chips0 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; } .chips:empty { display: none; } .chip { min-height: 38px; font-size: 13px; padding: 6px 12px; }
+  .job-title { font-size: 18px; font-weight: 800; margin-top: 6px; overflow-wrap: anywhere; } .job-title.xl { font-size: 22px; }
+  .badge { text-transform: none; font-size: 12px; padding: 4px 10px; } .badge-blue { background: rgba(59,130,246,.16); color: #60a5fa; border: 1px solid rgba(59,130,246,.38); } .badge-amber { background: rgba(245,158,11,.16); color: #fbbf24; border-color: rgba(245,158,11,.38); } [data-theme="light"] .badge-amber { color: #92400e; }
+  .st { border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 800; } .st-wait { background: rgba(148,163,184,.22); } .st-work { background: rgba(59,130,246,.22); color: #93c5fd; } .st-ready { background: rgba(16,185,129,.22); color: #6ee7b7; } [data-theme="light"] .st-work { color: #1d4ed8; } [data-theme="light"] .st-ready { color: #047857; } [data-theme="light"] .btn-green { color: #047857; } [data-theme="light"] .btn-red { color: #b91c1c; }
+  .note { background: var(--surface2); border-radius: 10px; padding: 10px 12px; margin-top: 10px; } .warn { background: rgba(245,158,11,.14); border: 1px solid rgba(245,158,11,.4); border-radius: 10px; padding: 10px 12px; margin-top: 10px; } .feed { background: rgba(59,130,246,.16); border: 1px solid rgba(59,130,246,.42); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-weight: 700; }
+  .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); } .line:last-child { border-bottom: 0; } .line small { display: block; color: var(--muted); } .line.total { font-size: 18px; font-weight: 800; } .card.line { padding: 14px; border: 1px solid var(--border); } .card.inner { background: var(--surface2); }
+  .gauge { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; } .gauge > span { flex: 1 1 100%; font-weight: 700; } .gauge > span small { display: block; color: var(--muted); font-weight: 500; } .gauge .input.n { width: 74px; } .input.n { width: 90px; text-align: right; flex: 0 1 auto; } .gp { flex: 1; min-height: 46px; border-radius: 10px; font-size: 14px; font-weight: 800; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); } .gp.on.g { background: #10b981; color: #04241a; border-color: #10b981; } .gp.on.y { background: #fbbf24; color: #2a1c00; border-color: #fbbf24; } .gp.on.r { background: #ef4444; color: #fff; border-color: #ef4444; } .gp.on.n { background: var(--muted); color: var(--bg); }
+  .spec { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 12px; } .spec div { background: var(--surface2); border-radius: 10px; padding: 8px 10px; } .spec small { display: block; font-size: 12px; color: var(--muted); } .spec strong { font-size: 17px; } .big-in { font-weight: 800; }
+  .mic-wrap { position: relative; } .mic-wrap .input { padding-right: 60px; } .mic { position: absolute; right: 5px; top: 5px; width: 46px; height: 40px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center; background: var(--border); } .mic.on { background: #ef4444; color: #fff; }
+  .check { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; } .check input { width: 24px; height: 24px; accent-color: var(--accent); flex-shrink: 0; } .check small { display: block; color: var(--muted); }
+  .ph-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 800; margin-bottom: 10px; flex-wrap: wrap; } .photo-tile img { height: 110px; } .photo-del { width: 34px; height: 34px; font-size: 17px; } .photo-grid .hint { grid-column: 1 / -1; }
+  .eta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .big-total { text-align: center; font-size: 38px; font-weight: 900; padding: 4px 0 14px; } .big-total small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); } .copy-line { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface2); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; overflow-wrap: anywhere; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; } .modal-title { font-size: 19px; font-weight: 800; } .modal-backdrop { padding: 0; align-items: flex-end; } .modal { max-width: 560px; border-radius: 18px 18px 0 0; max-height: 92vh; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } .modal > .btn-lg.wide { position: sticky; bottom: -8px; box-shadow: 0 0 0 8px var(--surface); }
+  .sticky-finish { padding-bottom: calc(10px + env(safe-area-inset-bottom)); } .toast { bottom: calc(86px + env(safe-area-inset-bottom)); width: max-content; font-size: 14px; z-index: 950; } .btn:focus-visible, .gp:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-(function(){ try { var K="wrenchflow_tech_app_v200"; if(!localStorage.getItem(K)){ var st=__demoSeed();  localStorage.setItem(K, JSON.stringify(st)); } } catch(e) {} })();
-</script>
-<style id="demo-chips-css">
-.demo-pins{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
-.demo-pin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);margin-top:8px;font-size:13px;text-align:left}
-.demo-pin-btn{padding:6px 14px;border-radius:8px;font-weight:700;font-size:12px;background:var(--accent);color:var(--accent-fg,#111);border:0;cursor:pointer}
-.hxs-pill,.hxs-float,[onclick*="HexSync"]{display:none!important}
-.demo-reset{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:11px;margin-top:12px;cursor:pointer}
+  .chips + .field, .warn + .field, .note + .field, .spec + .field { margin-top: 14px; }
+
+  .ask { line-height: 1.55; margin-bottom: 16px; } .btn-danger { background: rgba(239,68,68,.16); color: var(--red, #ef4444); border: 1px solid rgba(239,68,68,.5); }
+
+  /* 2.2 */
+  .pad { display: block; width: 100%; height: 170px; background: #fff; border-radius: 12px; border: 2px dashed var(--border); touch-action: none; cursor: crosshair; } .pad-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 6px 0 14px; } .sign-words { font-size: 15px; }
+  .modal .seg-bar { display: flex; gap: 6px; } .modal .seg-btn { flex: 1; min-height: 46px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-weight: 700; } .modal .seg-btn.active { background: var(--accent); color: var(--accent-fg); }
+  .pad-row .link { min-height: 44px; padding: 10px 14px; font-size: 15px; font-weight: 700; background: none; border: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
+  #demoStrip { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; padding: 7px 14px; font-size: 13px; background: #0b1220; color: #cbd5e1; border-bottom: 1px solid rgba(148,163,184,.25); }
+  #demoStrip b { color: #22d3ee; } #demoStrip span { margin-right: auto; } #demoStrip label { display: inline-flex; align-items: center; gap: 6px; }
+  #demoStrip select, #demoStrip button { font: inherit; font-weight: 700; color: #e2e8f0; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 6px 10px; min-height: 34px; cursor: pointer; }
+  .demo-pill { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 700; border-radius: 99px; padding: 6px 12px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); cursor: pointer; } .demo-pill i { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+  #demoPins { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; display: grid; gap: 6px; } #demoPins > div { font-size: 12px; font-weight: 700; color: var(--muted); } #demoPins button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; } #demoPins small { color: var(--muted); flex: 1; } #demoPins code { font-size: 13px; }
+  .solo #demoStrip { font-size: 12px; } #pinGate { overflow-y: auto; }
+  #demoStrip em { font-style: normal; } @media (max-width: 900px) { #demoStrip em { display: none; } #demoStrip { gap: 6px 8px; padding: 6px 10px; } #demoStrip select { max-width: 150px; } } #demoPins button.again { justify-content: center; background: none; border: 0; text-decoration: underline; color: var(--muted); }
 </style>
 </head>
 <body>
 
-<div id="toast" class="toast hidden">
+<div id="toast" class="toast hidden" role="status">
   <span id="toastMsg"></span>
   <button id="toastUndoBtn" class="btn btn-sm btn-primary hidden" onclick="runUndo()">Undo</button>
 </div>
 
-<!-- PIN LOGIN / CLOCK-IN GATE -->
+<!-- SIGN IN -->
 <div id="pinGate" class="pin-gate">
   <div class="pin-card">
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
       <div class="brand-mark">WF</div>
-      <div>
-        <div id="brandTitle" style="font-size:18px;font-weight:900;">WrenchFlow Tech App</div>
-        <div id="brandSub" style="font-size:12px;color:var(--muted);">Employee PIN Clock-In</div>
-      </div>
+      <div><div id="brandTitle" style="font-size:19px;font-weight:900;">WrenchFlow Tech App</div><div id="brandSub" class="hint"></div></div>
     </div>
     <div id="waitOffice" class="hidden" style="text-align:center;padding:14px 4px;">
-      <div style="font-size:15px;font-weight:800;margin-bottom:6px;">Linked to your shop</div>
-      <div style="font-size:12px;color:var(--muted);">Waiting for the Office Hub to send your team. Make sure it is open and online.</div>
-      <button class="btn btn-sm btn-secondary" style="margin-top:12px;" onclick="HexSync.openPanel()">Link status</button>
+      <div style="font-size:16px;font-weight:800;margin-bottom:6px;">You're linked</div>
+      <div class="hint">Waiting for the Office Hub to send your team. Make sure it's open on the shop computer.</div>
+      <button class="btn btn-secondary" style="margin-top:12px;" onclick="HexSync.openPanel()">Link status</button>
     </div>
-    <div id="linkBlock" class="hidden" style="margin-bottom:14px;padding:12px;border:1px solid var(--border);border-radius:12px;">
-      <div style="font-size:14px;font-weight:800;margin-bottom:4px;">Link to your shop</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Using this with an Office Hub? Link it first with the shop code and your team and jobs appear here by themselves.</div>
-      <button class="btn btn-primary" style="width:100%;" onclick="HexSync.openPanel()">Link to my shop</button>
-      <div style="font-size:11px;color:var(--muted);margin-top:8px;">No Office Hub? Skip this and set up this device on its own below.</div>
+    <div id="linkBlock" class="hidden">
+      <div style="font-size:16px;font-weight:800;margin-bottom:4px;">Link to the shop</div>
+      <div class="hint" style="margin-bottom:12px;">You'll need the shop code from the Office Hub. Your team and today's work show up by themselves.</div>
+      <button class="btn btn-primary btn-lg wide" onclick="HexSync.openPanel()">Link this phone</button>
     </div>
-    <div id="techSetup" class="hidden">
-      <div style="font-size:15px;font-weight:800;margin-bottom:4px;">Set up this device</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">Enter your name and choose a 4-digit PIN. You will use the PIN to clock in.</div>
-      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">Your name</label><input id="tsName" class="input" maxlength="40" autocomplete="off"></div>
-      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">Role (for example Mechanic)</label><input id="tsRole" class="input" maxlength="30" autocomplete="off"></div>
-      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">4-digit PIN</label><input id="tsPin" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
-      <div class="field"><label style="font-size:12px;font-weight:700;color:var(--muted);">Repeat the PIN</label><input id="tsPin2" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
-      <div id="tsErr" style="color:var(--red);font-size:12px;min-height:16px;margin-bottom:8px;"></div>
-      <button class="btn btn-primary" style="width:100%;" onclick="submitTechSetup()">Save &amp; clock in</button>
+    <div id="soloSetup" class="hidden" style="border-top:1px solid var(--border);margin-top:18px;padding-top:16px;">
+      <div style="font-weight:800;margin-bottom:8px;">No Office Hub yet? Start here.</div>
+      <div class="field"><label>Your name</label><input id="ssName" class="input" maxlength="40" autocomplete="off"></div>
+      <div class="field"><label>Pick a 4-digit PIN</label><input id="ssPin" class="input" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>
+      <div id="ssErr" class="err"></div>
+      <button class="btn btn-secondary btn-lg wide" onclick="soloSave()">Use it on its own</button>
     </div>
     <div id="pinArea">
-    <div class="pin-dots" id="pinDots">
-      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
-    </div>
-    <div id="pinError" style="text-align:center;color:var(--red);font-size:12px;min-height:16px;margin-bottom:6px;"></div>
-    <div class="pin-pad">
+      <div class="hint" style="text-align:center;">Type your PIN</div>
+      <div class="pin-dots" id="pinDots"><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div></div>
+      <div id="pinError" class="err" role="alert"></div>
+      <div class="pin-pad">
       <button class="pin-key" onclick="pinPress('1')">1</button>
       <button class="pin-key" onclick="pinPress('2')">2</button>
       <button class="pin-key" onclick="pinPress('3')">3</button>
@@ -384,10 +332,11 @@ function __demoSeed() {
       <button class="pin-key" onclick="pinPress('7')">7</button>
       <button class="pin-key" onclick="pinPress('8')">8</button>
       <button class="pin-key" onclick="pinPress('9')">9</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">CLR</button>
+      <button class="pin-key" style="font-size:14px;" onclick="pinClear()">Clear</button>
       <button class="pin-key" onclick="pinPress('0')">0</button>
-      <button class="pin-key" style="font-size:14px;" onclick="pinBack()">⌫</button>
-    </div>
+      <button class="pin-key" style="font-size:18px;" onclick="pinBack()" aria-label="Delete">⌫</button>
+      </div>
+      <div id="openList"></div>
     </div>
   </div>
 </div>
@@ -395,1385 +344,534 @@ function __demoSeed() {
 <!-- MAIN APP -->
 <div id="appShell" class="hidden">
   <header class="top-header">
-    <button class="tech-pill" onclick="openShiftModal()">
-      <span class="dot dot-green"></span>
-      <span id="hdrTechText"></span> ▾
-    </button>
-    <div style="display:flex;align-items:center;gap:6px;">
-      <span id="hexSyncSlot"></span>
-      <button id="syncPill" class="sync-pill" onclick="toggleOfflineMode()">● Online</button>
-      <button class="icon-btn" onclick="openSettingsModal()" title="Settings">⚙</button>
-    </div>
+    <button class="tech-pill" onclick="openMe()"><span class="dot dot-green"></span><span id="hdrName"></span> ▾</button>
+    <div style="display:flex;align-items:center;gap:6px;"><span id="hexSyncSlot"></span><button class="icon-btn" onclick="openSettings()" title="Settings" aria-label="Settings">⚙</button></div>
   </header>
-
-  <nav class="tab-bar">
-    <button class="tab-btn active" id="tab-jobs" onclick="setTab('jobs')">Jobs</button>
-    <button class="tab-btn" id="tab-active" onclick="setTab('active')">Active Job</button>
-    <button class="tab-btn" id="tab-sync" onclick="setTab('sync')">Parts &amp; Sync</button>
-  </nav>
-
+  <nav class="tab-bar" id="tabBar"></nav>
   <main class="main" id="mainView"></main>
-
-  <div id="stickyFinish" class="sticky-finish hidden">
-    <button class="btn btn-primary" onclick="openReadinessGate()">Finish &amp; Send to Office ✓</button>
-  </div>
+  <div id="stickyFinish" class="sticky-finish hidden"></div>
 </div>
 
-<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal()">
-  <div id="modalBox" class="modal"></div>
-</div>
+<div id="modalBackdrop" class="modal-backdrop hidden" onclick="backTap(event)"><div id="modalBox" class="modal"></div></div>
 
-<script>/*HEXSYNC-LIB*/
-/* HEX Sync client. Live, end-to-end encrypted link between a shop's Office Hub and its field apps.
- * The relay only carries scrambled envelopes. The shop code never leaves the devices.
- * Placeholder below is filled in by hex-license.mjs when a client build is made. */
+<script id="hex-demo">
+/* HEX demo layer. This public copy opens as a shop that's already set up, with made-up data. Client builds don't have any of this.
+ * Everything stays in this browser. The two demo apps talk to each other through the browser, the way the real ones do over the shop Wi-Fi. */
 (function () {
-  "use strict";
-  if (window.HexSync) return;
-  /*HEXSOFT-BEGIN*/
-/* HEX soft-crypto: SHA-256, HMAC-SHA256 and AES-256-GCM in plain JavaScript.
- * Used only when the browser refuses Web Crypto (phones opening the shop app from http://192.168.x.x).
- * Output is byte-for-byte what Web Crypto produces; checked against it in the build tests. */
-var HexSoftCrypto = (function () {
-  "use strict";
-  /* ---- SHA-256 ---- */
-  var K256 = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
-  function sha256(msg) {
-    var h = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
-    var len = msg.length, padded = new Uint8Array(((len + 9 + 63) >> 6) << 6);
-    padded.set(msg); padded[len] = 0x80;
-    var dv = new DataView(padded.buffer), bits = len * 8;
-    dv.setUint32(padded.length - 8, Math.floor(bits / 4294967296)); dv.setUint32(padded.length - 4, bits >>> 0);
-    var w = new Uint32Array(64);
-    for (var off = 0; off < padded.length; off += 64) {
-      for (var i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
-      for (i = 16; i < 64; i++) {
-        var a = w[i - 15], b = w[i - 2];
-        var s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
-        var s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
-        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
-      }
-      var A = h[0], B = h[1], C = h[2], D = h[3], E = h[4], F = h[5], G = h[6], H = h[7];
-      for (i = 0; i < 64; i++) {
-        var S1 = ((E >>> 6) | (E << 26)) ^ ((E >>> 11) | (E << 21)) ^ ((E >>> 25) | (E << 7));
-        var ch = (E & F) ^ (~E & G);
-        var t1 = (H + S1 + ch + K256[i] + w[i]) | 0;
-        var S0 = ((A >>> 2) | (A << 30)) ^ ((A >>> 13) | (A << 19)) ^ ((A >>> 22) | (A << 10));
-        var mj = (A & B) ^ (A & C) ^ (B & C);
-        var t2 = (S0 + mj) | 0;
-        H = G; G = F; F = E; E = (D + t1) | 0; D = C; C = B; B = A; A = (t1 + t2) | 0;
-      }
-      h[0] = (h[0] + A) | 0; h[1] = (h[1] + B) | 0; h[2] = (h[2] + C) | 0; h[3] = (h[3] + D) | 0;
-      h[4] = (h[4] + E) | 0; h[5] = (h[5] + F) | 0; h[6] = (h[6] + G) | 0; h[7] = (h[7] + H) | 0;
-    }
-    var out = new Uint8Array(32), o = new DataView(out.buffer);
-    for (i = 0; i < 8; i++) o.setUint32(i * 4, h[i]);
-    return out;
-  }
-  function hmac(key, msg) {
-    if (key.length > 64) key = sha256(key);
-    var ipad = new Uint8Array(64 + msg.length), opad = new Uint8Array(96);
-    for (var i = 0; i < 64; i++) { var k = i < key.length ? key[i] : 0; ipad[i] = k ^ 0x36; opad[i] = k ^ 0x5c; }
-    ipad.set(msg, 64); opad.set(sha256(ipad), 64);
-    return sha256(opad);
-  }
-
-  /* ---- AES (encrypt only; GCM needs nothing else) ---- */
-  var SBOX = new Uint8Array(256), TE = [new Uint32Array(256), new Uint32Array(256), new Uint32Array(256), new Uint32Array(256)];
-  (function () {
-    var p = 1, q = 1;
-    do {
-      p = p ^ ((p << 1) & 255) ^ (p & 128 ? 0x1b : 0);
-      q ^= q << 1; q ^= q << 2; q ^= q << 4; q &= 255; if (q & 128) q ^= 0x09;
-      var x = q ^ ((q << 1) | (q >> 7)) ^ ((q << 2) | (q >> 6)) ^ ((q << 3) | (q >> 5)) ^ ((q << 4) | (q >> 4));
-      SBOX[p] = (x ^ 0x63) & 255;
-    } while (p !== 1);
-    SBOX[0] = 0x63;
-    for (var i = 0; i < 256; i++) {
-      var s = SBOX[i], s2 = ((s << 1) ^ (s & 128 ? 0x1b : 0)) & 255, s3 = s2 ^ s;
-      var t = ((s2 << 24) | (s << 16) | (s << 8) | s3) >>> 0;
-      TE[0][i] = t; TE[1][i] = ((t >>> 8) | (t << 24)) >>> 0; TE[2][i] = ((t >>> 16) | (t << 16)) >>> 0; TE[3][i] = ((t >>> 24) | (t << 8)) >>> 0;
-    }
-  })();
-  function subWord(x) { return ((SBOX[x >>> 24] << 24) | (SBOX[(x >>> 16) & 255] << 16) | (SBOX[(x >>> 8) & 255] << 8) | SBOX[x & 255]) >>> 0; }
-  function expandKey(key) {                       // 32-byte key -> 60 words
-    var w = new Uint32Array(60), dv = new DataView(key.buffer, key.byteOffset, 32), rcon = 1;
-    for (var i = 0; i < 8; i++) w[i] = dv.getUint32(i * 4);
-    for (i = 8; i < 60; i++) {
-      var t = w[i - 1];
-      if (i % 8 === 0) { t = subWord(((t << 8) | (t >>> 24)) >>> 0) ^ (rcon << 24); rcon = ((rcon << 1) ^ (rcon & 128 ? 0x1b : 0)) & 255; }
-      else if (i % 8 === 4) t = subWord(t);
-      w[i] = (w[i - 8] ^ t) >>> 0;
-    }
-    return w;
-  }
-  function encBlock(rk, s, out) {                 // s: 4 words in, out: 4 words out
-    var s0 = s[0] ^ rk[0], s1 = s[1] ^ rk[1], s2 = s[2] ^ rk[2], s3 = s[3] ^ rk[3], t0, t1, t2, t3, r = 4;
-    for (var round = 1; round < 14; round++) {
-      t0 = TE[0][s0 >>> 24] ^ TE[1][(s1 >>> 16) & 255] ^ TE[2][(s2 >>> 8) & 255] ^ TE[3][s3 & 255] ^ rk[r];
-      t1 = TE[0][s1 >>> 24] ^ TE[1][(s2 >>> 16) & 255] ^ TE[2][(s3 >>> 8) & 255] ^ TE[3][s0 & 255] ^ rk[r + 1];
-      t2 = TE[0][s2 >>> 24] ^ TE[1][(s3 >>> 16) & 255] ^ TE[2][(s0 >>> 8) & 255] ^ TE[3][s1 & 255] ^ rk[r + 2];
-      t3 = TE[0][s3 >>> 24] ^ TE[1][(s0 >>> 16) & 255] ^ TE[2][(s1 >>> 8) & 255] ^ TE[3][s2 & 255] ^ rk[r + 3];
-      s0 = t0; s1 = t1; s2 = t2; s3 = t3; r += 4;
-    }
-    out[0] = ((SBOX[s0 >>> 24] << 24) | (SBOX[(s1 >>> 16) & 255] << 16) | (SBOX[(s2 >>> 8) & 255] << 8) | SBOX[s3 & 255]) ^ rk[r];
-    out[1] = ((SBOX[s1 >>> 24] << 24) | (SBOX[(s2 >>> 16) & 255] << 16) | (SBOX[(s3 >>> 8) & 255] << 8) | SBOX[s0 & 255]) ^ rk[r + 1];
-    out[2] = ((SBOX[s2 >>> 24] << 24) | (SBOX[(s3 >>> 16) & 255] << 16) | (SBOX[(s0 >>> 8) & 255] << 8) | SBOX[s1 & 255]) ^ rk[r + 2];
-    out[3] = ((SBOX[s3 >>> 24] << 24) | (SBOX[(s0 >>> 16) & 255] << 16) | (SBOX[(s1 >>> 8) & 255] << 8) | SBOX[s2 & 255]) ^ rk[r + 3];
-  }
-
-  /* ---- GCM ---- */
-  function ghashTable(H) {                        // 16 entries x 4 words: multiples of H for 4-bit windows (Shoup)
-    var T = new Uint32Array(64), v0 = H[0], v1 = H[1], v2 = H[2], v3 = H[3], i, j;
-    // T[8] = H ; T[4] = H*x ; T[2] = H*x^2 ; T[1] = H*x^3   (x = shift right in GCM bit order)
-    function shr(a) { var lsb = a[3] & 1; a[3] = ((a[3] >>> 1) | (a[2] << 31)) >>> 0; a[2] = ((a[2] >>> 1) | (a[1] << 31)) >>> 0; a[1] = ((a[1] >>> 1) | (a[0] << 31)) >>> 0; a[0] = a[0] >>> 1; if (lsb) a[0] = (a[0] ^ 0xe1000000) >>> 0; }
-    var v = [v0, v1, v2, v3];
-    for (j = 0; j < 4; j++) { var k = 8 >> j; T[k * 4] = v[0]; T[k * 4 + 1] = v[1]; T[k * 4 + 2] = v[2]; T[k * 4 + 3] = v[3]; shr(v); }
-    for (i = 2; i < 16; i <<= 1) for (j = 1; j < i; j++) for (var w = 0; w < 4; w++) T[(i + j) * 4 + w] = T[i * 4 + w] ^ T[j * 4 + w];
-    return T;
-  }
-  // The reduction constants for a 4-bit right shift: LAST4[n] is XORed into the top 16 bits.
-  var LAST4 = new Uint32Array([0x0000,0x1c20,0x3840,0x2460,0x7080,0x6ca0,0x48c0,0x54e0,0xe100,0xfd20,0xd940,0xc560,0x9180,0x8da0,0xa9c0,0xb5e0]);
-  function gmul(T, x) {                            // x: 4 words (modified in place to x*H)
-    var z0 = 0, z1 = 0, z2 = 0, z3 = 0, i, nib, rem;
-    for (i = 0; i < 32; i++) {
-      // nibbles from the least significant end of the 128-bit big-endian value
-      nib = (x[3 - (i >> 3)] >>> ((i & 7) * 4)) & 15;
-      if (i !== 0) {
-        rem = z3 & 15;
-        z3 = ((z3 >>> 4) | (z2 << 28)) >>> 0; z2 = ((z2 >>> 4) | (z1 << 28)) >>> 0; z1 = ((z1 >>> 4) | (z0 << 28)) >>> 0; z0 = ((z0 >>> 4) ^ (LAST4[rem] << 16)) >>> 0;
-      }
-      z0 = (z0 ^ T[nib * 4]) >>> 0; z1 = (z1 ^ T[nib * 4 + 1]) >>> 0; z2 = (z2 ^ T[nib * 4 + 2]) >>> 0; z3 = (z3 ^ T[nib * 4 + 3]) >>> 0;
-    }
-    x[0] = z0; x[1] = z1; x[2] = z2; x[3] = z3;
-  }
-  function ghash(T, y, data) {                    // y: 4-word accumulator; data padded with zeros to 16
-    var dv = new DataView(data.buffer, data.byteOffset, data.length), full = data.length >> 4, i, off;
-    for (i = 0; i < full; i++) { off = i * 16; y[0] ^= dv.getUint32(off); y[1] ^= dv.getUint32(off + 4); y[2] ^= dv.getUint32(off + 8); y[3] ^= dv.getUint32(off + 12); gmul(T, y); }
-    if (data.length & 15) {
-      var last = new Uint8Array(16); last.set(data.subarray(full * 16)); var ld = new DataView(last.buffer);
-      y[0] ^= ld.getUint32(0); y[1] ^= ld.getUint32(4); y[2] ^= ld.getUint32(8); y[3] ^= ld.getUint32(12); gmul(T, y);
-    }
-  }
-  function gcm(key, iv, aad, input, decrypting) {
-    var rk = expandKey(key), zero = new Uint32Array(4), Hw = new Uint32Array(4);
-    encBlock(rk, zero, Hw); var T = ghashTable(Hw);
-    var j0 = new Uint32Array(4), idv = new DataView(iv.buffer, iv.byteOffset, 12);
-    j0[0] = idv.getUint32(0); j0[1] = idv.getUint32(4); j0[2] = idv.getUint32(8); j0[3] = 1;
-    var ctBytes = decrypting ? input.subarray(0, input.length - 16) : input;
-    if (decrypting && input.length < 16) throw new Error("short");
-    var y = new Uint32Array(4);
-    if (decrypting) { ghash(T, y, aad); ghash(T, y, ctBytes); }
-    else ghash(T, y, aad);
-    var out = new Uint8Array(ctBytes.length), ks = new Uint32Array(4), ctr = new Uint32Array(4), odv = new DataView(out.buffer);
-    ctr.set(j0);
-    var n = ctBytes.length, i, b;
-    for (i = 0; i < n; i += 16) {
-      ctr[3] = (ctr[3] + 1) >>> 0; encBlock(rk, ctr, ks);
-      var take = Math.min(16, n - i);
-      for (b = 0; b < take; b++) out[i + b] = ctBytes[i + b] ^ ((ks[b >> 2] >>> (24 - 8 * (b & 3))) & 255);
-    }
-    if (!decrypting) ghash(T, y, out);
-    var lens = new Uint8Array(16), ldv = new DataView(lens.buffer);
-    ldv.setUint32(4, aad.length * 8 >>> 0); ldv.setUint32(0, Math.floor(aad.length * 8 / 4294967296)); ldv.setUint32(12, (n * 8) >>> 0); ldv.setUint32(8, Math.floor(n * 8 / 4294967296));
-    ghash(T, y, lens);
-    var ej = new Uint32Array(4); encBlock(rk, j0, ej);
-    var tag = new Uint8Array(16), tdv = new DataView(tag.buffer);
-    for (i = 0; i < 4; i++) tdv.setUint32(i * 4, (y[i] ^ ej[i]) >>> 0);
-    if (!decrypting) { var res = new Uint8Array(n + 16); res.set(out); res.set(tag, n); return res; }
-    var given = input.subarray(n), diff = 0; for (i = 0; i < 16; i++) diff |= tag[i] ^ given[i];
-    if (diff) throw new Error("bad tag");
-    return out;
-  }
-  return {
-    sha256: sha256, hmac: hmac,
-    gcmEncrypt: function (key, iv, aad, pt) { return gcm(key, iv, aad, pt, false); },
-    gcmDecrypt: function (key, iv, aad, ct) { return gcm(key, iv, aad, ct, true); }
-  };
-})();
-  /*HEXSOFT-END*/
-  var RELAY = "__HEX_SYNC_URL__";            // a https:// relay address (cloud), or the word "local" (shop PC hub)
-  var LOCAL = RELAY === "local", HAS_SUBTLE = !!(window.crypto && window.crypto.subtle), HUB_PORT = 8765;
-  var KEEP_SEEN = 600, KEEP_OUTBOX = 300;
-  var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-
-  /* ---------- small helpers ---------- */
-  function cleanAddr(a) {
-    a = String(a || "").trim().replace(/^[a-z]+:\/\//i, "").replace(/\/.*$/, "");
-    if (!/^[A-Za-z0-9]([A-Za-z0-9.\-]*[A-Za-z0-9])?(:\d{1,5})?$/.test(a)) return "";
-    var m = a.match(/:(\d+)$/); if (m && (+m[1] < 1 || +m[1] > 65535)) return "";
-    return m ? a : a + ":" + HUB_PORT;
-  }
-  function defaultAddr() {             // opened from the hub itself (http://pc:8765/): same address. Never a bare localhost.
-    try { if (/^https?:$/.test(location.protocol) && location.port) return location.host; } catch (e) {}
-    return "";
-  }
-  function hubAddr() { return (P && P.addr) || defaultAddr(); }
-  function relayBase() {
-    if (LOCAL) { var a = cleanAddr(hubAddr()); return a ? "ws://" + a : ""; }
-    var u = RELAY.indexOf("__HEX") > -1 ? (window.__HEXSYNC_TEST_URL || "") : RELAY;   // placeholder still there = not a client build
-    u = String(u || "").replace(/\/+$/, "");
-    if (!/^https?:\/\//i.test(u)) return "";
-    return u.replace(/^http/i, "ws");
-  }
-  function b32enc(bytes) {
-    var bits = 0, val = 0, out = "";
-    for (var i = 0; i < bytes.length; i++) { val = (val << 8) | bytes[i]; bits += 8; while (bits >= 5) { bits -= 5; out += B32[(val >> bits) & 31]; } }
-    if (bits > 0) out += B32[(val << (5 - bits)) & 31];
-    return out;
-  }
-  function b32dec(str) {
-    var bits = 0, val = 0, out = [];
-    for (var i = 0; i < str.length; i++) {
-      var k = B32.indexOf(str[i]); if (k < 0) return null;
-      val = (val << 5) | k; bits += 5;
-      if (bits >= 8) { bits -= 8; out.push((val >> bits) & 255); }
-    }
-    return new Uint8Array(out);
-  }
-  function b64u(bytes) {
-    var s = "", CH = 0x2000;
-    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
-    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-  }
-  function unb64u(str) {
-    str = String(str).replace(/-/g, "+").replace(/_/g, "/"); while (str.length % 4) str += "=";
-    var bin = atob(str), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out;
-  }
-  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
-  function rid(n) { return b64u(rnd(n)); }
-  var TE = new TextEncoder(), TD = new TextDecoder();
-  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h >>> 0; }
-  function checksum(body) { var h = fnv("HXS1" + body) & 1023; return B32[h >> 5] + B32[h & 31]; }
-
-  /* ---------- shop code ---------- */
-  function parseCode(input) {
-    var s = String(input || "").toUpperCase().replace(/[\s-]+/g, "");
-    if (s.indexOf("HXS1") !== 0) return null;
-    s = s.slice(4).replace(/0/g, "O").replace(/1/g, "I").replace(/8/g, "B");
-    if (s.length !== 36 || /[^A-Z2-7]/.test(s)) return null;
-    var body = s.slice(0, 34);
-    if (checksum(body) !== s.slice(34)) return null;
-    return { shop: body.slice(0, 8), key: body.slice(8) };
-  }
-  function formatCode(shop, key) {
-    var body = shop + key, full = "HXS1" + body + checksum(body), out = [];
-    for (var i = 0; i < full.length; i += 4) out.push(full.slice(i, i + 4));
-    return out.join("-");
-  }
-  async function deriveKeys(keyStr) {
-    var K = b32dec(keyStr).slice(0, 16);
-    if (!HAS_SUBTLE) {                // phone browsers refuse Web Crypto on plain http:// addresses: use the built-in copy
-      var tk = HexSoftCrypto.hmac(K, TE.encode("hexsync-auth-v1")), ekb = HexSoftCrypto.hmac(K, TE.encode("hexsync-enc-v1"));
-      return { token: b64u(tk), aes: ekb, soft: true };
-    }
-    var hk = await crypto.subtle.importKey("raw", K, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    var tok = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-auth-v1")));
-    var ek = new Uint8Array(await crypto.subtle.sign("HMAC", hk, TE.encode("hexsync-enc-v1")));
-    var aes = await crypto.subtle.importKey("raw", ek, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
-    return { token: b64u(tok), aes: aes };
-  }
-
-  /* ---------- state ---------- */
-  var opts = null, P = null, storeKey = "", keys = null, ws = null, status = "unlinked", peers = 0;
-  var backoff = 1000, retryTimer = null, hbTimer = null, lastRx = 0, pingSent = 0, helloSince = null, firstConnect = false, gapSeen = false, readyTimer = null;
-  var chain = Promise.resolve(), pendingTests = {}, listeners = [], closeOnOnline = false;
-
-  function load() { try { return JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) { return null; } }
-  function save() { try { localStorage.setItem(storeKey, JSON.stringify(P)); } catch (e) {} }
-  function setStatus(s) {
-    if (status !== s) { status = s; }
-    if (s === "online" && closeOnOnline) { closeOnOnline = false; testMsg = "Linked."; renderPanel(); setTimeout(function () { if (status === "online") closePanel(); }, 900); }
-    emit();
-  }
-  function emit() { var snap = info(); listeners.forEach(function (f) { try { f(snap); } catch (e) {} }); if (opts && opts.onStatus) { try { opts.onStatus(snap); } catch (e) {} } renderPill(); renderPanel(); }
-  function info() { return { state: status, peers: peers, queued: P ? P.outbox.length : 0, linked: !!(P && P.code), lastSeq: P ? P.lastSeq : 0 }; }
-
-  /* ---------- connection ---------- */
-  function clearTimers() { clearTimeout(retryTimer); clearInterval(hbTimer); clearTimeout(readyTimer); }
-  function schedule(ms) { clearTimeout(retryTimer); retryTimer = setTimeout(connect, ms); }
-  function connect() {
-    clearTimeout(retryTimer);
-    if (!P || !P.code || !keys) { setStatus("unlinked"); return; }
-    var base = relayBase();
-    if (!base) { setStatus(LOCAL ? "noaddr" : "noconfig"); return; }
-    if (ws && (ws.readyState === 0 || ws.readyState === 1)) return;
-    setStatus("connecting");
-    var shop = parseCode(P.code).shop, sock;
-    try { sock = new WebSocket(base + "/v1/room/" + shop); } catch (e) { setStatus("offline"); schedule(backoff = Math.min(backoff * 2, 30000)); return; }
-    ws = sock; helloSince = P.lastSeq > 0 ? P.lastSeq : (P.hasHistory ? 0 : null); gapSeen = false;
-    sock.onopen = function () {
-      lastRx = Date.now();
-      sock.send(JSON.stringify({ t: "hello", v: 1, token: keys.token, dev: P.dev, role: opts.role === "office" ? "office" : "field", since: helloSince }));
-      clearInterval(hbTimer);
-      hbTimer = setInterval(heartbeat, 15000);
-    };
-    sock.onmessage = function (ev) { lastRx = Date.now(); chain = chain.then(function () { return onFrame(sock, ev.data); }).catch(function () {}); };
-    sock.onclose = function (ev) {
-      if (ws !== sock) return;
-      ws = null; clearInterval(hbTimer); peers = 0;
-      var c = ev.code;
-      if (c === 4001) { setStatus("badkey"); return; }
-      if (c === 4004) { setStatus("unknown"); return; }
-      if (c === 4002) { setStatus("suspended"); schedule(60000); return; }
-      if (c === 4005) { setStatus("toomany"); schedule(30000); return; }
-      setStatus("offline"); schedule(backoff + Math.random() * 500); backoff = Math.min(backoff * 2, 30000);
-    };
-    sock.onerror = function () {};
-  }
-  function heartbeat() {
-    if (!ws || ws.readyState !== 1) return;
-    if (Date.now() - lastRx > 40000) { try { ws.close(); } catch (e) {} return; }   // silent drop (common on mobile): reconnect
-    try { ws.send('{"t":"ping"}'); } catch (e) {}
-  }
-  window.addEventListener("online", function () { if (status === "offline" || status === "connecting") { backoff = 1000; if (ws) { try { ws.close(); } catch (e) {} } schedule(200); } });
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && P && P.code && (status === "offline")) { backoff = 1000; schedule(100); } });
-
-  async function onFrame(sock, data) {
-    if (typeof data !== "string") return;
-    var m; try { m = JSON.parse(data); } catch (e) { return; }
-    if (m.t === "ready") {
-      backoff = 1000; peers = m.peers || 1;
-      firstConnect = helloSince === null;
-      if (firstConnect) { P.lastSeq = m.seq; P.hasHistory = true; save(); }
-      setStatus("online"); flushOutbox();
-      clearTimeout(readyTimer);
-      readyTimer = setTimeout(function () { if (opts && opts.onReady) { try { opts.onReady({ first: firstConnect, gap: gapSeen }); } catch (e) {} } }, 400);
-    } else if (m.t === "gap") { gapSeen = true; }
-    else if (m.t === "peers") { peers = m.n || 0; emit(); }
-    else if (m.t === "ack") { var before = P.outbox.length; P.outbox = P.outbox.filter(function (o) { return o.id !== m.id; }); if (P.outbox.length !== before) { save(); emit(); } }
-    else if (m.t === "msg") { await onEnvelope(m); }
-    else if (m.t === "err") { /* connection is closed right after with a code */ }
-  }
-
-  async function onEnvelope(m) {
-    var inner = null;
-    try {
-      var pt = keys.soft ? HexSoftCrypto.gcmDecrypt(keys.aes, unb64u(m.iv), TE.encode(parseCode(P.code).shop), unb64u(m.ct))
-        : await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64u(m.iv), additionalData: TE.encode(parseCode(P.code).shop) }, keys.aes, unb64u(m.ct));
-      inner = JSON.parse(TD.decode(pt));
-    } catch (e) { inner = null; }
-    if (inner && inner.dev !== P.dev && typeof inner.type === "string" && inner.type.length <= 40 && typeof inner.mid === "string") {
-      if (P.seen.indexOf(inner.mid) === -1) {
-        P.seen.push(inner.mid); if (P.seen.length > KEEP_SEEN) P.seen.splice(0, P.seen.length - KEEP_SEEN);
-        if (inner.type === "SYNC_PING") { send("SYNC_PONG", { nonce: inner.payload && inner.payload.nonce }, true); }
-        else if (inner.type === "SYNC_PONG") { var t = pendingTests[inner.payload && inner.payload.nonce]; if (t) t(inner); }
-        else if (opts && opts.onMessage) { try { opts.onMessage({ source: inner.source, type: inner.type, payload: inner.payload, ts: inner.ts, from: inner.dev }); } catch (e) { try { console.error("HexSync handler", e); } catch (_) {} } }
-      }
-    }
-    if (typeof m.seq === "number" && m.seq > P.lastSeq) P.lastSeq = m.seq;
-    save();
-  }
-
-  /* ---------- sending ---------- */
-  async function seal(inner) {
-    var iv = rnd(12), shop = parseCode(P.code).shop;
-    var ct = keys.soft ? HexSoftCrypto.gcmEncrypt(keys.aes, iv, TE.encode(shop), TE.encode(JSON.stringify(inner)))
-      : await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv, additionalData: TE.encode(shop) }, keys.aes, TE.encode(JSON.stringify(inner)));
-    return { id: inner.mid, iv: b64u(iv), ct: b64u(new Uint8Array(ct)) };
-  }
-  function send(type, payload, internal) {
-    if (!P || !P.code || !keys) return null;
-    var mid = rid(12), inner = { mid: mid, dev: P.dev, source: opts.source, type: type, payload: payload === undefined ? {} : payload, ts: Date.now() };
-    chain = chain.then(async function () {
-      var env = await seal(inner);
-      if (!internal) { P.outbox.push(env); if (P.outbox.length > KEEP_OUTBOX) P.outbox.splice(0, P.outbox.length - KEEP_OUTBOX); save(); emit(); }
-      if (ws && ws.readyState === 1 && status === "online") { try { ws.send(JSON.stringify({ t: "pub", id: env.id, iv: env.iv, ct: env.ct })); } catch (e) {} }
-    }).catch(function () {});
-    return mid;
-  }
-  function flushOutbox() { if (!ws || ws.readyState !== 1) return; P.outbox.forEach(function (e) { try { ws.send(JSON.stringify({ t: "pub", id: e.id, iv: e.iv, ct: e.ct })); } catch (x) {} }); }
-
-  /* ---------- public API ---------- */
-  async function init(o) {
-    opts = o; storeKey = "hexsync_v1_" + o.app;
-    P = load() || { code: "", dev: rid(9), lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
-    if (!P.dev) P.dev = rid(9);
-    mountUi();
-    if (P.code) { var pc = parseCode(P.code); if (pc) { keys = await deriveKeys(pc.key); connect(); } else { P.code = ""; save(); } }
-    else setStatus("unlinked");
-    emit();
-    if (LOCAL && o.role === "office") localSetup();
-  }
-  async function link(code) {
-    var pc = parseCode(code);
-    if (!pc) return { ok: false, error: "That code is not valid. Check it and try again (it starts with HXS1)." };
-    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
-    keys = await deriveKeys(pc.key);
-    P = { code: formatCode(pc.shop, pc.key), dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
-    save(); backoff = 1000; closeOnOnline = true; connect();
-    return { ok: true };
-  }
-  function unlink() {
-    clearTimers(); if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
-    keys = null; peers = 0;
-    P = { code: "", dev: P ? P.dev : rid(9), addr: P ? P.addr || "" : "", lastSeq: 0, hasHistory: false, seen: [], outbox: [] };
-    save(); setStatus("unlinked"); emit();
-  }
-  function setAddr(a) {
-    var c = cleanAddr(a);
-    if (!c) return { ok: false, error: "That address does not look right. It is numbers like 192.168.1.20 (the shop owner can read it from the Office Hub)." };
-    if (!P) return { ok: false, error: "Not ready yet." };
-    P.addr = c; save(); backoff = 1000;
-    if (ws) { try { ws.onclose = null; ws.close(); } catch (e) {} ws = null; }
-    clearTimers(); if (P.code && keys) connect(); else emit();
-    return { ok: true, addr: c };
-  }
-  var setupInfo = null;
-  async function localSetup() {         // Office Hub only: the hub (same PC) hands over the shop code and the PC's network addresses
-    try {
-      var r = await fetch("/v1/local-setup", { cache: "no-store" }); if (!r.ok) return;
-      var j = await r.json(); if (!j || !j.code) return; setupInfo = j;
-      if (!P.code || (parseCode(P.code) || {}).key !== (parseCode(j.code) || {}).key || (parseCode(P.code) || {}).shop !== (parseCode(j.code) || {}).shop) { await link(j.code); closeOnOnline = false; }
-      emit();
-    } catch (e) {}
-  }
-  function testLink() {
-    return new Promise(function (resolve) {
-      if (status !== "online") return resolve({ ok: false, reason: "offline" });
-      if (peers < 2) return resolve({ ok: false, reason: "alone" });
-      var nonce = rid(8), t0 = Date.now(), done = false;
-      var timer = setTimeout(function () { if (!done) { done = true; delete pendingTests[nonce]; resolve({ ok: false, reason: "timeout" }); } }, 8000);
-      pendingTests[nonce] = function (inner) { if (done) return; done = true; clearTimeout(timer); delete pendingTests[nonce]; resolve({ ok: true, ms: Date.now() - t0, from: inner.source }); };
-      send("SYNC_PING", { nonce: nonce }, true);
-    });
-  }
-
-  /* ---------- UI: a small status pill + a panel ---------- */
-  var pill = null, panel = null, panelOpen = false, testMsg = "", cssDone = false;
-  var STATE_TEXT = {
-    unlinked: ["#9aa7b5", "Not linked"], connecting: ["#fbbf24", "Connecting…"], online: ["#34d399", "Linked"], offline: ["#fbbf24", "Offline, saving here"],
-    suspended: ["#f87171", "Paused"], badkey: ["#f87171", "Code rejected"], unknown: ["#f87171", "Shop not found"], noconfig: ["#f87171", "Not set up"], noaddr: ["#fbbf24", "Needs hub address"], toomany: ["#fbbf24", "Too many devices"]
-  };
-  function css() {
-    if (cssDone) return; cssDone = true;
-    var st = document.createElement("style");
-    st.textContent = ".hxs-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border,rgba(154,167,181,.35));background:var(--surface2,rgba(12,15,20,.55));color:var(--text,#e8edf3);border-radius:999px;padding:4px 10px;font:600 11px system-ui,Arial,sans-serif;cursor:pointer;white-space:nowrap;line-height:1.2}" +
-      ".hxs-dot{width:8px;height:8px;border-radius:50%;display:inline-block}" +
-      ".hxs-float{position:fixed;top:6px;right:8px;z-index:2147482000}" +
-      ".hxs-back{position:fixed;inset:0;z-index:2147482500;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px;font-family:system-ui,Arial,sans-serif}" +
-      ".hxs-card{margin:auto;width:100%;max-width:440px;background:#151a22;border:1px solid #2a3340;border-radius:14px;padding:20px;color:#e8edf3}" +
-      ".hxs-card h3{margin:0 0 4px;font-size:18px}.hxs-sub{color:#9aa7b5;font-size:13px;line-height:1.45;margin:0 0 14px}" +
-      ".hxs-code{font:700 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;background:#0c0f14;border:1px solid #2a3340;border-radius:10px;padding:12px;word-break:break-all;white-space:pre-line;user-select:all;margin:6px 0 10px}" +
-      ".hxs-card textarea{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px}" +
-      ".hxs-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}" +
-      ".hxs-btn{flex:1;min-width:110px;padding:11px;border-radius:10px;border:1px solid #2a3340;background:#1d2530;color:#e8edf3;font:700 14px system-ui,Arial,sans-serif;cursor:pointer}" +
-      ".hxs-btn.p{background:#22d3ee;border-color:#22d3ee;color:#04222b}.hxs-btn.d{color:#f87171}" +
-      ".hxs-msg{font-size:13px;min-height:18px;margin-top:8px}";
-    document.head.appendChild(st);
-  }
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  function mountUi() {
-    css();
-    if (pill) return;
-    pill = el("button", "hxs-pill"); pill.type = "button"; pill.setAttribute("data-hexsync", "pill");
-    pill.addEventListener("click", function () { openPanel(); });
-    var slot = document.getElementById("hexSyncSlot");
-    if (slot) slot.appendChild(pill); else { pill.className += " hxs-float"; document.body.appendChild(pill); }
-    renderPill();
-  }
-  function renderPill() {
-    if (!pill) return;
-    var t = STATE_TEXT[status] || STATE_TEXT.unlinked, label = t[1];
-    if (status === "online") label = "Linked · " + Math.max(peers, 1) + " online";
-    if (P && P.outbox.length && status !== "online") label += " · " + P.outbox.length + " waiting";
-    pill.textContent = ""; var d = el("span", "hxs-dot"); d.style.background = t[0]; pill.appendChild(d); pill.appendChild(document.createTextNode(label));
-    pill.title = "Shop link status";
-  }
-  function openPanel() { panelOpen = true; testMsg = ""; renderPanel(); }
-  function closePanel() { panelOpen = false; renderPanel(); }
-  function plain(s) {
-    var m = {
-      unlinked: "This device is not linked to a shop yet.", connecting: "Connecting to the shop…", online: "Linked and live. Changes appear on the other devices within a second.",
-      offline: "No connection right now. Work is saved on this device and will send itself when the connection is back.",
-      suspended: "This shop's link is paused. Contact HEX Digital Labs.", badkey: "The shop code was rejected. It may have been reset. Get the current code from the shop owner.",
-      unknown: "This shop was not found. Check the code, or contact HEX Digital Labs.", noconfig: "This copy of the app has no sync address. Contact HEX Digital Labs.",
-      toomany: "This shop already has the maximum number of devices online.",
-      noaddr: "Enter the shop PC's address below (the shop owner can read it from the Office Hub). Your phone must be on the shop Wi-Fi."
-    };
-    if (LOCAL) {
-      m.offline = "Can't reach the shop PC. Check that your phone is on the shop Wi-Fi and the Office Hub is open on the PC. Work is saved here and sends itself when it reconnects.";
-      m.connecting = "Connecting to the shop PC…";
-      m.unknown = "The shop PC answered but this code is for a different shop. Check the code.";
-      m.badkey = "The shop PC rejected this code. It may have been changed. Get the current code from the Office Hub.";
-    }
-    return m[s] || "";
-  }
-  function renderPanel() {
-    if (!panelOpen) { if (panel) { panel.remove(); panel = null; } return; }
-    var keepText = panel && panel.querySelector("textarea") ? panel.querySelector("textarea").value : "";
-    var addrEl = panel && panel.querySelector("[data-hexsync=addr]"), keepAddr = addrEl ? addrEl.value : null;
-    if (panel) panel.remove();
-    panel = el("div", "hxs-back"); panel.addEventListener("click", function (e) { if (e.target === panel) closePanel(); });
-    var card = el("div", "hxs-card"); panel.appendChild(card);
-    card.appendChild(el("h3", "", "Shop link"));
-    card.appendChild(el("p", "hxs-sub", plain(status)));
-    var snap = info();
-    if (snap.queued) card.appendChild(el("p", "hxs-sub", snap.queued + " update" + (snap.queued === 1 ? "" : "s") + " waiting to send."));
-    if (LOCAL && opts.role !== "office") {
-      card.appendChild(el("div", "hxs-sub", "Shop PC address (on the shop Wi-Fi)"));
-      var ai = el("input"); ai.type = "text"; ai.setAttribute("autocomplete", "off"); ai.setAttribute("inputmode", "decimal"); ai.setAttribute("data-hexsync", "addr"); ai.placeholder = "192.168.1.20";
-      ai.value = keepAddr !== null ? keepAddr : (hubAddr() || ""); ai.style.cssText = "width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3340;background:#0c0f14;color:#e8edf3;font:600 15px ui-monospace,Menlo,Consolas,monospace;margin:6px 0 8px";
-      card.appendChild(ai);
-      var ab = el("button", "hxs-btn", "Save address"); ab.type = "button"; ab.setAttribute("data-hexsync", "saveaddr");
-      ab.addEventListener("click", function () { var r = setAddr(ai.value); testMsg = r.ok ? "Address saved." : r.error; renderPanel(); });
-      card.appendChild(ab);
-    }
-    if (LOCAL && opts.role === "office" && setupInfo && setupInfo.lan && setupInfo.lan.length) {
-      card.appendChild(el("div", "hxs-sub", "Phones and tablets: connect to this shop's Wi-Fi, then in the Android app enter this address (iPhone: open it in Safari):"));
-      card.appendChild(el("div", "hxs-code", setupInfo.lan.map(function (a) { return a + ":" + (setupInfo.port || HUB_PORT); }).join("\n")));
-    }
-    if (P && P.code) {
-      if (opts.role === "office") {
-        card.appendChild(el("div", "hxs-sub", "Shop code. Type or paste it into each phone or tablet once. Keep it private."));
-        card.appendChild(el("div", "hxs-code", P.code));
-        var cr = el("div", "hxs-row"); var cp = el("button", "hxs-btn", "Copy code"); cp.type = "button";
-        cp.addEventListener("click", function () { try { navigator.clipboard.writeText(P.code).then(function () { testMsg = "Code copied."; renderPanel(); }, function () { testMsg = "Select the code above and copy it."; renderPanel(); }); } catch (e) { testMsg = "Select the code above and copy it."; renderPanel(); } });
-        cr.appendChild(cp); card.appendChild(cr);
-      }
-      var row = el("div", "hxs-row");
-      var tb = el("button", "hxs-btn p", "Test sync"); tb.type = "button";
-      tb.addEventListener("click", function () {
-        testMsg = "Testing…"; renderPanel();
-        testLink().then(function (r) {
-          testMsg = r.ok ? "Working. The other device answered in " + (r.ms / 1000).toFixed(1) + " s." :
-            r.reason === "alone" ? "Connected, but no other device is online right now. Open the app on the other device and try again." :
-            r.reason === "offline" ? "Not connected right now." : "The other device did not answer. Make sure it is open and linked.";
-          renderPanel();
-        });
-      });
-      var ub = el("button", "hxs-btn d", "Unlink this device"); ub.type = "button";
-      ub.addEventListener("click", function () { if (confirm("Unlink this device from the shop? Updates will stop until you link it again.")) { unlink(); testMsg = ""; } });
-      row.appendChild(tb); row.appendChild(ub); card.appendChild(row);
-    } else {
-      card.appendChild(el("div", "hxs-sub", "Enter the shop code from the Office Hub (it starts with HXS1)."));
-      var ta = el("textarea"); ta.rows = 3; ta.setAttribute("autocomplete", "off"); ta.spellcheck = false; ta.value = keepText; ta.setAttribute("data-hexsync", "code"); card.appendChild(ta);
-      var lb = el("button", "hxs-btn p", "Link this device"); lb.type = "button"; lb.setAttribute("data-hexsync", "link");
-      lb.addEventListener("click", function () { link(ta.value).then(function (r) { testMsg = r.ok ? "" : r.error; if (!r.ok) { renderPanel(); } }); });
-      card.appendChild(lb);
-    }
-    card.appendChild(el("div", "hxs-msg", testMsg));
-    var cb = el("button", "hxs-btn", "Close"); cb.type = "button"; cb.style.marginTop = "10px"; cb.style.width = "100%"; cb.addEventListener("click", closePanel); card.appendChild(cb);
-    document.body.appendChild(panel);
-  }
-
+  var BOX = "hexdemo:wrenchflow:", me = "", src = "", onMsg = null, bc = null, busy = false;
+  function other() { return me === "office" ? "field" : "office"; }
+  function read(k) { try { return JSON.parse(localStorage.getItem(BOX + k) || "[]"); } catch (e) { return []; } }
+  function write(k, v) { try { localStorage.setItem(BOX + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  async function drain() { if (busy || !onMsg) return; busy = true; try { for (;;) { var l = read(me); if (!l.length) break; var m = l.shift(); write(me, l); try { await onMsg(m); } catch (e) { console.error(e); } } } finally { busy = false; } }
   window.HexSync = {
-    init: init, link: link, unlink: unlink, send: send, testLink: testLink, info: info, openPanel: openPanel,
-    onStatus: function (f) { listeners.push(f); },
-    isLinked: function () { return !!(P && P.code); },
-    setAddr: setAddr, mode: function () { return LOCAL ? "local" : "cloud"; }, hubAddress: function () { return cleanAddr(hubAddr()); },
-    _parseCode: parseCode, _formatCode: formatCode
+    isLinked: function () { return true; }, info: function () { return { state: "online", queued: 0 }; }, onStatus: function () {},
+    send: function (type, payload) { var l = read(other()); l.push({ type: type, payload: payload, source: src, ts: Date.now() }); while (l.length > 80) l.shift(); if (!write(other(), l)) write(other(), l.filter(function (m) { return m.type !== "PHOTO"; })); try { if (bc) bc.postMessage(1); } catch (e) {} },
+    init: function (o) {
+      me = o.role === "office" ? "office" : "field"; src = o.source; onMsg = o.onMessage; try { bc = new BroadcastChannel(BOX); bc.onmessage = drain; } catch (e) {} window.addEventListener("storage", function (e) { if (e.key === BOX + me) drain(); });
+      var s = document.getElementById("hexSyncSlot"); if (s) s.innerHTML = '<button class="demo-pill" onclick="HexSync.openPanel()"><i></i>Linked</button>'; setTimeout(function () { o.onReady({ first: me === "field" }); drain(); }, 60);
+    },
+    openPanel: function () { openModal("How linking works", '<p class="ask">In the real apps, each phone links to the shop PC once with a private shop code. After that they talk over your own Wi-Fi, with no internet. In this demo, the two apps are linked through your browser instead.</p><button class="btn btn-primary btn-lg wide" onclick="closeModal()">Got it</button>'); }
   };
-})();
-
-</script>
-<script>
-const STORAGE_KEY = "wrenchflow_tech_app_v200";
-
-const DVI_POINTS = [
-  "Front Brake Pads & Rotors",
-  "Rear Brake Pads & Rotors",
-  "Tire Tread & Pressure",
-  "Suspension & Steering Links",
-  "Engine Oil & Coolant Levels",
-  "Battery & Charging Test",
-  "Lights, Wipers & Horn",
-  "Undercarriage & Exhaust Leaks"
-];
-const CANNED_NOTES = ["Pads < 2mm", "Rotor Grooved", "Fluid Dark", "Leak Spotted", "Tread Low", "Torqued OK"];
-const QUICK_LOGS = ["Torqued to Spec", "Test Driven OK", "Fluid Topped Off", "Bay Cleaned"];
-
-
-function createInitialState() {
-  return {
-    theme: "dark",
-    gloveMode: false,
-    offlineMode: false,
-    techs: [],
-    jobs: [],
-    syncQueue: [],
-    syncLog: []
-  };
-}
-
-let state = loadState();
-let currentTech = null;
-let activeTab = "jobs";
-let jobFilter = "mine";
-let selectedJobId = state.jobs[0]?.id || null;
-let jobSubTab = "dvi";
-let pinBuffer = "";
-let timerRunning = false;
-let timerSec = 0;
-let timerInterval = null;
-let undoFnRef = null;
-let toastTmr = null;
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return Object.assign(createInitialState(), JSON.parse(raw));
-  } catch(e) {}
-  return createInitialState();
-}
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-  catch(e) { try { showToast("This device is out of storage space. Send finished jobs to the office and remove old photos."); } catch(_) {} }
-}
-/* BRAND (accent colour + shop name) — pushed from the Office Hub's Owner Settings */
-const DEFAULT_ACCENT = "#f59e0b";
-function cleanAccent(v) { return (typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : DEFAULT_ACCENT; }
-function accentTextColor(hex) {
-  const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  return (0.2126*r + 0.7152*g + 0.0722*b) / 255 > 0.6 ? "#0b0e14" : "#ffffff";
-}
-function applyBrand() {
-  const b = (state && state.brand) || {};
-  const c = cleanAccent(b.accent);
-  const root = document.documentElement.style;
-  root.setProperty("--accent", c);
-  root.setProperty("--accent-fg", accentTextColor(c));
-  const n = parseInt(c.slice(1), 16);
-  root.setProperty("--accent-rgb", ((n >> 16) & 255) + "," + ((n >> 8) & 255) + "," + (n & 255));
-  const t = document.getElementById("brandTitle");
-  const name = typeof b.shopName === "string" ? b.shopName.trim().slice(0, 60) : "";
-  if (t) t.textContent = name || "WrenchFlow Tech App";
-  const sub = document.getElementById("brandSub");
-  if (sub) sub.textContent = (name ? "Tech App · " : "") + "Employee PIN Clock-In";
-}
-function requestBrand() {
-  try { if (window.HexSync) HexSync.send("RESYNC_REQUEST", {}); } catch(e) {}
-}
-function linkedToShop() { try { return !!(window.HexSync && HexSync.isLinked()); } catch(e) { return false; } }
-function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function clean(s, max) { return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/[<>]/g, "").trim().slice(0, max || 80); }
-function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
-function showToast(msg, undoFn) {
-  document.getElementById("toastMsg").textContent = msg;
-  undoFnRef = undoFn || null;
-  document.getElementById("toastUndoBtn").classList.toggle("hidden", !undoFn);
-  const el = document.getElementById("toast");
-  el.classList.remove("hidden");
-  clearTimeout(toastTmr);
-  toastTmr = setTimeout(() => { el.classList.add("hidden"); undoFnRef = null; }, 5000);
-}
-function runUndo() { if (undoFnRef) { undoFnRef(); undoFnRef = null; } document.getElementById("toast").classList.add("hidden"); }
-
-/* SYNC & BROADCAST */
-function sendPacket(type, payload, label) {
-  const pkt = { id: "PKT-" + Date.now(), time: nowStr(), type, payload, label };
-  if (state.offlineMode) {
-    state.syncQueue.push(pkt);
-    saveState(); renderApp();
-    showToast(`Queued offline (${state.syncQueue.length} waiting)`);
-    return;
+  window.demoReset = async function () { try { localStorage.removeItem(BOX + "office"); localStorage.removeItem(BOX + "field"); await HexStore.wipe([]); } catch (e) {} location.reload(); };
+  window.demoType = function (t) { setType(t); state.settings.lockOn = true; saveState(); S.mode = "day"; enter(owner()); showToast("Now set up as: " + APP.types.find(function (x) { return x.id === t; }).name); drawStrip(); };
+  function drawStrip() {
+    if (!window.__office) return; var d = document.getElementById("demoStrip"); if (!d) { d = document.createElement("div"); d.id = "demoStrip"; document.body.insertBefore(d, document.body.firstChild); }
+    var types = window.__office ? '<label>See it as <select onchange="demoType(this.value)">' + APP.types.map(function (t) { return '<option value="' + t.id + '"' + (state && state.settings.type === t.id ? " selected" : "") + ">" + t.name + "</option>"; }).join("") + '</select></label><button onclick="openWizard()">Try the setup</button>' : "";
+    d.innerHTML = "<span><b>Demo</b><em> with made-up data. Nothing leaves this browser.</em></span>" + types + '<button onclick="demoReset()">Start over</button>';
   }
-  try { if (window.HexSync) HexSync.send(type, payload); } catch(e) {}
-  state.syncLog.unshift({ time: pkt.time, text: linkedToShop() ? `Sent to Office Hub: ${label}` : `Saved on this device (not linked to an Office Hub): ${label}` });
-  saveState();
+  function chips() {
+    var l = window.__office ? state.users : state.staff, pad = document.querySelector("#pinGate .pin-pad"); if (!pad || document.getElementById("demoPins")) return;
+    var b = document.createElement("div"); b.id = "demoPins"; b.innerHTML = "<div>Sign in as</div>" + l.filter(function (u) { return u.pin; }).map(function (u) { return '<button onclick="' + (window.__office ? "signIn" : "tryPin") + "('" + u.pin + "')\"><b>" + esc(u.name) + "</b><small>" + esc(u.roleTitle || u.role) + "</small><code>" + u.pin + "</code></button>"; }).join("") + (window.__office ? "" : '<button class="again" onclick="demoReset()">Start the demo over</button>'); pad.parentNode.appendChild(b);
+  }
+  document.addEventListener("DOMContentLoaded", function () { var n = 0, t = setInterval(function () { if (typeof state !== "undefined" && state && (state.users || (state.staff && state.staff.length))) { clearInterval(t); window.__office = !!state.users; drawStrip(); chips(); } else if (++n > 100) clearInterval(t); }, 60); });
+})();
+function demoPic(label, colour, kind) {
+  const c = document.createElement("canvas"); c.width = 640; c.height = 440; const g = c.getContext("2d"), G = g.createLinearGradient(0, 0, 640, 440); G.addColorStop(0, "#1b2433"); G.addColorStop(1, "#0f1622"); g.fillStyle = G; g.fillRect(0, 0, 640, 440); g.strokeStyle = colour; g.fillStyle = colour; g.lineWidth = 12; g.lineCap = g.lineJoin = "round";
+  if (kind === "wheel") { [120, 70, 18].forEach((r) => { g.beginPath(); g.arc(320, 190, r, 0, 7); g.stroke(); }); for (let i = 0; i < 5; i++) { const a = i * 1.257; g.beginPath(); g.moveTo(320 + 24 * Math.cos(a), 190 + 24 * Math.sin(a)); g.lineTo(320 + 66 * Math.cos(a), 190 + 66 * Math.sin(a)); g.stroke(); } }
+  else if (kind === "battery") { g.strokeRect(200, 110, 240, 160); g.fillRect(236, 82, 40, 24); g.fillRect(364, 82, 40, 24); g.beginPath(); g.moveTo(240, 190); g.lineTo(280, 190); g.moveTo(360, 190); g.lineTo(400, 190); g.moveTo(380, 170); g.lineTo(380, 210); g.stroke(); }
+  else { g.beginPath(); g.ellipse(320, 200, 92, 84, 0, 0, 7); g.stroke(); [[-1, 1], [1, 1]].forEach(([s]) => { g.beginPath(); g.ellipse(320 + s * 104, 170, 28, 60, s * -0.35, 0, 7); g.stroke(); g.beginPath(); g.arc(320 + s * 34, 186, 9, 0, 7); g.fill(); }); g.beginPath(); g.ellipse(320, 226, 18, 12, 0, 0, 7); g.fill(); }
+  g.fillStyle = "#e2e8f0"; g.font = "700 32px system-ui, sans-serif"; g.textAlign = "center"; g.fillText(label, 320, 352); g.fillStyle = "#94a3b8"; g.font = "500 20px system-ui, sans-serif"; g.fillText("Sample picture", 320, 388); return c.toDataURL("image/jpeg", 0.8);
 }
-function toggleOfflineMode() {
-  state.offlineMode = !state.offlineMode;
-  if (!state.offlineMode && state.syncQueue.length > 0) {
-    const count = state.syncQueue.length;
-    state.syncQueue.forEach(p => {
-      try { if (window.HexSync) HexSync.send(p.type, p.payload); } catch(e) {}
-      state.syncLog.unshift({ time: nowStr(), text: `Sent to Office Hub: ${p.label}` });
+const demoRnd = (function () { let s = 11; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })(), pickOf = (l) => l[Math.floor(demoRnd() * l.length)];
+function workday(n) { const d = dayDate(n); return d.getDay() !== 0; }
+window.HEX_DEMO = async function () {
+  const raw = "{\"v\":21,\"theme\":\"dark\",\"big\":false,\"brand\":{\"accent\":\"#f59e0b\",\"shopName\":\"Apex Auto Works\",\"phone\":\"555-0100\",\"currency\":\"$\",\"unit\":\"km\",\"etEmail\":\"pay@apexauto.example\",\"features\":{\"presets\":true,\"photos\":true,\"specs\":true,\"gauge\":true,\"inspect\":true,\"flat\":true,\"sign\":true,\"custparts\":true,\"cores\":true,\"address\":true,\"callout\":false,\"onway\":true,\"roadpay\":true,\"bays\":true,\"team\":true,\"approvals\":true,\"stock\":true,\"credit\":true,\"books\":true,\"deposits\":true,\"week\":true,\"etransfer\":true,\"shopping\":true,\"reminders\":true},\"texts\":{\"ready\":\"Hi {name}, your {item} is ready at {shop}. The total is {total}.\",\"total\":\"Hi {name}, the total for your {item} is {total}. Thanks, {shop}\",\"onway\":\"Hi {name}, it's {shop}. I'm on my way and should be there in about {mins} minutes.\",\"booked\":\"Hi {name}, you're booked with {shop} for your {item}: {date} {time}. Reply here if that changes.\",\"etransfer\":\"Hi {name}, you can e-transfer {total} to {etransfer}. Thanks, {shop}\",\"remind\":\"Hi {name}, it's {shop}. Your {item} is due for service. Want me to book you in?\"},\"signText\":\"I'm asking {shop} to do this work on my {item}. The estimate is {total}. Please check with me before doing anything that costs more.\",\"suppliers\":[\"NAPA\",\"Carquest\",\"Canadian Tire\",\"RockAuto\"],\"extra\":{\"laborRate\":110,\"presets\":[{\"id\":\"p1\",\"name\":\"Oil change\"},{\"id\":\"p2\",\"name\":\"Seasonal tire swap\"},{\"id\":\"p3\",\"name\":\"Front brakes\"},{\"id\":\"p4\",\"name\":\"Diagnostic\"}]}},\"staff\":[{\"id\":\"owner-1\",\"name\":\"Alex R.\",\"role\":\"Shop Owner\",\"pin\":\"0000\",\"owner\":true,\"on\":0},{\"id\":\"tech-1\",\"name\":\"Austin F.\",\"role\":\"Lead Mechanic\",\"pin\":\"1111\",\"owner\":false,\"on\":0},{\"id\":\"tech-2\",\"name\":\"Jake M.\",\"role\":\"Mechanic\",\"pin\":\"2222\",\"owner\":false,\"on\":0},{\"id\":\"tech-3\",\"name\":\"Sarah B.\",\"role\":\"Service Advisor\",\"pin\":\"3333\",\"owner\":false,\"on\":0},{\"id\":\"tech-4\",\"name\":\"Devon K.\",\"role\":\"Apprentice\",\"pin\":\"4444\",\"owner\":false,\"on\":0}],\"jobs\":[{\"photos\":[],\"id\":\"j-4076\",\"re\":0,\"num\":\"WO-4076\",\"date\":\"@D4@\",\"time\":\"13:00\",\"place\":\"\",\"title\":\"2019 Ford F-150 XLT\",\"total\":189.75,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Marcus Reed\",\"phone\":\"555-0142\",\"address\":\"14 Pine Street\",\"noShows\":0},\"crew\":[{\"id\":\"tech-2\",\"name\":\"Jake M.\"}],\"lines\":[{\"label\":\"Rear brakes\",\"amount\":165}],\"status\":\"Waiting\",\"vehicle\":{\"name\":\"2019 Ford F-150 XLT\",\"plate\":\"JKL 482\",\"vin\":\"1FTEW1EP5KFA40821\",\"next\":\"Rear pads are at 4 mm. Do them next visit.\",\"specs\":[[\"Oil weight\",\"5W-20\"],[\"Oil capacity\",\"5.7 L\"],[\"Lug nut torque\",\"204 Nm\"],[\"Tire size\",\"275/65R18\"]]},\"concern\":\"Rear brakes\",\"work\":\"\",\"miles\":\"\",\"inspect\":{},\"gauge\":{}},{\"photos\":[],\"id\":\"j-4077\",\"re\":0,\"num\":\"WO-4077\",\"date\":\"@D1@\",\"time\":\"10:00\",\"place\":\"\",\"title\":\"2014 Subaru Outback\",\"total\":126.5,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Tom Gallant\",\"phone\":\"555-0133\",\"address\":\"\",\"noShows\":0},\"crew\":[{\"id\":\"tech-1\",\"name\":\"Austin F.\"}],\"lines\":[{\"label\":\"Diagnostic\",\"amount\":110}],\"status\":\"Waiting\",\"vehicle\":{\"name\":\"2014 Subaru Outback\",\"plate\":\"TGL 902\",\"vin\":\"\",\"next\":\"\",\"specs\":[]},\"concern\":\"Check engine light\",\"work\":\"\",\"miles\":\"\",\"inspect\":{},\"gauge\":{}},{\"photos\":[],\"id\":\"j-4078\",\"re\":0,\"num\":\"WO-4078\",\"date\":\"@D1@\",\"time\":\"09:00\",\"place\":\"\",\"title\":\"2016 Toyota Corolla\",\"total\":94.88,\"paid\":30,\"signed\":\"\",\"client\":{\"name\":\"Priya Nair\",\"phone\":\"555-0120\",\"address\":\"33 Elm Court\",\"noShows\":1},\"crew\":[{\"id\":\"tech-4\",\"name\":\"Devon K.\"}],\"lines\":[{\"label\":\"Seasonal tire swap\",\"amount\":82.5}],\"status\":\"Waiting\",\"vehicle\":{\"name\":\"2016 Toyota Corolla\",\"plate\":\"PRN 416\",\"vin\":\"\",\"next\":\"\",\"specs\":[[\"Oil weight\",\"0W-20\"]]},\"concern\":\"Seasonal tire swap\",\"work\":\"\",\"miles\":\"\",\"inspect\":{},\"gauge\":{}},{\"photos\":[],\"id\":\"j-4079\",\"re\":0,\"num\":\"WO-4079\",\"date\":\"@D-12@\",\"time\":\"\",\"place\":\"\",\"title\":\"2020 Ram ProMaster\",\"total\":220.8,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Metro Express Vans\",\"phone\":\"555-0198\",\"address\":\"8 Depot Lane\",\"noShows\":0},\"crew\":[{\"id\":\"tech-2\",\"name\":\"Jake M.\"}],\"lines\":[{\"label\":\"Sway bar links\",\"amount\":110},{\"label\":\"Sway bar links (pair)\",\"amount\":82}],\"status\":\"Ready\",\"vehicle\":{\"name\":\"2020 Ram ProMaster\",\"plate\":\"MEV 109\",\"vin\":\"\",\"next\":\"\",\"specs\":[]},\"concern\":\"Front end noise\",\"work\":\"Sway bar links, both sides.\",\"miles\":\"\",\"inspect\":{},\"gauge\":{}},{\"photos\":[],\"id\":\"j-4085\",\"re\":0,\"num\":\"WO-4085\",\"date\":\"@D0@\",\"time\":\"11:00\",\"place\":\"Bay 4, quick lube\",\"title\":\"2017 Chevy Silverado 2500\",\"total\":369.73,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Summit Landscaping\",\"phone\":\"555-0164\",\"address\":\"\",\"noShows\":0},\"crew\":[{\"id\":\"tech-4\",\"name\":\"Devon K.\"}],\"lines\":[{\"label\":\"Battery and charging check\",\"amount\":82.5},{\"label\":\"AGM battery\",\"amount\":239}],\"status\":\"In Progress\",\"vehicle\":{\"name\":\"2017 Chevy Silverado 2500\",\"plate\":\"SML 221\",\"vin\":\"1GC1KWEG8HF122109\",\"next\":\"\",\"specs\":[]},\"concern\":\"Battery test and winter top-up\",\"work\":\"\",\"miles\":\"\",\"inspect\":{},\"gauge\":{}},{\"photos\":[],\"id\":\"j-4084\",\"re\":0,\"num\":\"WO-4084\",\"date\":\"@D0@\",\"time\":\"09:00\",\"place\":\"Bay 2, alignment\",\"title\":\"2018 Honda CR-V EX\",\"total\":300.73,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Elena Vance\",\"phone\":\"555-0177\",\"address\":\"\",\"noShows\":0},\"crew\":[{\"id\":\"tech-2\",\"name\":\"Jake M.\"}],\"lines\":[{\"label\":\"Tie rod end\",\"amount\":82.5},{\"label\":\"Alignment\",\"amount\":110},{\"label\":\"Front tie rod end, right\",\"amount\":69}],\"status\":\"Ready\",\"vehicle\":{\"name\":\"2018 Honda CR-V EX\",\"plate\":\"HND 883\",\"vin\":\"2HKRW2H58JH612883\",\"next\":\"\",\"specs\":[[\"Oil weight\",\"0W-20\"],[\"Oil capacity\",\"3.7 L\"],[\"Lug nut torque\",\"108 Nm\"]]},\"concern\":\"Pulls a little to the right\",\"work\":\"New right front tie rod end. Four-wheel alignment.\",\"miles\":\"99,980\",\"inspect\":{\"0\":{\"st\":\"pass\",\"note\":\"\"},\"1\":{\"st\":\"pass\",\"note\":\"\"},\"2\":{\"st\":\"attn\",\"note\":\"Tread low\"},\"3\":{\"st\":\"pass\",\"note\":\"\"},\"4\":{\"st\":\"pass\",\"note\":\"\"},\"5\":{\"st\":\"pass\",\"note\":\"\"},\"6\":{\"st\":\"pass\",\"note\":\"\"},\"7\":{\"st\":\"pass\",\"note\":\"\"}},\"gauge\":{\"lf\":{\"c\":\"g\",\"mm\":5},\"rf\":{\"c\":\"y\",\"mm\":4},\"lr\":{\"c\":\"g\",\"mm\":5},\"rr\":{\"c\":\"g\",\"mm\":5}}},{\"photos\":[],\"id\":\"j-4083\",\"re\":0,\"num\":\"WO-4083\",\"date\":\"@D0@\",\"time\":\"10:30\",\"place\":\"Bay 3, heavy duty\",\"title\":\"2021 Ford Transit 250\",\"total\":618.7,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Metro Express Vans\",\"phone\":\"555-0198\",\"address\":\"8 Depot Lane\",\"noShows\":0},\"crew\":[{\"id\":\"tech-1\",\"name\":\"Austin F.\"}],\"lines\":[{\"label\":\"Fleet service\",\"amount\":110},{\"label\":\"Rear brakes\",\"amount\":165},{\"label\":\"Oil and filter kit\",\"amount\":68},{\"label\":\"Rear brake kit\",\"amount\":195}],\"status\":\"Waiting\",\"vehicle\":{\"name\":\"2021 Ford Transit 250\",\"plate\":\"MEV 104\",\"vin\":\"1FTYR2XM7MKA84200\",\"next\":\"\",\"specs\":[[\"Oil weight\",\"5W-30\"],[\"Oil capacity\",\"6.6 L\"]]},\"concern\":\"Fleet service and rear brakes\",\"work\":\"\",\"miles\":\"\",\"inspect\":{},\"gauge\":{}},{\"photos\":[],\"id\":\"j-4082\",\"re\":0,\"num\":\"WO-4082\",\"date\":\"@D0@\",\"time\":\"08:30\",\"place\":\"Bay 1, hoist\",\"title\":\"2019 Ford F-150 XLT\",\"total\":596.85,\"paid\":0,\"signed\":\"\",\"client\":{\"name\":\"Marcus Reed\",\"phone\":\"555-0142\",\"address\":\"14 Pine Street\",\"noShows\":0},\"crew\":[{\"id\":\"tech-1\",\"name\":\"Austin F.\"},{\"id\":\"tech-2\",\"name\":\"Jake M.\"}],\"lines\":[{\"label\":\"Front brakes\",\"amount\":220},{\"label\":\"Front ceramic brake pads\",\"amount\":89},{\"label\":\"Front slotted rotors (pair)\",\"amount\":210}],\"status\":\"In Progress\",\"vehicle\":{\"name\":\"2019 Ford F-150 XLT\",\"plate\":\"JKL 482\",\"vin\":\"1FTEW1EP5KFA40821\",\"next\":\"Rear pads are at 4 mm. Do them next visit.\",\"specs\":[[\"Oil weight\",\"5W-20\"],[\"Oil capacity\",\"5.7 L\"],[\"Lug nut torque\",\"204 Nm\"],[\"Tire size\",\"275/65R18\"]]},\"concern\":\"Grinding noise from the front right when braking. Steering wheel shakes.\",\"work\":\"Front pads and rotors.\",\"miles\":\"147,170\",\"inspect\":{\"0\":{\"st\":\"fail\",\"note\":\"Pads under 3 mm\"},\"1\":{\"st\":\"attn\",\"note\":\"\"},\"2\":{\"st\":\"pass\",\"note\":\"\"},\"3\":{\"st\":\"pass\",\"note\":\"\"},\"4\":{\"st\":\"pass\",\"note\":\"\"}},\"gauge\":{\"lf\":{\"c\":\"g\",\"mm\":6},\"rf\":{\"c\":\"g\",\"mm\":6},\"bf\":{\"c\":\"r\",\"mm\":1.5},\"br\":{\"c\":\"y\",\"mm\":4}}}],\"shifts\":{},\"buys\":[],\"shop\":[{\"id\":\"b-d1\",\"text\":\"Brake cleaner, 1 case\",\"supplier\":\"NAPA\",\"for\":\"\",\"done\":false},{\"id\":\"b-d2\",\"text\":\"Caliper, right front\",\"supplier\":\"Carquest\",\"for\":\"2019 Ford F-150 XLT\",\"done\":false},{\"id\":\"b-d3\",\"text\":\"Nitrile gloves, large\",\"supplier\":\"\",\"for\":\"\",\"done\":false}],\"sent\":[]}";
+  const st = JSON.parse(raw.replace(/@D(-?\d+)@/g, (m, n) => addDays(dayStr(), +n)).replace(/@N(-?\d+)@/g, (m, n) => niceDay(addDays(dayStr(), +n))));
+  const j = st.jobs.find((x) => x.id === "j-4082"); j.photos = [{ id: "ph-t1", type: "before", sent: true }]; await HexStore.putPhoto("ph-t1", demoPic("Worn brake pad", "#ef4444", "wheel")); j.asks = [{ reqId: "rq-d1", item: "Brake caliper, right front", note: "The piston is seized.", st: "Waiting" }]; j.notes2 = [{ at: Date.now() - 40 * 6e4, by: "Austin F.", text: "Wheel's off. The caliper piston is seized." }]; return st;
+};
+</script>
+<script>/*HEXCORE-LIB 2.2.0*/
+/* HEX Core. Shared by the Office Hubs and the phone apps: saving, photos, dates, texts, voice, files.
+ * Data is kept in IndexedDB (room for years of jobs and photos). Older data in localStorage is picked up automatically. */
+const HexStore = (function () {
+  let db = null, useIdb = true, busy = false, next = null, failed = false, key = "", marked = false, stopped = false;
+  const waiters = [];
+  function open() {
+    return new Promise((res) => {
+      let done = false; const end = (v) => { if (!done) { done = true; res(v); } };
+      try {
+        const r = indexedDB.open("hex_" + key, 1);
+        r.onupgradeneeded = () => { r.result.createObjectStore("kv"); r.result.createObjectStore("photos"); };
+        r.onsuccess = () => { db = r.result; db.onversionchange = () => db.close(); end(true); };
+        r.onerror = () => end(false); r.onblocked = () => end(false);
+        setTimeout(() => end(false), 6000);
+      } catch (e) { end(false); }
     });
-    state.syncQueue = [];
-    showToast(`Back online. ${count} queued update(s) sent.`);
-  } else {
-    showToast(state.offlineMode ? "Offline Bay Mode ON — Saving locally" : "Online");
   }
-  saveState(); renderApp();
-}
-
-function applyRoster(list) {
-  if (!Array.isArray(list) || !list.length) return;
-  const old = new Map(state.techs.map(t => [t.id, t]));
-  const next = [];
-  list.slice(0, 60).forEach(r => {
-    if (!r || typeof r.id !== "string" || !/^\d{4}$/.test(String(r.pin || ""))) return;
-    const prev = old.get(r.id);
-    next.push({ id: r.id.slice(0, 40), name: clean(r.name, 40) || "Tech", role: clean(r.role, 30) || "Mechanic", pin: String(r.pin), clockedInAt: prev ? prev.clockedInAt : null, fromOffice: true });
-  });
-  if (!next.length) return;
-  state.techs = next;
-  if (currentTech) {
-    const still = next.find(t => t.id === currentTech.id);
-    if (still) currentTech = still;
-    else { currentTech = null; selectedJobId = null; document.getElementById("appShell").classList.add("hidden"); document.getElementById("pinGate").classList.remove("hidden"); }
+  function tx(store, mode, fn) {
+    return new Promise((res, rej) => {
+      try {
+        const t = db.transaction(store, mode), q = fn(t.objectStore(store));
+        t.oncomplete = () => res(q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error("aborted"));
+      } catch (e) { rej(e); }
+    });
   }
-  saveState();
-  if (!currentTech) renderPinGate(); else renderApp();
-}
-function handleOfficeMessage(msg) {
-  if (msg.source !== "office") return;
-  if (msg.type === "NEW_DISPATCH") {
-    const w = msg.payload || {};
-    if (w.id && !state.jobs.some(j => j.id === w.id)) {
-      state.jobs.unshift({
-        id: w.id, vehicle: w.vehicle, plate: w.plate, vin: w.vin || "VIN-ON-FILE",
-        mileage: w.mileage || "—", bay: w.bay, status: "Active", concern: w.concern,
-        handoff: "", crew: w.crew || [], dvi: {}, photos: [], parts: [], logs: []
-      });
-      state.syncLog.unshift({ time: nowStr(), text: `Received new dispatch ${w.id} from Office Hub` });
-      saveState(); renderApp();
-      showToast(`New Office Dispatch: ${w.id} (${w.vehicle})`);
+  /* A tiny marker outside the database. If it says there is data but the data won't open, we stop and say so instead of starting over. */
+  const known = () => { try { return localStorage.getItem(key + ":here") === "1"; } catch (e) { return false; } };
+  function mark(on) { try { if (on) localStorage.setItem(key + ":here", "1"); else localStorage.removeItem(key + ":here"); marked = on; } catch (e) {} }
+  const put = (s) => tx("kv", "readwrite", (o) => o.put(s, "state"));
+  function setFailed(v) { if (v !== failed) { failed = v; try { document.dispatchEvent(new CustomEvent("hexstore", { detail: { failed } })); } catch (e) {} } }
+  async function pump() {
+    if (busy) return; busy = true;
+    while (next !== null) {
+      const s = next; next = null;
+      if (stopped) continue;
+      try { if (!useIdb) localStorage.setItem(key, s); else { try { await put(s); } catch (e) { if (!(await open())) throw e; await put(s); } if (!marked) mark(true); } setFailed(false); }
+      catch (e) { setFailed(true); }
     }
-  } else if (msg.type === "BRAND") {
-    const p = msg.payload || {};
-    state.brand = { accent: cleanAccent(p.accent), shopName: typeof p.shopName === "string" ? p.shopName.slice(0, 60) : "" };
-    saveState(); applyBrand();
-  } else if (msg.type === "ROSTER") {
-    applyRoster((msg.payload || {}).techs);
-  } else if (msg.type === "PARTS_APPROVED") {
-    const p = msg.payload || {};
-    const job = state.jobs.find(j => j.id === p.woId);
-    if (job) {
-      const pr = job.parts.find(x => x.item === p.item);
-      if (pr) pr.status = "Approved";
+    busy = false; waiters.splice(0).forEach((f) => f(!failed));
+  }
+  return {
+    async load(k, legacy) {
+      key = k; useIdb = await open();
+      let raw = null; const had = known();
+      if (useIdb) { try { raw = await tx("kv", "readonly", (o) => o.get("state")); } catch (e) { if (had) throw new Error("read"); useIdb = false; } } else if (had) throw new Error("open");
+      if (raw) mark(true); else if (had) throw new Error("gone");
+      if (!raw) { try { raw = localStorage.getItem(k); } catch (e) {} }
+      for (const l of legacy || []) { if (raw) break; try { raw = localStorage.getItem(l); } catch (e) {} }
+      try { return raw ? JSON.parse(raw) : null; } catch (e) { throw new Error("broken"); }
+    },
+    save(obj) { next = JSON.stringify(obj); pump(); },
+    flush() { return busy || next !== null ? new Promise((r) => waiters.push(r)) : Promise.resolve(!failed); },
+    failed: () => failed, stop() { stopped = true; },
+    /* "Start fresh" after trouble: the old copy is set aside, not erased */
+    async setAside() { mark(false); try { if (useIdb && db) { const old = await tx("kv", "readonly", (o) => o.get("state")); if (old) await tx("kv", "readwrite", (o) => { o.put(old, "state-old"); return o.delete("state"); }); } } catch (e) {} },
+    async putPhoto(id, src) { if (useIdb) return tx("photos", "readwrite", (o) => o.put(src, id)); localStorage.setItem(key + ":ph:" + id, src); },
+    async getPhoto(id) { try { return useIdb ? await tx("photos", "readonly", (o) => o.get(id)) : localStorage.getItem(key + ":ph:" + id); } catch (e) { return null; } },
+    async delPhoto(id) { try { if (useIdb) await tx("photos", "readwrite", (o) => o.delete(id)); else localStorage.removeItem(key + ":ph:" + id); } catch (e) {} },
+    async clearPhotos() { try { if (useIdb) await tx("photos", "readwrite", (o) => o.clear()); } catch (e) {} },
+    /* Daily safety copies: your data (not photos) as it was at the start of each day, last 7 days */
+    async safePut(day, rec) { if (!useIdb) return; try { await tx("kv", "readwrite", (o) => o.put(rec, "safe:" + day)); const l = (await this.safeDays()).filter((d) => /^\d/.test(d)); for (const d of l.slice(7)) await tx("kv", "readwrite", (o) => o.delete("safe:" + d)); } catch (e) {} },
+    async safeDays() { try { return (await tx("kv", "readonly", (o) => o.getAllKeys())).filter((k) => /^safe:/.test(k)).map((k) => k.slice(5)).sort().reverse(); } catch (e) { return []; } },
+    async safeGet(day) { try { return await tx("kv", "readonly", (o) => o.get("safe:" + day)); } catch (e) { return null; } },
+    async wipe(legacy) {
+      next = null; await this.flush(); mark(false);
+      try { if (useIdb) { await tx("kv", "readwrite", (o) => o.clear()); await tx("photos", "readwrite", (o) => o.clear()); } } catch (e) {}
+      [key].concat(legacy || []).forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
     }
-    state.syncLog.unshift({ time: nowStr(), text: `Office Approved: ${p.item} (${p.woId})` });
-    saveState(); renderApp();
-    showToast(`Green Light! Office approved ${p.item}`);
-  }
-}
-
-/* PIN LOGIN */
-const WEAK_PINS = ["0000","1111","2222","3333","4444","5555","6666","7777","8888","9999","1234","4321","1212","2580"];
-function renderPinGate() {
-  const first = state.techs.length === 0, linked = linkedToShop();
-  document.getElementById("techSetup").classList.toggle("hidden", !(first && !linked));
-  document.getElementById("pinArea").classList.toggle("hidden", first);
-  const w = document.getElementById("waitOffice"); if (w) w.classList.toggle("hidden", !(first && linked));
-  const lb = document.getElementById("linkBlock"); if (lb) lb.classList.toggle("hidden", !first || linked);
-  updatePinDots();
-}
-function submitTechSetup() {
-  const err = (m) => { document.getElementById("tsErr").textContent = m; };
-  const name = clean(document.getElementById("tsName").value, 40), role = clean(document.getElementById("tsRole").value, 30) || "Mechanic";
-  const pin = document.getElementById("tsPin").value.trim(), pin2 = document.getElementById("tsPin2").value.trim();
-  if (!name) return err("Enter your name.");
-  if (!/^\d{4}$/.test(pin)) return err("The PIN must be exactly 4 digits.");
-  if (WEAK_PINS.includes(pin)) return err("Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits).");
-  if (pin !== pin2) return err("The two PINs do not match.");
-  state.techs.push({ id: "tech-" + Date.now(), name, role, pin, clockedInAt: null, admin: true });
-  saveState();
-  ["tsPin","tsPin2"].forEach(i => document.getElementById(i).value = "");
-  clockInWithPin(pin);
-}
-let pinFails = 0, pinLockUntil = 0;
-function updatePinDots() {
-  document.querySelectorAll("#pinDots .pin-dot").forEach((d,i) => d.classList.toggle("filled", i < pinBuffer.length));
-}
-function pinPress(d) {
-  if (pinBuffer.length >= 4) return;
-  pinBuffer += d; updatePinDots();
-  if (pinBuffer.length === 4) clockInWithPin(pinBuffer);
-}
-function pinClear() { pinBuffer = ""; document.getElementById("pinError").textContent = ""; updatePinDots(); }
-function pinBack() { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); }
-function clockInWithPin(pin) {
-  if (Date.now() < pinLockUntil) { document.getElementById("pinError").textContent = "Too many wrong PINs. Wait " + Math.ceil((pinLockUntil - Date.now()) / 1000) + "s."; pinBuffer = ""; updatePinDots(); return; }
-  const t = state.techs.find(x => x.pin === pin);
-  if (!t) {
-    pinFails++;
-    if (pinFails >= 5) { pinFails = 0; pinLockUntil = Date.now() + 30000; }
-    document.getElementById("pinError").textContent = pinLockUntil > Date.now() ? "Too many wrong PINs. Wait 30s." : "That PIN is not recognised.";
-    pinBuffer = ""; updatePinDots(); return;
-  }
-  pinFails = 0;
-  currentTech = t;
-  if (!t.clockedInAt) {
-    t.clockedInAt = Date.now();
-    sendPacket("SHIFT_CLOCK", { techName: t.name, action: "clocked in" }, `${t.name} Shift Clock-In`);
-  }
-  pinBuffer = "";
-  activeTab = "jobs";
-  jobFilter = "mine";
-  document.getElementById("pinGate").classList.add("hidden");
-  document.getElementById("appShell").classList.remove("hidden");
-  saveState(); renderApp();
-}
-
-function shiftDuration(ts) {
-  if (!ts) return "0h 00m";
-  const mins = Math.floor((Date.now() - ts) / 60000);
-  return `${Math.floor(mins/60)}h ${String(mins%60).padStart(2,"0")}m`;
-}
-setInterval(() => {
-  if (currentTech) document.getElementById("hdrTechText").textContent = `${esc(currentTech.name)} · ${shiftDuration(currentTech.clockedInAt)}`;
-}, 15000);
-
-/* RENDER APP */
-function renderApp() {
-  if (!currentTech) return;
-  document.documentElement.setAttribute("data-theme", state.theme);
-  document.body.classList.toggle("glove-mode", !!state.gloveMode);
-  document.getElementById("hdrTechText").textContent = `${esc(currentTech.name)} · ${shiftDuration(currentTech.clockedInAt)}`;
-
-  const sp = document.getElementById("syncPill");
-  sp.className = "sync-pill" + (state.offlineMode ? " offline" : "");
-  sp.textContent = state.offlineMode ? `● Offline (${state.syncQueue.length})` : "● Online";
-
-  ["jobs","active","sync"].forEach(t => document.getElementById("tab-" + t).classList.toggle("active", activeTab === t));
-  const job = state.jobs.find(j => j.id === selectedJobId);
-  document.getElementById("stickyFinish").classList.toggle("hidden", !(activeTab === "active" && job && job.status === "Active"));
-
-  const main = document.getElementById("mainView");
-  if (activeTab === "jobs") main.innerHTML = renderJobsTab();
-  else if (activeTab === "active") main.innerHTML = renderActiveJobTab();
-  else main.innerHTML = renderSyncTab();
-}
-function setTab(t) { activeTab = t; renderApp(); }
-
-function dviProgress(job) {
-  const done = Object.keys(job.dvi || {}).length;
-  if (done === 0) return { label: "DVI: Not Started", cls: "badge-muted" };
-  if (done >= DVI_POINTS.length) return { label: "DVI: Complete", cls: "badge-green" };
-  return { label: `DVI: ${done}/${DVI_POINTS.length}`, cls: "badge-amber" };
-}
-
-/* TAB 1: JOBS */
-function renderJobsTab() {
-  const list = state.jobs.filter(j => {
-    if (jobFilter === "sent") return j.status === "Sent to Office";
-    if (jobFilter === "mine") return j.status === "Active" && (j.crew || []).some(c => c.techId === currentTech.id);
-    return j.status === "Active";
-  });
-  return `
-    <div class="pill-row">
-      <button class="filter-pill ${jobFilter==='mine'?'active':''}" onclick="jobFilter='mine';renderApp()">My Assigned</button>
-      <button class="filter-pill ${jobFilter==='all'?'active':''}" onclick="jobFilter='all';renderApp()">All Shop Bays</button>
-      <button class="filter-pill ${jobFilter==='sent'?'active':''}" onclick="jobFilter='sent';renderApp()">Sent to Office</button>
-    </div>
-    ${list.length === 0 ? `<div class="card" style="color:var(--muted);">No jobs in this view. Jobs the office sends to you show up here.</div>` : list.map(j => {
-      const dp = dviProgress(j);
-      return `
-        <div class="card job-card" onclick="openJob('${j.id}')">
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
-              <strong style="color:var(--accent-ink);">${j.id}</strong>
-              <span class="badge badge-muted">${esc(j.bay)}</span>
-              <span class="badge ${dp.cls}">${dp.label}</span>
-            </div>
-            <div style="font-size:16px;font-weight:800;">${esc(j.vehicle)}</div>
-            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc([j.plate, j.mileage].filter(Boolean).join(" · ") || "No plate on file")}</div>
-            <div style="font-size:13px;margin-top:6px;">${esc(j.concern)}</div>
-            ${j.handoff ? `<div class="handoff-bar"><span>⚠ ${esc(j.handoff)}</span></div>` : ""}
-            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;">
-              ${(j.crew||[]).map(c => `<span class="chip">${esc(c.name)}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
-            </div>
-          </div>
-          <div class="chevron">›</div>
-        </div>
-      `;
-    }).join("")}
-  `;
-}
-function openJob(id) { selectedJobId = id; activeTab = "active"; renderApp(); }
-
-/* TAB 2: ACTIVE JOB */
-function renderActiveJobTab() {
-  const j = state.jobs.find(x => x.id === selectedJobId);
-  if (!j) return `<div class="card">Select a job from the Jobs tab.</div>`;
-  const m = String(Math.floor(timerSec/60)).padStart(2,"0");
-  const s = String(timerSec%60).padStart(2,"0");
-
-  return `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div>
-          <strong style="color:var(--accent-ink);">${j.id}</strong> · <span style="font-size:12px;color:var(--muted);">${esc(j.bay)}</span>
-          <div style="font-size:17px;font-weight:900;">${esc(j.vehicle)}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span style="font-family:monospace;font-weight:800;font-size:14px;">${m}:${s}</span>
-          <button class="btn btn-sm ${timerRunning?'btn-red':'btn-green'}" onclick="toggleWrenchTimer()">${timerRunning?'Pause & Log':'▶ Timer'}</button>
-        </div>
-      </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
-        ${j.plate ? `<button class="chip" onclick="copyChip('${esc(j.plate)}','Plate copied!')">Plate: ${esc(j.plate)} ⧉</button>` : ""}
-        ${j.vin ? `<button class="chip" onclick="copyChip('${esc(j.vin)}','VIN copied!')">VIN: ${esc(String(j.vin).slice(-8))} ⧉</button>` : ""}
-      </div>
-      <div class="handoff-bar">
-        <span>⚠ ${esc(j.handoff || "No shift handoff warning set.")}</span>
-        <button class="btn btn-sm btn-secondary" onclick="editHandoff('${j.id}')">Edit</button>
-      </div>
-    </div>
-
-    <div class="sub-nav">
-      <button class="sub-pill ${jobSubTab==='dvi'?'active':''}" onclick="jobSubTab='dvi';renderApp()">DVI</button>
-      <button class="sub-pill ${jobSubTab==='photos'?'active':''}" onclick="jobSubTab='photos';renderApp()">Photos (${j.photos.length})</button>
-      <button class="sub-pill ${jobSubTab==='parts'?'active':''}" onclick="jobSubTab='parts';renderApp()">Parts (${j.parts.length})</button>
-      <button class="sub-pill ${jobSubTab==='crew'?'active':''}" onclick="jobSubTab='crew';renderApp()">Crew &amp; Log</button>
-    </div>
-
-    ${jobSubTab === 'dvi' ? renderDviSub(j) : ""}
-    ${jobSubTab === 'photos' ? renderPhotosSub(j) : ""}
-    ${jobSubTab === 'parts' ? renderPartsSub(j) : ""}
-    ${jobSubTab === 'crew' ? renderCrewSub(j) : ""}
-  `;
-}
-
-function renderDviSub(j) {
-  return `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>8-Point Digital Inspection (DVI)</strong>
-        <button class="btn btn-sm btn-green" onclick="passAllRemaining('${j.id}')">Pass All Remaining</button>
-      </div>
-      ${DVI_POINTS.map((pt, idx) => {
-        const rec = j.dvi[idx] || { st: "", note: "" };
-        return `
-          <div class="dvi-row">
-            <div style="flex:1;min-width:160px;">
-              <div style="font-weight:700;font-size:13px;">${idx+1}. ${pt}</div>
-              ${rec.note ? `<div style="font-size:11px;color:var(--accent-ink);margin-top:2px;">Note: ${esc(rec.note)}</div>` : ""}
-            </div>
-            <div class="dvi-btns">
-              <button class="dvi-b ${rec.st==='pass'?'pass':''}" onclick="setDvi('${j.id}',${idx},'pass')">Pass</button>
-              <button class="dvi-b ${rec.st==='attn'?'attn':''}" onclick="setDvi('${j.id}',${idx},'attn')">Attn</button>
-              <button class="dvi-b ${rec.st==='fail'?'fail':''}" onclick="setDvi('${j.id}',${idx},'fail')">Fail</button>
-            </div>
-          </div>
-        `;
-      }).join("")}
-      <div style="margin-top:10px;">
-        <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:6px;">1-TAP CANNED NOTES (Applies to last Attn/Fail)</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          ${CANNED_NOTES.map(n => `<button class="chip" onclick="applyCannedNote('${j.id}','${n}')">+ ${n}</button>`).join("")}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function renderPhotosSub(j) {
-  const before = j.photos.filter(p => p.type === "before");
-  const after = j.photos.filter(p => p.type === "after");
-  return `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-        <strong>Before Photos (${before.length})</strong>
-        <div style="display:flex;gap:6px;">
-          <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${j.id}','before')"></label>
-        </div>
-      </div>
-      <div class="photo-grid">
-        ${before.map(p => `
-          <div class="photo-tile" onclick="openLightbox('${j.id}','${p.id}')">
-            <img src="${p.src}" alt="${esc(p.caption)}">
-            <button class="photo-del" onclick="event.stopPropagation();deletePhoto('${j.id}','${p.id}')">×</button>
-            <div class="photo-cap">${esc(p.caption)}</div>
-          </div>
-        `).join("") || `<div style="font-size:12px;color:var(--muted);">No before photos yet.</div>`}
-      </div>
-    </div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-        <strong>After Photos (${after.length})</strong>
-        <div style="display:flex;gap:6px;">
-          <label class="btn btn-sm btn-primary" style="cursor:pointer;">+ Upload<input type="file" accept="image/*" class="hidden" onchange="uploadPhoto(event,'${j.id}','after')"></label>
-        </div>
-      </div>
-      <div class="photo-grid">
-        ${after.map(p => `
-          <div class="photo-tile" onclick="openLightbox('${j.id}','${p.id}')">
-            <img src="${p.src}" alt="${esc(p.caption)}">
-            <button class="photo-del" onclick="event.stopPropagation();deletePhoto('${j.id}','${p.id}')">×</button>
-            <div class="photo-cap">${esc(p.caption)}</div>
-          </div>
-        `).join("") || `<div style="font-size:12px;color:var(--muted);">No after photos yet.</div>`}
-      </div>
-    </div>
-  `;
-}
-
-function renderPartsSub(j) {
-  return `
-    <div class="card">
-      <strong>Request Parts / Findings to Office Hub</strong>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-        <input id="prItem" class="input" placeholder="Part or finding (e.g. LH Wheel Bearing)">
-        <input id="prNote" class="input" placeholder="Short mechanic note (optional)">
-        <button class="btn btn-primary" onclick="requestPart('${j.id}')">Send to Office Approval Queue →</button>
-      </div>
-    </div>
-    ${j.parts.map(p => `
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <div>
-          <strong>${esc(p.item)}</strong>
-          <div style="font-size:12px;color:var(--muted);">${esc(p.note || "Sent to front desk")}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="badge ${p.status==='Approved'?'badge-green':'badge-amber'}">${esc(p.status)}</span>
-        </div>
-      </div>
-    `).join("")}
-  `;
-}
-
-function renderCrewSub(j) {
-  return `
-    <div class="card">
-      <strong>Assigned Crew</strong>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-        ${(j.crew||[]).map(c => `<span class="chip">${esc(c.name)}${c.lead?' (Lead)':''} · ${c.hours}h</span>`).join("")}
-      </div>
-    </div>
-    <div class="card">
-      <strong>Crew Work Log</strong>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">
-        ${QUICK_LOGS.map(q => `<button class="chip" onclick="addLog('${j.id}','${q}')">+ ${q}</button>`).join("")}
-      </div>
-      <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <input id="customLogInp" class="input" placeholder="Add work note...">
-        <button class="btn btn-primary btn-sm" onclick="addCustomLog('${j.id}')">Add</button>
-      </div>
-      ${j.logs.map(l => `
-        <div style="font-size:12px;padding:7px 0;border-bottom:1px solid var(--border);">
-          <strong style="color:var(--accent-ink);">${l.time}</strong> · <strong>${esc(l.by)}:</strong> ${esc(l.text)}
-        </div>
-      `).join("") || `<div style="font-size:12px;color:var(--muted);">No work notes logged yet.</div>`}
-    </div>
-  `;
-}
-
-/* TAB 3: PARTS & SYNC */
-function renderSyncTab() {
-  return `
-    <div class="card">
-      <strong>Office link</strong>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px;">${linkedToShop() ? "Linked to your shop. Jobs, approvals and returns move between this device and the Office Hub live." : "This device is not linked to an Office Hub yet. Tap below and enter the shop code to link it."}</div>
-      <button class="btn btn-sm btn-secondary" style="margin-top:8px;" onclick="HexSync.openPanel()">${linkedToShop() ? "Link status &amp; test" : "Link to my shop"}</button>
-    </div>
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <strong>Offline Bay Mode</strong>
-          <div style="font-size:12px;color:var(--muted);">Queues photos &amp; DVI locally when Wi-Fi drops in metal bays.</div>
-        </div>
-        <button class="btn btn-sm ${state.offlineMode?'btn-primary':'btn-secondary'}" onclick="toggleOfflineMode()">${state.offlineMode?'ON (Queued: '+state.syncQueue.length+')':'OFF (Live)'}</button>
-      </div>
-    </div>
-    <div class="card">
-      <strong>Active Shift Roster</strong>
-      ${state.techs.map(t => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;">
-          <div><strong>${esc(t.name)}</strong> <span style="color:var(--muted);">· ${esc(t.role)}</span></div>
-          <span class="badge ${t.clockedInAt?'badge-green':'badge-muted'}">${t.clockedInAt ? 'Clocked In · ' + shiftDuration(t.clockedInAt) : 'Off Shift'}</span>
-        </div>
-      `).join("")}
-    </div>
-    <div class="card">
-      <strong>Activity Log</strong>
-      ${state.syncLog.length === 0 ? `<div style="font-size:12px;color:var(--muted);margin-top:6px;">Nothing yet.</div>` : ""}
-      ${state.syncLog.slice(0,12).map(s => `
-        <div style="font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);">
-          <strong style="color:var(--accent-ink);">${esc(s.time)}</strong> · ${esc(s.text)}
-        </div>
-      `).join("")}
-    </div>
-  `;
-}
-
-/* JOB ACTIONS */
-function copyChip(txt, msg) { navigator.clipboard?.writeText(txt).catch(()=>{}); showToast(msg); }
-function toggleWrenchTimer() {
-  if (timerRunning) {
-    clearInterval(timerInterval); timerRunning = false;
-    const mins = Math.max(1, Math.round(timerSec / 60));
-    const j = state.jobs.find(x => x.id === selectedJobId);
-    if (j) addLog(j.id, `Logged ${mins}m active wrench time via Timer`);
-    timerSec = 0;
-  } else {
-    timerRunning = true;
-    timerInterval = setInterval(() => { timerSec++; renderApp(); }, 1000);
-  }
-  renderApp();
-}
-function editHandoff(jobId) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const val = prompt("Set Pinned Shift Handoff Warning (leave blank to clear):", j.handoff || "");
-  if (val === null) return;
-  j.handoff = val.trim(); saveState(); renderApp();
-}
-function setDvi(jobId, idx, st) {
-  const j = state.jobs.find(x => x.id === jobId);
-  j.dvi[idx] = { st, note: j.dvi[idx]?.note || "" };
-  saveState(); renderApp();
-}
-function passAllRemaining(jobId) {
-  const j = state.jobs.find(x => x.id === jobId);
-  DVI_POINTS.forEach((_, idx) => { if (!j.dvi[idx]) j.dvi[idx] = { st: "pass", note: "" }; });
-  saveState(); renderApp();
-  showToast("Remaining DVI items marked Pass!");
-}
-function applyCannedNote(jobId, note) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const keys = Object.keys(j.dvi).reverse();
-  const target = keys.find(k => j.dvi[k].st === "fail" || j.dvi[k].st === "attn") || "0";
-  if (!j.dvi[target]) j.dvi[target] = { st: "attn", note: "" };
-  j.dvi[target].note = note;
-  saveState(); renderApp();
-  showToast(`Added note "${note}"`);
-}
-function uploadPhoto(ev, jobId, type) {
-  const file = ev.target.files?.[0];
-  ev.target.value = "";
-  if (!file) return;
-  if (!/^image\//.test(file.type)) { showToast("That file is not a picture."); return; }
-  const reader = new FileReader();
-  reader.onload = () => {
-    // Shrink phone photos so they fit in this device's storage.
-    const img = new Image();
-    img.onload = () => {
-      const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      const j = state.jobs.find(x => x.id === jobId);
-      if (!j) return;
-      j.photos.push({ id: "ph-" + Date.now(), type, caption: clean(file.name.replace(/\.[^.]+$/, ""), 24) || type, src: c.toDataURL("image/jpeg", 0.72) });
-      saveState(); renderApp();
-    };
-    img.onerror = () => showToast("Could not read that picture.");
-    img.src = reader.result;
   };
-  reader.readAsDataURL(file);
+})();
+
+/* ---------- Small helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const val = (id) => { const e = $(id); return e ? (e.type === "checkbox" ? e.checked : e.value) : ""; };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function clean(s, max) { return String(s == null ? "" : s).replace(/<\/?[a-z!][^>]*>/gi, "").replace(/</g, "\u2039").replace(/>/g, "\u203a").trim().slice(0, max || 80); }
+function num(v, min, max) { v = Number(v); if (!isFinite(v)) v = 0; if (min != null) v = Math.max(min, v); if (max != null) v = Math.min(max, v); return v; }
+function r2(n) { return Math.round((Number(n) || 0) * 100 + (n >= 0 ? 1e-7 : -1e-7)) / 100; }
+function uid(p) { return (p || "x") + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function plural(n, one, many) { return n + " " + (n === 1 ? one : many || one + "s"); }
+function safeId(v) { return /^[\w.-]{1,60}$/.test(String(v || "")) ? String(v) : ""; }
+
+/* ---------- Dates (always the device's own day, never UTC) ---------- */
+function dayStr(d) { d = d ? new Date(d) : new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function dayDate(s) { const p = String(s || "").split("-").map(Number); return new Date(p[0], (p[1] || 1) - 1, p[2] || 1); }
+function isDay(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || "")); }
+function addDays(s, n) { const d = dayDate(s); d.setDate(d.getDate() + n); return dayStr(d); }
+function daysBetween(a, b) { return Math.round((dayDate(b) - dayDate(a)) / 864e5); }
+function niceDay(s) {
+  if (!isDay(s)) return ""; const t = dayStr();
+  if (s === t) return "Today"; if (s === addDays(t, 1)) return "Tomorrow"; if (s === addDays(t, -1)) return "Yesterday";
+  const d = dayDate(s); return d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" });
 }
-function deletePhoto(jobId, pid) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const idx = j.photos.findIndex(p => p.id === pid);
-  if (idx < 0) return;
-  const removed = j.photos.splice(idx, 1)[0];
-  saveState(); renderApp();
-  showToast("Photo deleted", () => { j.photos.splice(idx, 0, removed); saveState(); renderApp(); });
-}
-function openLightbox(jobId, pid) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const p = j.photos.find(x => x.id === pid);
-  if (!p) return;
-  openModal(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <strong>Photo Lightbox</strong>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <img src="${p.src}" style="width:100%;border-radius:12px;margin-bottom:10px;">
-    <input id="lbCap" class="input" value="${esc(p.caption)}" style="margin-bottom:10px;">
-    <button class="btn btn-primary" style="width:100%;" onclick="saveCaption('${jobId}','${pid}')">Save Caption</button>
-  `);
-}
-function saveCaption(jobId, pid) {
-  const j = state.jobs.find(x => x.id === jobId);
-  const p = j.photos.find(x => x.id === pid);
-  p.caption = clean(document.getElementById("lbCap").value, 40) || p.caption;
-  saveState(); closeModal(); renderApp();
-}
-function requestPart(jobId) {
-  const item = clean(document.getElementById("prItem").value, 80);
-  if (!item) return;
-  const note = clean(document.getElementById("prNote").value, 160);
-  const j = state.jobs.find(x => x.id === jobId);
-  j.parts.unshift({ id: "pr-" + Date.now(), item, note, status: "Pending Office" });
-  sendPacket("PARTS_REQUEST", { woId: j.id, vehicle: j.vehicle, techName: currentTech.name, item, note }, `Parts Request: ${item}`);
-  saveState(); renderApp();
-  showToast("Sent parts request to Office Hub!");
-}
-function addLog(jobId, text) {
-  const j = state.jobs.find(x => x.id === jobId);
-  j.logs.unshift({ time: nowStr(), by: currentTech.name, text });
-  saveState(); renderApp();
-}
-function addCustomLog(jobId) {
-  const inp = document.getElementById("customLogInp");
-  if (!clean(inp.value, 160)) return;
-  addLog(jobId, clean(inp.value, 160));
-  inp.value = "";
+const lowDay = (s) => (/^(Today|Yesterday|Tomorrow)$/.test(niceDay(s)) ? niceDay(s).toLowerCase() : niceDay(s));
+function longDay(s) { return isDay(s) ? dayDate(s).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }) : ""; }
+function niceTime(t) { if (!/^\d{2}:\d{2}$/.test(String(t || ""))) return ""; const p = t.split(":").map(Number); return new Date(2000, 0, 1, p[0], p[1]).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+function nowStr() { return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+function hm(mins) { mins = Math.max(0, Math.round(mins)); return Math.floor(mins / 60) + "h " + String(mins % 60).padStart(2, "0") + "m"; }
+
+/* ---------- Colour ---------- */
+function goodHex(v, d) { return typeof v === "string" && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : d; }
+function paintAccent(hex) {
+  const n = parseInt(hex.slice(1), 16), r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255, st = document.documentElement.style;
+  st.setProperty("--accent", hex); st.setProperty("--accent-rgb", r + "," + g + "," + b);
+  st.setProperty("--accent-fg", (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > 0.55 ? "#0b0f14" : "#ffffff");
 }
 
-/* PRE-FINISH READINESS GATE */
-function openReadinessGate() {
-  const j = state.jobs.find(x => x.id === selectedJobId);
-  if (!j) return;
-  const dviDone = Object.keys(j.dvi).length >= DVI_POINTS.length;
-  const hasPhoto = j.photos.length > 0;
-  const pendingParts = j.parts.filter(p => p.status !== "Approved").length;
-  openModal(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <strong style="font-size:17px;">Pre-Finish Readiness Gate</strong>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div class="card" style="background:var(--surface2);font-size:13px;line-height:1.9;">
-      <div>${dviDone ? '✅' : '⚠️'} 8-Point DVI Inspection (${Object.keys(j.dvi).length}/${DVI_POINTS.length})</div>
-      <div>${hasPhoto ? '✅' : '⚠️'} Repair Photos Attached (${j.photos.length})</div>
-      <div>${pendingParts === 0 ? '✅' : '⚠️'} Pending Parts Approvals (${pendingParts})</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
-      <button class="btn btn-primary" onclick="finishAndSend('${j.id}')">${dviDone && hasPhoto && pendingParts===0 ? 'Confirm & Send to Office Hub ✓' : 'Send Anyway (Override) →'}</button>
-      <button class="btn btn-secondary" onclick="closeModal()">Go Back &amp; Fix</button>
-    </div>
-  `);
+/* ---------- Device, texts, calls, maps ---------- */
+const DEV = (function () {
+  const u = navigator.userAgent || "", ios = /iPhone|iPad|iPod/i.test(u) || (/Mac/i.test(u) && navigator.maxTouchPoints > 1), android = /Android/i.test(u);
+  return { ios, android, phone: ios || android };
+})();
+const HERE = DEV.phone ? "this phone" : "this PC";
+function dial(p) { return String(p || "").replace(/[^\d+]/g, ""); }
+function go(url) { const a = document.createElement("a"); a.href = url; if (/^https:/.test(url)) { a.target = "_blank"; a.rel = "noopener"; } document.body.appendChild(a); a.click(); a.remove(); }
+function openTextApp(phone, body) { go("sms:" + dial(phone) + (DEV.ios ? "&" : "?") + "body=" + encodeURIComponent(body)); }
+function callNumber(p) { if (dial(p)) { if (DEV.phone) go("tel:" + dial(p)); else copyText(p, "Phone number copied: " + p); } }
+function openDirections(addr) { if (addr) go("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(addr)); }
+async function copyText(txt, msg) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+    const t = document.createElement("textarea"); t.value = txt; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
+    try { ok = document.execCommand("copy"); } catch (x) {} t.remove();
+  }
+  showToast(ok ? msg || "Copied" : "Could not copy. Select the text and copy it by hand."); return ok;
 }
-function finishAndSend(jobId) {
-  const j = state.jobs.find(x => x.id === jobId);
-  j.status = "Sent to Office";
-  const pass = Object.values(j.dvi).filter(x=>x.st==='pass').length;
-  const attn = Object.values(j.dvi).filter(x=>x.st==='attn').length;
-  const fail = Object.values(j.dvi).filter(x=>x.st==='fail').length;
-  sendPacket("JOB_RETURNED", {
-    woId: j.id, techName: currentTech.name,
-    dviSummary: `${pass} Pass · ${attn} Attn · ${fail} Fail`,
-    photosCount: j.photos.length
-  }, `Completed ${j.id} + ${j.photos.length} photos`);
-  saveState(); closeModal(); activeTab = "jobs"; jobFilter = "sent"; renderApp();
-  showToast(`${j.id} sent back to Office Hub!`, () => { j.status = "Active"; saveState(); renderApp(); });
+function fillText(tpl, vars) { return String(tpl || "").replace(/\{(\w+)\}/g, (m, k) => (vars[k] == null ? "" : vars[k])).replace(/ {2,}/g, " ").trim(); }
+
+/* ---------- Voice notes ---------- */
+const ICON = {
+  mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>',
+  search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
+  text: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.5A8 8 0 1 1 21 12Z"/></svg>',
+  call: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>',
+  pin: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
+  cam: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.8"/></svg>',
+  shop: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 4l9 6v10H3Z"/><path d="M7 20v-6h10v6"/></svg>',
+  one: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>',
+  van: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v11H2ZM14 10h4l4 4v3h-8Z"/><circle cx="7" cy="18" r="2" fill="var(--surface2)"/><circle cx="18" cy="18" r="2" fill="var(--surface2)"/></svg>',
+  wheel: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.4"/><path d="M12 3v5.6M12 15.4V21M3 12h5.6M15.4 12H21"/></svg>',
+  paw: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><ellipse cx="6" cy="10" rx="1.9" ry="2.5"/><ellipse cx="10" cy="6" rx="1.9" ry="2.5"/><ellipse cx="14.6" cy="6" rx="1.9" ry="2.5"/><ellipse cx="18.4" cy="10" rx="1.9" ry="2.5"/><path d="M12.2 11.5c3 0 5 3 5 5.300s-2 2.700-5 2.700-5-.5-5-2.700 2-5.300 5-5.300Z"/></svg>',
+  grid: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z"/></svg>'
+};
+let voiceOff = false, voiceRec = null;
+function micBtn(id) { return `<button type="button" class="mic" onclick="dictate('${id}')" title="Talk instead of typing" aria-label="Talk instead of typing">${ICON.mic}</button>`; }
+function noteBox(id, value, o) {
+  o = o || {};
+  return `<div class="mic-wrap"><textarea id="${id}" class="input" rows="${o.rows || 2}" maxlength="${o.max || 400}" placeholder="${esc(o.ph || "")}" ${o.on ? `onchange="${o.on}"` : ""}>${esc(value || "")}</textarea>${micBtn(id)}</div>`;
+}
+function dictate(id) {
+  const el = $(id); if (!el) return;
+  const hint = () => { el.focus(); showToast(DEV.phone ? "Tap the mic on your keyboard, then talk." : "Press the Windows key and H together, then talk."); };
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (voiceRec) { try { voiceRec.stop(); } catch (e) {} return; }
+  if (!SR || voiceOff) return hint();
+  try {
+    const r = voiceRec = new SR(); let heard = false, began = false; r.lang = navigator.language || "en-CA"; r.interimResults = false;
+    const btn = el.parentNode && el.parentNode.querySelector(".mic"); if (btn) btn.classList.add("on");
+    r.onresult = (ev) => { heard = true; const t = Array.from(ev.results).map((x) => x[0].transcript).join(" ").trim(); const cur = $(id); if (cur && t) { cur.value = (cur.value ? cur.value.trim() + " " : "") + t; cur.dispatchEvent(new Event("change", { bubbles: true })); } };
+    r.onerror = (ev) => { if (ev.error !== "no-speech" && ev.error !== "aborted") { voiceOff = true; hint(); } };
+    r.onend = () => { voiceRec = null; const b = document.querySelector(".mic.on"); if (b) b.classList.remove("on"); if (!heard && !voiceOff) showToast("Didn't catch that. Tap the mic and try again."); };
+    r.onstart = r.onaudiostart = () => { began = true; };
+    r.start(); showToast("Listening..."); setTimeout(() => { if (voiceRec !== r || began) return; voiceRec = null; try { r.abort(); } catch (e) {} const b = document.querySelector(".mic.on"); if (b) b.classList.remove("on"); hint(); }, 9000);
+  } catch (e) { voiceRec = null; voiceOff = true; hint(); }
 }
 
-/* SHIFT & SETTINGS MODALS */
-function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.remove("hidden"); }
-function closeModal() { document.getElementById("modalBackdrop").classList.add("hidden"); }
-function openShiftModal() {
-  openModal(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <strong style="font-size:17px;">Shift &amp; Switch Tech</strong>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div class="card" style="background:var(--surface2);">
-      <strong>${esc(currentTech.name)}</strong> · ${esc(currentTech.role)}<br>
-      <span style="font-size:12px;color:var(--green);">Clocked In: ${shiftDuration(currentTech.clockedInAt)}</span>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <button class="btn btn-primary" onclick="switchTech()">Switch Tech (Stay Clocked In)</button>
-      <button class="btn btn-red" onclick="clockOutTech()">Clock Out &amp; End Shift</button>
-    </div>
-  `);
+/* ---------- Photos ---------- */
+const photoMem = new Map();
+function shrinkPhoto(file, max, q) {
+  return new Promise((res, rej) => {
+    if (!file || !/^image\//.test(file.type || "")) return rej(new Error("That file is not a picture."));
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { try { res(drawSmall(img, max, q)); } catch (e) { rej(e); } URL.revokeObjectURL(url); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("Could not read that picture.")); };
+    img.src = url;
+  });
 }
-function switchTech() {
-  closeModal(); currentTech = null;
-  document.getElementById("appShell").classList.add("hidden");
-  document.getElementById("pinGate").classList.remove("hidden");
-  renderPinGate();
+function drawSmall(img, max, q) {
+  const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(img.width * k)); c.height = Math.max(1, Math.round(img.height * k));
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q);
 }
-function clockOutTech() {
-  const dur = shiftDuration(currentTech.clockedInAt);
-  sendPacket("SHIFT_CLOCK", { techName: currentTech.name, action: `clocked out (${dur})` }, `${currentTech.name} Clock-Out (${dur})`);
-  currentTech.clockedInAt = null;
-  saveState(); switchTech();
+function smallerCopy(src, max, q) { return new Promise((res) => { const i = new Image(); i.onload = () => { try { res(drawSmall(i, max, q)); } catch (e) { res(src); } }; i.onerror = () => res(""); i.src = src; }); }
+function goodPhoto(s) { return typeof s === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s) && s.length < 900000; }
+function photoImg(id, cls) { const s = photoMem.get(id); return `<img class="${cls || ""}" data-ph="${esc(id)}" alt="" ${s ? `src="${s}"` : ""}>`; }
+async function hydratePhotos(root) {
+  for (const im of (root || document).querySelectorAll("img[data-ph]:not([src])")) {
+    const id = im.dataset.ph, s = photoMem.get(id) || (await HexStore.getPhoto(id));
+    if (goodPhoto(s)) { photoMem.set(id, s); im.src = s; } else im.alt = "Photo not on this device";
+    if (photoMem.size > 80) photoMem.delete(photoMem.keys().next().value);
+  }
 }
-function openSettingsModal() {
-  openModal(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <strong style="font-size:17px;">Tech App Settings</strong>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <button class="btn btn-secondary" onclick="state.gloveMode=!state.gloveMode;saveState();renderApp();openSettingsModal()">Glove / Big-Tap Mode: ${state.gloveMode?'ON':'OFF'}</button>
-      <button class="btn btn-secondary" onclick="state.theme=state.theme==='dark'?'light':'dark';saveState();renderApp();openSettingsModal()">Theme: ${state.theme.toUpperCase()}</button>
-      ${currentTech && currentTech.admin && !linkedToShop() ? `<button class="btn btn-secondary" onclick="openPeopleModal()">People on this device</button>` : ""}
-      <button class="btn btn-red" onclick="eraseDevice()">Erase this device's data</button>
-    </div>
-  `);
+async function keepPhoto(id, src) { photoMem.set(id, src); await HexStore.putPhoto(id, src); }
+function photoButtons(call) {
+  if (!DEV.phone) return `<label class="btn btn-secondary btn-sm">${ICON.cam} Add photo<input type="file" accept="image/*" class="hidden" onchange="${call}"></label>`;
+  return `<label class="btn btn-secondary btn-sm">${ICON.cam} Camera<input type="file" accept="image/*" capture="environment" class="hidden" onchange="${call}"></label><label class="btn btn-secondary btn-sm">Gallery<input type="file" accept="image/*" class="hidden" onchange="${call}"></label>`;
 }
 
-function eraseDevice() {
-  if (!confirm("Erase everything stored on this device (people, jobs, photos)? Jobs not yet sent to the office will be lost. This cannot be undone.")) return;
-  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  state = createInitialState();
-  currentTech = null; selectedJobId = null;
-  closeModal();
-  document.getElementById("appShell").classList.add("hidden");
-  document.getElementById("pinGate").classList.remove("hidden");
-  applyBrand(); renderPinGate(); requestBrand();
+/* ---------- Signatures ---------- */
+let padInk = false;
+function padHtml(words, name) { return `<p class="ask sign-words">${esc(words)}</p><canvas id="sgPad" class="pad" aria-label="Sign here"></canvas><div class="pad-row"><span class="hint">Sign in the white box with a finger or the mouse.</span><button type="button" class="link" onclick="padStart()">Clear</button></div>${field("Name of the person signing", `<input id="sgName" class="input" maxlength="60" value="${esc(name)}">`)}`; }
+function padStart() {
+  const c = $("sgPad"); if (!c) return; padInk = false; const w = c.clientWidth || 320, h = c.clientHeight || 170; c.width = w * 2; c.height = h * 2; const g = c.getContext("2d"); g.scale(2, 2); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.strokeStyle = "#0f172a"; g.lineWidth = 2.4; g.lineCap = g.lineJoin = "round"; let last = null;
+  const at = (e) => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left) * w / r.width, (e.clientY - r.top) * h / r.height]; };
+  c.onpointerdown = (e) => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (x) {} last = at(e); g.beginPath(); g.arc(last[0], last[1], 1.1, 0, 7); g.fillStyle = "#0f172a"; g.fill(); };
+  c.onpointermove = (e) => { if (!last) return; e.preventDefault(); const p = at(e); g.beginPath(); g.moveTo(last[0], last[1]); g.lineTo(p[0], p[1]); g.stroke(); last = p; padInk = true; }; c.onpointerup = c.onpointercancel = () => { last = null; };
 }
-function openPeopleModal() {
-  openModal(`
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <strong style="font-size:17px;">People on this device</strong>
-      <button class="icon-btn" onclick="closeModal()">✕</button>
-    </div>
-    ${state.techs.map(t => `
-      <div class="demo-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-        <div><strong>${esc(t.name)}</strong> <span style="color:var(--muted);">· ${esc(t.role)}${t.admin ? " · admin" : ""}</span></div>
-        ${t.admin ? "" : `<button class="btn btn-sm btn-red" onclick="removePerson('${esc(t.id)}')">Remove</button>`}
-      </div>`).join("")}
-    <div style="border-top:1px solid var(--border);margin:12px 0;"></div>
-    <strong>Add a person</strong>
-    <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-      <input id="pdName" class="input" placeholder="Name" maxlength="40">
-      <input id="pdRole" class="input" placeholder="Role (for example Mechanic)" maxlength="30">
-      <input id="pdPin" class="input" placeholder="4-digit PIN" inputmode="numeric" maxlength="4" type="password" autocomplete="new-password">
-      <div id="pdErr" style="color:var(--red);font-size:12px;min-height:14px;"></div>
-      <button class="btn btn-primary" onclick="addPerson()">Add</button>
-    </div>
-  `);
+function padData() { const c = $("sgPad"); if (!c || !padInk) return ""; const o = document.createElement("canvas"), k = Math.min(1, 640 / c.width); o.width = Math.round(c.width * k); o.height = Math.round(c.height * k); o.getContext("2d").drawImage(c, 0, 0, o.width, o.height); return o.toDataURL("image/png"); }
+
+/* ---------- Files. In the Android app the phone's own "Save to" and print screens are used ---------- */
+const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768)); return btoa(s); }, unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+function phoneBox() { try { return (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() && Capacitor.Plugins && Capacitor.Plugins.HexDevice) || null; } catch (e) { return null; } }
+/* Resolves true (saved), false (cancelled) or null (a browser can't tell us) */
+async function downloadFile(name, content, type) {
+  const blob = content instanceof Blob ? content : new Blob([content], { type }), box = phoneBox();
+  if (box) { const STEP = 1572864; for (let off = 0; off === 0 || off < blob.size; off += STEP) await box.write({ name, first: off === 0, data: b64(new Uint8Array(await blob.slice(off, off + STEP).arrayBuffer())) }); return !!(await box.saveAs({ name, mime: type || "application/octet-stream" })).saved; }
+  const a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return null;
 }
-function addPerson() {
-  const err = (m) => { document.getElementById("pdErr").textContent = m; };
-  const name = clean(document.getElementById("pdName").value, 40), role = clean(document.getElementById("pdRole").value, 30) || "Mechanic";
-  const pin = document.getElementById("pdPin").value.trim();
-  if (!name) return err("Enter a name.");
-  if (!/^\d{4}$/.test(pin) || WEAK_PINS.includes(pin)) return err("Use a 4-digit PIN that is not easy to guess.");
-  if (state.techs.some(t => t.pin === pin)) return err("Someone here already uses that PIN.");
-  state.techs.push({ id: "tech-" + Date.now(), name, role, pin, clockedInAt: null });
-  saveState(); openPeopleModal(); showToast(name + " added.");
-}
-function removePerson(id) {
-  const t = state.techs.find(x => x.id === id);
-  if (!t || t.admin || !confirm("Remove " + t.name + " from this device?")) return;
-  state.techs = state.techs.filter(x => x.id !== id);
-  saveState(); openPeopleModal();
+async function giveFile(name, content, type, msg) { try { if ((await downloadFile(name, content, type)) !== false) showToast(msg); } catch (e) { showToast((e && e.message) || "The file did not save."); } }
+function printPage(name) { const box = phoneBox(); if (box) return box.print({ name }); window.print(); }
+/* The Back button on phones closes what's open instead of leaving the app */
+function backButton(step) { window.hxBack = step; if (!DEV.phone || phoneBox()) return; try { history.pushState({ hx: 1 }, ""); addEventListener("popstate", () => { if (step()) history.pushState({ hx: 1 }, ""); }); } catch (e) {} }
+function toCsv(rows) {
+  const cell = (v) => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s) && isNaN(Number(s))) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  return "\ufeff" + rows.map((r) => r.map(cell).join(",")).join("\r\n");
 }
 
-applyBrand();
-renderPinGate();
-try {
-  HexSync.init({ app: "wf-tech", role: "field", source: "tech", onMessage: handleOfficeMessage,
-    onReady: function (r) { if (r && (r.first || r.gap || state.techs.length === 0)) requestBrand(); renderPinGate(); } });
-  HexSync.onStatus(function () { if (!currentTech) renderPinGate(); });
-} catch (e) {}
+/* ---------- Pop-ups ---------- */
+let toastTmr = null, undoRef = null;
+function showToast(msg, undoFn) {
+  $("toastMsg").textContent = msg; undoRef = undoFn || null; $("toastUndoBtn").classList.toggle("hidden", !undoFn);
+  $("toast").classList.remove("hidden"); clearTimeout(toastTmr); toastTmr = setTimeout(() => { $("toast").classList.add("hidden"); undoRef = null; }, undoFn ? 7000 : 4000);
+}
+function runUndo() { const f = undoRef; undoRef = null; $("toast").classList.add("hidden"); if (f) f(); }
+function openModal(title, html, cls) {
+  clearTimeout(toastTmr); undoRef = null; $("toast").classList.add("hidden");
+  const b = $("modalBox"); b.className = "modal " + (cls || "");
+  b.innerHTML = `<div class="modal-head"><div class="modal-title">${title}</div><button class="icon-btn" onclick="closeModal()" aria-label="Close">✕</button></div>${html}`;
+  $("modalBackdrop").classList.remove("hidden"); b.scrollTop = 0; hydratePhotos(b);
+}
+function modalOpen() { return !$("modalBackdrop").classList.contains("hidden"); }
+function closeModal() { askCb = null; $("modalBackdrop").classList.add("hidden"); $("modalBox").innerHTML = ""; }
+let askCb = null, backDown = false;
+function modalTyped() { return Array.from($("modalBox").querySelectorAll("input,textarea")).some((e) => !/checkbox|radio|hidden|file|color/.test(e.type) && e.value.trim() && e.value !== e.defaultValue) || (padInk && !!$("sgPad")); }
+function softClose() { if (modalTyped()) showToast("You've started filling this in. Tap \u2715 to close without saving."); else closeModal(); }
+document.addEventListener("pointerdown", (e) => { backDown = e.target === $("modalBackdrop"); }, true);
+function backTap(e) { if (e.target === $("modalBackdrop") && backDown) softClose(); }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modalOpen()) softClose(); });
+function askYes(title, html, yes, fn, calm, no) { openModal(title, `<div class="ask">${html}</div><div class="btns"><button class="btn btn-lg grow ${calm ? "btn-primary" : "btn-danger"}" onclick="askGo()">${yes}</button><button class="btn btn-secondary btn-lg grow" onclick="closeModal()">${no || "Go back"}</button></div>`); askCb = fn; }
+function askGo() { const f = askCb; closeModal(); if (f) f(); }
+
+/* ---------- Opening safely: one window at a time, and never a blank start when data didn't load ---------- */
+function fullNote(title, text, btns) {
+  let d = $("fullNote"); if (!d) { d = document.createElement("div"); d.id = "fullNote"; d.style.cssText = "position:fixed;inset:0;z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)"; document.body.appendChild(d); }
+  d.innerHTML = `<div class="card" style="max-width:480px;width:100%"><div style="font-size:21px;font-weight:800;margin-bottom:8px">${title}</div><p style="margin:0 0 16px;line-height:1.5">${text}</p>${btns.map(([l, c], i) => `<button class="btn ${i ? "btn-secondary" : "btn-primary btn-lg"} wide" style="width:100%;margin-top:8px" data-i="${i}">${l}</button>`).join("")}</div>`;
+  d.querySelectorAll("button").forEach((b) => { b.onclick = btns[b.dataset.i][1]; }); return d;
+}
+function oneWindow(name) {
+  if (window.HEX_DEMO || !(navigator.locks && navigator.locks.request)) return Promise.resolve();
+  const grab = (o) => new Promise((res) => { let got = false; navigator.locks.request(name, o, (l) => { if (!l) return res(false); got = true; res(true); return new Promise(() => {}); }).catch(() => { if (got) { HexStore.stop(); location.reload(); } else res(true); }); });
+  return (async () => {
+    for (let i = 0; i < 5; i++) { if (await grab({ ifAvailable: true })) return; await new Promise((r) => setTimeout(r, 350)); }
+    await new Promise((res) => fullNote("This is already open in another window", "Use that one, so your changes don't overwrite each other. If you can't find it, you can move here instead.", [["Use it here instead", async () => { await grab({ steal: true }); $("fullNote").remove(); res(); }]]));
+  })();
+}
+function dataTrouble(e) {
+  const gone = /gone|broken/.test(e && e.message);
+  fullNote("Your saved data didn't open", gone ? "This device should have your data, but it can't be read right now. Try again first. If that doesn't work, start fresh and open your last backup from Settings." : "Your data is still on this device, but it wouldn't open just now. Nothing was erased. Close other windows of this app and try again. Restarting the device often fixes it.", [["Try again", () => location.reload()], ["Start fresh on this device", () => fullNote("Start fresh?", "The app will open empty, like the first day. Do this only if trying again and restarting didn't help.", [["Go back", () => dataTrouble(e)], ["Yes, start fresh", async () => { await HexStore.setAside(); location.reload(); }]])]]);
+}
+const WEAK_PINS = ["0000","1111","2222","3333","4444","5555","6666","7777","8888","9999","1234","4321","1212","2580"];
+function pinProblem(p) { if (!/^\d{4}$/.test(p)) return "The PIN must be exactly 4 digits."; if (WEAK_PINS.includes(p)) return "Pick a PIN that is harder to guess (not 1234, 4321, 1212, 2580 or repeated digits)."; return ""; }
+</script>
+<script>/*HEXFIELD-LIB 2.2.0*/
+/* HEX Field. Shared by the WrenchFlow Tech App and the PawFlow Staff App. The app-specific parts live in APP. */
+let state = null, me = null, tab = "jobs", filter = "mine", jobId = "", sub = "", pinBuffer = "", pinFails = 0, pinLockUntil = 0;
+const STATUSES = ["Waiting", "In Progress", "Ready"], ST_CLASS = { "Waiting": "st-wait", "In Progress": "st-work", "Ready": "st-ready", "Paid": "st-paid" }, PAY = { cash: "Cash", etransfer: "E-transfer", card: "Card", cheque: "Cheque" };
+function fresh() { return { v: 21, theme: "dark", big: false, brand: { features: {}, texts: {}, extra: {} }, staff: [], jobs: [], shifts: {}, buys: [], shop: null, sent: [] }; }
+/* Used until an Office Hub sends its own wording */
+const TEXTS = { ready: "Hi {name}, {item} is ready. The total is {total}.", total: "Hi {name}, the total for {item} is {total}. Thank you!", onway: "Hi {name}, I'm on my way and should be there in about {mins} minutes." };
+const textOf = (k) => (state.brand.texts || {})[k] || TEXTS[k] || "";
+const short = (n) => money(n).replace(/\.00$/, "");
+function saveState() { HexStore.save(state); }
+function feat(id) { const f = state.brand.features || {}; return f[id] === undefined ? true : !!f[id]; }
+function linked() { try { return !!(window.HexSync && HexSync.isLinked()); } catch (e) { return false; } }
+function netInfo() { try { return HexSync.info() || {}; } catch (e) { return {}; } }
+function money(n) { n = r2(n); return (n < 0 ? "-" : "") + (state.brand.currency || "$") + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function job(id) { return state.jobs.find((j) => j.id === (id || jobId)); }
+const paidIn = (j) => r2(j.paid || 0), leftOn = (j) => (j.total == null ? null : r2(j.total - paidIn(j)));
+/* Waits on the job if the office doesn't know the job yet, or this phone isn't linked */
+function sendFor(j, type, p) { if (j.isNew || !send(type, Object.assign({ jobId: j.id }, p))) (j.out = j.out || []).push([type, p]); }
+function send(type, p) { if (!linked()) return false; try { HexSync.send(type, Object.assign({ by: me ? me.name : "Phone" }, p)); return true; } catch (e) { return false; } }
+const field = (l, i, h) => `<div class="field"><label>${l}</label>${i}${h ? `<div class="hint">${h}</div>` : ""}</div>`;
+document.addEventListener("hexstore", (e) => { if (e.detail.failed) showToast("This phone is out of space. Your last change didn't save."); });
+
+/* ---------- Drawing (same rule as the Office Hub: never throw away typing) ---------- */
+let rTimer = null, rWait = false, ptrDown = false;
+document.addEventListener("pointerdown", (e) => { ptrDown = !(e.target && e.target.tagName === "SELECT"); }, true);
+["pointerup", "pointercancel"].forEach((n) => document.addEventListener(n, () => setTimeout(() => { ptrDown = false; if (rWait) render(); }, 40), true));
+document.addEventListener("focusout", () => { if (rWait) render(); });
+function render() { clearTimeout(rTimer); rTimer = setTimeout(draw, 0); }
+function nameLine() { $("hdrName").textContent = me.name + (feat("team") && state.shifts[me.id] ? " \u00b7 " + hm((Date.now() - state.shifts[me.id]) / 6e4) : ""); }
+setInterval(() => { if (me) nameLine(); }, 20000);
+function draw() {
+  if (!me) return; const m = $("mainView"), a = document.activeElement; if (ptrDown || (a && a.id && m.contains(a) && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== "checkbox" && a.value !== a.defaultValue)) { rWait = true; return; }
+  rWait = false; look(); nameLine();
+  const T = [["jobs", APP.jobsTab], ["job", APP.openTab]]; if (feat("shopping")) T.push(["buy", "Need to Buy"]); if (!T.some((x) => x[0] === tab)) tab = "jobs"; $("tabBar").style.gridTemplateColumns = `repeat(${T.length}, 1fr)`; $("tabBar").innerHTML = T.map(([k, l]) => `<button class="tab-btn ${k === tab ? "active" : ""}" onclick="go2('${k}')">${l}</button>`).join("");
+  m.innerHTML = tab === "jobs" ? viewJobs() : tab === "job" ? viewJob() : viewBuy(); hydratePhotos(m);
+  const j = tab === "job" ? job() : null, n = j && nextStep(j); $("stickyFinish").classList.toggle("hidden", !n); if (n) $("stickyFinish").innerHTML = `<button class="btn ${n[2]} btn-lg" onclick="${n[1]}">${n[0]}</button>`;
+}
+function go2(t) { tab = t; ptrDown = false; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); draw(); window.scrollTo(0, 0); }
+function look() { const b = state.brand; paintAccent(goodHex(b.accent, APP.accent)); document.documentElement.setAttribute("data-theme", state.theme === "light" ? "light" : "dark"); document.body.classList.toggle("glove-mode", !!state.big); $("brandTitle").textContent = b.shopName || APP.title; $("brandSub").textContent = b.shopName ? APP.title : ""; }
+function nextStep(j) { if (j.status === "Waiting") return ["Start", "setStatus('In Progress')", "btn-primary"]; if (j.status === "In Progress") return ["Mark ready", "askReady()", "btn-primary"]; if (j.status === "Ready" && feat("roadpay")) return ["Take payment", "openPay()", "btn-green"]; return null; }
+
+/* ---------- Jobs ---------- */
+function mine(j) { return !(j.crew || []).length || j.crew.some((c) => c.id === me.id); }
+function viewJobs() {
+  const t = dayStr(), team = feat("team") && state.staff.length > 1, open = state.jobs.filter((j) => !j.closed), rank = { "In Progress": 0, "Waiting": 1, "Ready": 2 };
+  const list = open.filter((j) => (filter === "ready" ? j.status === "Ready" : filter === "all" || !team || mine(j)) && (filter === "ready" || j.status !== "Ready" || !team)).sort((a, b) => ((a.date || t) > t ? 1 : 0) - ((b.date || t) > t ? 1 : 0) || rank[a.status] - rank[b.status] || ((a.date || "") + (a.time || "99")).localeCompare((b.date || "") + (b.time || "99")));
+  const waiting = state.jobs.reduce((n, j) => n + (j.photos || []).filter((p) => !p.sent).length, 0);
+  return `${feat("roadpay") ? `<button class="btn btn-primary btn-lg wide" style="margin-bottom:12px" onclick="openNew()">${APP.newLabel}</button>` : ""}${team ? `<div class="pill-row">${[["mine", "Mine"], ["all", "Everyone's"], ["ready", "Ready"]].map(([k, l]) => `<button class="filter-pill ${filter === k ? "active" : ""}" onclick="filter='${k}';render()">${l}</button>`).join("")}</div>` : ""}
+    ${waiting && linked() ? `<div class="hint" style="margin-bottom:10px">${plural(waiting, "photo")} waiting to send. They go by themselves when you're back in range.</div>` : ""}
+    ${list.length ? list.map((j) => `<div class="card job-card" onclick="openJob('${j.id}')"><div style="min-width:0;flex:1"><div class="chips0"><span class="st ${ST_CLASS[j.status]}">${j.status}</span><span class="hint">${[j.date && j.date !== t ? niceDay(j.date) : "", niceTime(j.time), j.place].filter(Boolean).map(esc).join(" · ")}</span></div><div class="job-title">${esc(j.title)}</div><div class="hint">${esc(j.client.name)}</div>${APP.badges(j)}</div><div class="chevron">›</div></div>`).join("") : `<div class="card empty">${state.jobs.length ? "Nothing here right now." : APP.emptyJobs}</div>`}`;
+}
+function openJob(id) { jobId = id; sub = ""; go2("job"); }
+function viewJob() {
+  const j = job(); if (!j) return `<div class="card empty">Pick one from the list first.</div>`; const c = j.client, tabs = APP.subs(j), cur = tabs.some((x) => x[0] === sub) ? sub : tabs[0][0], run = j.timer;
+  return `<div class="card"><div class="top-row"><div><span class="st ${ST_CLASS[j.status]}">${j.status}</span><div class="job-title xl">${esc(j.title)}</div><div class="hint">${esc(c.name)}${j.num ? " · " + esc(j.num) : ""}</div></div><button class="btn btn-sm ${run ? "btn-red" : "btn-secondary"}" onclick="toggleTimer()"><span id="clock">${run ? clock(run) : "Timer"}</span></button></div>
+    ${APP.top(j)}<div class="btns">${c.phone ? `<button class="btn btn-secondary" onclick="callNumber(job().client.phone)">${ICON.call} Call</button><button class="btn btn-secondary" onclick="openTexts()">${ICON.text} Text</button>` : ""}${feat("address") && c.address ? `<button class="btn btn-secondary" onclick="openDirections(job().client.address)">${ICON.pin} Directions</button>` : ""}${feat(APP.signFeat) ? `<button class="btn btn-secondary" onclick="openSign()">${j.signed ? "Signed ✓" : "Get a signature"}</button>` : ""}${feat("roadpay") && feat("deposits") && j.status !== "Paid" ? `<button class="btn btn-secondary" onclick="openPay(true)">Deposit</button>` : ""}</div>${paidIn(j) ? `<div class="note">${money(paidIn(j))} paid already${leftOn(j) != null ? `, ${money(leftOn(j))} left` : ""}.</div>` : ""}${feat("noshow") && c.noShows ? `<div class="warn">They've missed ${plural(c.noShows, "visit")}. Ask for a deposit.</div>` : ""}</div>
+    ${tabs.length > 1 ? `<div class="sub-nav" style="grid-template-columns:repeat(${tabs.length},1fr)">${tabs.map(([k, l]) => `<button class="sub-pill ${k === cur ? "active" : ""}" onclick="sub='${k}';render()">${l}</button>`).join("")}</div>` : ""}${{ photos: subPhotos, ask: subAsk, notes: subNotes }[cur] ? { photos: subPhotos, ask: subAsk, notes: subNotes }[cur](j) : APP.sub(cur, j)}`;
+}
+function hold(j, k) { (j.hold = j.hold || {})[k] = Date.now(); }
+function update(j, k, extra) { if (k) hold(j, k); saveState(); render(); send("JOB_UPDATE", Object.assign({ jobId: j.id }, k ? { [k]: j[k] } : {}, extra || {})); }
+function setStatus(s) { const j = job(); if (j.timer && s === "Ready") toggleTimer(); j.status = s; update(j, "status"); showToast(s === "Ready" ? "Marked ready" + (linked() ? ". The office can see it." : "") : "Started"); }
+function askReady() { const j = job(), miss = APP.missing(j); if (!miss.length) return setStatus("Ready"); openModal("Before you finish", `<div class="card inner">${miss.map((m) => `<div class="line"><span>${m}</span></div>`).join("")}</div><div class="stack"><button class="btn btn-primary btn-lg" onclick="closeModal();setStatus('Ready')">It's ready anyway</button><button class="btn btn-secondary btn-lg" onclick="closeModal()">Go back</button></div>`); }
+function clock(ts) { const s = Math.max(0, Math.floor((Date.now() - ts) / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+setInterval(() => { const j = me && tab === "job" && job(), el = $("clock"); if (j && j.timer && el) el.textContent = clock(j.timer); }, 1000);
+function toggleTimer() { const j = job(); if (j.timer) { const m = Math.max(1, Math.round((Date.now() - j.timer) / 6e4)); delete j.timer; note(j, `Worked ${plural(m, "minute")}`); } else { j.timer = Date.now(); saveState(); render(); } }
+function note(j, text) { (j.notes2 = j.notes2 || []).unshift({ at: Date.now(), by: me.name, text }); update(j, "", { log: text }); }
+function subNotes(j) { return `<div class="card">${field("Add a note", noteBox("nt", "", { max: 240 }))}<button class="btn btn-primary" onclick="const t=clean(val('nt'),240);if(t){$('nt').value='';note(job(),t)}">Save note</button>${(j.notes2 || []).map((n) => `<div class="line"><span>${esc(n.text)}<div class="hint">${esc(n.by)} · ${new Date(n.at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}</div></span></div>`).join("")}</div>`; }
+function subPhotos(j) { return ["before", "after"].map((t) => { const l = (j.photos || []).filter((p) => p.type === t); return `<div class="card"><div class="ph-h">${t === "before" ? "Before" : "After"}<div class="btns">${photoButtons(`addPhoto(event,'${t}')`)}</div></div><div class="photo-grid">${l.map((p) => `<div class="photo-tile">${photoImg(p.id)}<button class="photo-del" onclick="dropPhoto('${p.id}')" aria-label="Delete">×</button><div class="photo-cap">${p.sent ? "Sent" : linked() ? "Waiting to send" : "On this phone"}</div></div>`).join("") || `<span class="hint">None yet</span>`}</div></div>`; }).join(""); }
+async function addPhoto(ev, type) { const f = ev.target.files && ev.target.files[0]; ev.target.value = ""; if (!f) return; const j = job(); try { const id = uid("ph"); await keepPhoto(id, await shrinkPhoto(f, 1280, 0.72)); (j.photos = j.photos || []).push({ id, type }); saveState(); render(); pumpPhotos(); showToast("Photo saved"); } catch (e) { showToast(e.message || "Could not save that photo."); } }
+function dropPhoto(id) { const j = job(), i = j.photos.findIndex((p) => p.id === id), p = j.photos.splice(i, 1)[0]; let gone = true; saveState(); render(); showToast(p.sent ? "Deleted here. The office still has its copy." : "Photo deleted", () => { gone = false; j.photos.splice(i, 0, p); saveState(); render(); }); setTimeout(() => { if (gone) HexStore.delPhoto(id); }, 8000); }
+/* Photos go a few at a time, and only when the office is reachable, so a long day out of range never overflows the queue */
+let pumping = false;
+async function pumpPhotos() {
+  if (pumping || !state) return; pumping = true;
+  try { for (const j of state.jobs) for (const p of j.photos || []) { const n = netInfo(); if (n.state !== "online" || (n.queued || 0) > 4) return; if (p.sent || j.isNew) continue; const src = await HexStore.getPhoto(p.id); if (!src) { p.sent = true; continue; } let s = await smallerCopy(src, 1000, 0.62); if (s.length > 420000) s = await smallerCopy(src, 700, 0.5); if (s && send("PHOTO", { jobId: j.id, id: p.id, kind: p.type, src: s })) { p.sent = true; saveState(); render(); await new Promise((r) => setTimeout(r, 350)); } } } finally { pumping = false; }
+}
+setInterval(() => { pumpPhotos(); flushNew(); }, 5000);
+function subAsk(j) { return `<div class="card">${APP.askForm(j)}</div>${(j.asks || []).map((a) => `<div class="card line"><span><strong>${esc(a.item)}</strong><small>${esc(a.note || "")}</small></span><span class="badge ${a.st === "Yes" ? "badge-green" : a.st === "No" ? "badge-red" : "badge-amber"}">${a.st}</span></div>`).join("")}`; }
+function ask(item, note2, extra) { item = clean(item, 80); if (!item) return showToast("Type what you need."); const j = job(), reqId = uid("rq"); (j.asks = j.asks || []).unshift({ reqId, item, note: clean(note2, 160), st: feat("approvals") ? "Waiting" : "Sent" }); saveState(); render(); showToast(send("REQUEST", Object.assign({ jobId: j.id, reqId, item, note: clean(note2, 160) }, extra)) ? (feat("approvals") ? "Sent to the office" : "Added to the bill") : "Saved here. Link this phone to send it."); }
+
+/* ---------- Texts and payment ---------- */
+function vars(j, mins) { const b = state.brand; return { name: (j.client.name || "").split(" ")[0], item: APP.itemName(j), shop: b.shopName || "", total: j.total != null ? (paidIn(j) ? `${money(leftOn(j))} (after the ${money(paidIn(j))} already paid)` : money(j.total)) : "", mins, etransfer: b.etEmail || "", phone: b.phone || "", date: niceDay(j.date), time: niceTime(j.time) }; }
+function openTexts() {
+  const j = job(), t = state.brand.texts || {}, L = [["ready", "It's ready"], ["total", "The total"], ["booked", "Booking"]].filter(([k]) => textOf(k)); if (state.brand.etEmail && feat("etransfer") && t.etransfer) L.push(["etransfer", "E-transfer details"]);
+  openModal("Text " + esc(j.client.name), `${feat("onway") ? `<div class="card-h">On my way. How long?</div><div class="eta">${[10, 15, 20, 30, 45, 60].map((m) => `<button class="btn btn-primary btn-lg" onclick="text('onway',${m})">${m} min</button>`).join("")}</div>` : ""}<div class="stack" style="margin-top:14px">${L.map(([k, l]) => `<button class="btn btn-secondary btn-lg" onclick="text('${k}')">${l}</button>`).join("")}</div><p class="hint" style="margin-top:12px">${DEV.phone ? "Opens your text app with the message ready. You press send." : "Copies the message so you can paste it."}</p>`);
+}
+function text(k, mins) { const j = job(), m = fillText(textOf(k), vars(j, mins || "")); closeModal(); if (DEV.phone) openTextApp(j.client.phone, m); else copyText(m, "Text copied"); }
+let pay = null;
+function openPay(part) { const j = job(); pay = { part: !!part, method: "", tip: 0, amount: part || leftOn(j) == null ? "" : leftOn(j) }; drawPay(); }
+function drawPay() {
+  const j = job(), tot = r2(num(pay.amount) + (pay.part ? 0 : num(pay.tip))), b = state.brand, left = leftOn(j), can = pay.method && tot > 0;
+  openModal(pay.part ? "Take a deposit" : "Take payment", `<div class="big-total">${money(tot)}${!pay.part && pay.tip ? `<small>includes a ${money(pay.tip)} tip</small>` : ""}${left != null && (pay.part || paidIn(j)) ? `<small>${money(left)} left to pay${paidIn(j) ? `, ${money(paidIn(j))} paid already` : ""}</small>` : ""}</div>${left == null ? `<div class="warn">The office hasn't priced this yet. Type what you collected and they'll check it.</div>` : ""}
+    ${feat("deposits") ? `<div class="seg-bar" style="margin-bottom:12px">${[[0, "All of it"], [1, "Part of it"]].map(([v, l]) => `<button class="seg-btn ${!!v === pay.part ? "active" : ""}" onclick="openPay(${!!v})">${l}</button>`).join("")}</div>` : ""}${field(pay.part ? "How much are they paying now?" : "Amount with tax", `<input id="pyAmt" class="input" type="number" inputmode="decimal" min="0" step="0.01" value="${pay.amount}" onchange="pay.amount=num(this.value,0,100000);drawPay()">`)}
+    ${feat("tips") && APP.tips && !pay.part ? field("Tip", `<div class="btns">${[0, 5, 10, 20].map((n) => `<button class="btn ${Number(pay.tip) === n ? "btn-primary" : "btn-secondary"}" onclick="pay.tip=${n};drawPay()">${n ? short(n) : "None"}</button>`).join("")}<input id="pyTip" class="input n" type="number" inputmode="decimal" min="0" placeholder="Other" value="${[0, 5, 10, 20].includes(Number(pay.tip)) ? "" : pay.tip}" onchange="pay.tip=num(this.value,0,5000);drawPay()"></div>`) : ""}${field("How did they pay?", `<div class="pay-grid">${Object.entries(PAY).map(([k, l]) => `<button class="btn btn-lg ${pay.method === k ? "btn-primary" : "btn-secondary"}" onclick="pay.method='${k}';drawPay()">${l}</button>`).join("")}</div>`)}
+    ${pay.method === "etransfer" && b.etEmail ? `<div class="copy-line"><strong>${esc(b.etEmail)}</strong><button class="btn btn-secondary btn-sm" onclick="copyText(state.brand.etEmail,'E-transfer email copied')">Copy</button></div>` : ""}<button class="btn btn-green btn-lg wide" ${can ? "" : "disabled"} onclick="${pay.part ? "donePart()" : "donePay()"}">${can ? `${pay.part ? "Got" : "Paid"} ${money(tot)}` : tot > 0 ? "Pick how they paid" : "Type the amount"}</button>`);
+}
+function donePart() { const j = job(), a = r2(num(pay.amount)), left = leftOn(j); if (left != null && left > 0 && a > left + 0.005) return showToast(`That's more than the ${money(left)} left. Use "All of it" instead.`); j.paid = r2(paidIn(j) + a); sendFor(j, "DEPOSIT", { id: uid("py"), method: pay.method, amount: a, at: new Date().toISOString() }); saveState(); closeModal(); render(); showToast(`${money(a)} saved${leftOn(j) != null ? `. ${money(leftOn(j))} left` : ""}`); }
+function donePay() { const j = job(), p = { jobId: j.id, method: pay.method, tip: r2(pay.tip), amount: r2(num(pay.amount) + num(pay.tip)), at: new Date().toISOString() }; j.status = "Paid"; j.closed = dayStr(); if (j.isNew || j.out || !send("PAID", p)) j.payLater = p; saveState(); closeModal(); go2("jobs"); showToast(`Paid ${money(p.amount)}. ${linked() ? "The office gets it when you're in range." : "Saved on this phone."}`); }
+
+/* ---------- Signatures ---------- */
+function signWords(j) { return fillText(state.brand.signText || APP.signText, Object.assign(vars(j), { name: j.client.name || "", total: j.total ? money(j.total) : "not set yet" })); }
+function openSign() { const j = job(); openModal("Sign here", padHtml(signWords(j), j.client.name) + `<button class="btn btn-primary btn-lg wide" onclick="saveSign()">Save signature</button>`); padStart(); }
+function saveSign() { const j = job(), src = padData(), name = clean(val("sgName"), 60); if (!src) return showToast("They need to sign in the white box first."); if (!name) return showToast("Type the name of the person signing."); j.signed = name; sendFor(j, "SIGN", { id: uid("ph"), src, name, words: signWords(j), at: new Date().toISOString() }); saveState(); closeModal(); render(); showToast("Signature saved"); }
+
+/* ---------- New job on the phone ---------- */
+function openNew() { openModal(APP.newLabel.replace("+ ", ""), `${field("Client's name", `<input id="nwName" class="input" maxlength="60">`)}${field("Phone", `<input id="nwPhone" class="input" type="tel" maxlength="24">`)}${feat("address") ? field("Address", `<input id="nwAddr" class="input" maxlength="140">`) : ""}${APP.newFields()}${field("Notes", noteBox("nwNote", ""))}<button class="btn btn-primary btn-lg wide" onclick="saveNew()">Start</button>`); $("nwName").focus(); }
+function saveNew() { const name = clean(val("nwName"), 60), x = APP.newRead(); if (!name) return showToast("Enter the client's name."); if (!x) return; const ref = uid("r"), p = Object.assign({ ref, name, phone: clean(val("nwPhone"), 24), address: clean(val("nwAddr"), 140), note: clean(val("nwNote"), 400) }, x.send); const j = Object.assign({ id: ref, ref, num: "", isNew: p, status: "In Progress", date: dayStr(), time: "", place: "", title: x.title, client: { name, phone: p.phone, address: p.address, noShows: 0 }, total: null, crew: [{ id: me.id, name: me.name }], photos: [] }, x.local); state.jobs.unshift(j); saveState(); closeModal(); flushNew(); openJob(ref); }
+function flushNew() { if (!state || !linked()) return; state.jobs.forEach((j) => { if (j.isNew && send("NEW_JOB", j.isNew)) { delete j.isNew; saveState(); if (j.asks) j.asks.filter((a) => a.st !== "Yes").forEach((a) => send("REQUEST", { jobId: j.id, reqId: a.reqId, item: a.item, note: a.note })); send("JOB_UPDATE", Object.assign({ jobId: j.id, status: j.status === "Paid" ? "Ready" : j.status }, APP.resend(j))); } while (!j.isNew && j.out && j.out.length && send(j.out[0][0], Object.assign({ jobId: j.id }, j.out[0][1]))) { j.out.shift(); saveState(); } if (j.out && !j.out.length) delete j.out; if (!j.isNew && !j.out && j.payLater && send("PAID", j.payLater)) { delete j.payLater; saveState(); } }); state.buys.forEach((b) => { if (!b.sent && send("BUY", b)) { b.sent = true; if (b.done) send("BUY_DONE", { id: b.id, done: true }); saveState(); } }); }
+
+/* ---------- Need to Buy. When linked, this is the shop's own list, and ticking an item ticks it there too ---------- */
+function buyList() { const shop = state.shop || []; return state.buys.filter((b) => !shop.some((x) => x.id === b.id)).concat(shop); }
+function viewBuy() {
+  const s = state.brand.suppliers || [], l = buyList(), open = l.filter((b) => !b.done), done = l.filter((b) => b.done).slice(0, 10), row = (b) => `<label class="check"><input type="checkbox" ${b.done ? "checked" : ""} onchange="tickBuy('${b.id}',this.checked)"><span><strong ${b.done ? 'style="text-decoration:line-through"' : ""}>${esc(b.text)}</strong>${b.supplier || b.for ? `<small>${esc([b.supplier, b.for && "For " + b.for].filter(Boolean).join(" \u00b7 "))}</small>` : ""}</span></label>`;
+  return `<div class="card">${field("What do you need?", `<input id="byT" class="input" maxlength="80" placeholder="${APP.buyHint}" onkeydown="if(event.key==='Enter')addBuy()">`)}${s.length ? field("Store", `<select id="byS" class="input"><option value="">Any store</option>${s.map((x) => `<option>${esc(x)}</option>`).join("")}</select>`) : ""}<button class="btn btn-primary btn-lg wide" onclick="addBuy()">Add to the list</button></div>${open.length ? `<div class="card"><div class="card-h">To buy</div>${open.map(row).join("")}</div>` : `<div class="card empty">The list is empty.</div>`}${done.length ? `<div class="card"><div class="card-h">Bought</div>${done.map(row).join("")}</div>` : ""}`;
+}
+function addBuy() { const t = clean(val("byT"), 80); if (!t) return; const b = { id: uid("b"), text: t, supplier: val("byS") || "", done: false }; state.buys.unshift(b); state.buys.length = Math.min(60, state.buys.length); $("byT").value = ""; saveState(); b.sent = send("BUY", b); saveState(); render(); showToast(linked() ? "Added to the shop's list" : "Saved on this phone"); }
+function tickBuy(id, on) { [state.shop || [], state.buys].forEach((l) => l.forEach((x) => { if (x.id === id) x.done = on; })); saveState(); send("BUY_DONE", { id, done: on }); render(); }
+
+/* ---------- Messages from the office ---------- */
+const keepMine = (j, k) => j.hold && j.hold[k] && (Date.now() - j.hold[k] < 15000 || netInfo().queued > 0);
+/* What you just tapped wins for 15 seconds. Then the office's latest word is applied, so nothing it changed is missed */
+const again = {};
+function onOffice(msg) {
+  if (msg.source !== "office") return; const p = msg.payload || {};
+  if (msg.type === "BRAND") {
+    const T = {}; Object.entries(p.texts || {}).slice(0, 12).forEach(([k, v]) => { T[clean(k, 20)] = clean(v, 400); }); const F = {}; Object.entries(p.features || {}).slice(0, 60).forEach(([k, v]) => { F[clean(k, 20)] = !!v; });
+    state.brand = { accent: goodHex(p.accent, APP.accent), shopName: clean(p.shopName, 60), phone: clean(p.phone, 24), currency: clean(p.currency, 3) || "$", unit: clean(p.unit, 3), etEmail: clean(p.etEmail, 80), features: F, texts: T, signText: clean(p.signText, 600), suppliers: (p.suppliers || []).slice(0, 12).map((x) => clean(x, 30)), extra: p.extra && typeof p.extra === "object" ? p.extra : {} };
+    state.staff = (Array.isArray(p.staff) ? p.staff : []).slice(0, 60).filter((x) => x && safeId(x.id) && (/^\d{4}$/.test(String(x.pin)) || !x.pin)).map((x) => ({ id: x.id, name: clean(x.name, 40) || "Staff", role: clean(x.role, 30), pin: String(x.pin || ""), owner: !!x.owner, on: Date.parse(x.on) || 0 }));
+    if (!(netInfo().queued > 0)) state.staff.forEach((x) => { if (x.on) state.shifts[x.id] = x.on; else if (state.shifts[x.id] && Date.now() - state.shifts[x.id] > 60000) delete state.shifts[x.id]; }); saveState();
+    if (me) { const n = state.staff.find((x) => x.id === me.id); if (!n) signOut(); else { me = n; render(); } } else gate();
+  } else if (msg.type === "JOB") {
+    const id = safeId(p.id); if (!id || !STATUSES.includes(p.status)) return; let j = state.jobs.find((x) => x.id === id || (p.ref && x.ref === p.ref)), isNew = !j; if (isNew) { j = { photos: [] }; state.jobs.unshift(j); } if (j.payLater || (j.status === "Paid" && j.closed && !(num(p.re) > (j.re || 0)))) { j.id = id; return saveState(); } if (jobId === j.id) jobId = id;
+    const c = p.client || {}, was = { status: j.status }; Object.assign(j, { id, re: num(p.re), num: clean(p.num, 20), date: isDay(p.date) ? p.date : "", time: clean(p.time, 5), place: clean(p.place, 40), title: clean(p.title, 80), total: p.total == null ? null : r2(p.total), paid: netInfo().queued > 0 || j.out ? j.paid : r2(p.paid || 0), signed: netInfo().queued > 0 || j.out ? j.signed : clean(p.signed, 60), client: { name: clean(c.name, 60), phone: clean(c.phone, 24), address: clean(c.address, 140), noShows: num(c.noShows, 0, 99) }, crew: (p.crew || []).slice(0, 8).map((m) => ({ id: safeId(m.id), name: clean(m.name, 40) })), lines: (p.lines || []).slice(0, 40).map((l) => ({ label: clean(l.label, 90), amount: r2(l.amount) })) }); delete j.closed;
+    if (was.status === "Paid" || !keepMine(j, "status")) j.status = p.status; APP.take(j, p); clearTimeout(again[id]); if (Object.values(j.hold || {}).some((t) => Date.now() - t < 15000)) again[id] = setTimeout(() => { if (state.jobs.includes(j) && !j.closed && !(netInfo().queued > 0)) onOffice(msg); }, 15500); saveState(); render(); if (isNew && me && mine(j) && (!j.date || j.date <= dayStr())) showToast("New: " + j.title); else if (!isNew && was.status === "Ready" && j.status === "In Progress") showToast(j.title + " was sent back to you");
+  } else if (msg.type === "BUYS") { state.shop = (Array.isArray(p.items) ? p.items : []).slice(0, 80).filter((x) => x && safeId(x.id)).map((x) => ({ id: x.id, text: clean(x.text, 80), supplier: clean(x.supplier, 40), for: clean(x.for, 60), done: !!x.done })); state.buys = state.buys.filter((b) => !b.sent || (!state.shop.some((x) => x.id === b.id) && netInfo().queued > 0)); saveState(); render();
+  } else if (msg.type === "JOB_CLOSED") { const j = state.jobs.find((x) => x.id === p.id); if (j) { j.closed = dayStr(); saveState(); render(); } }
+  else if (msg.type === "JOBS_LIVE") { const l = new Set(p.ids || []); state.jobs.forEach((j) => { if (j.num && !l.has(j.id) && !j.closed) j.closed = dayStr(); }); tidy(); saveState(); render(); }
+  else if (msg.type === "REQUEST_ANSWER") { const j = state.jobs.find((x) => x.id === p.jobId), a = j && (j.asks || []).find((x) => x.reqId === p.reqId); if (a) { a.st = p.yes ? "Yes" : "No"; saveState(); render(); showToast(p.yes ? `The office said yes: ${a.item}` : `The office said no: ${a.item}`); } }
+}
+function tidy() { const lim = addDays(dayStr(), -3); state.jobs = state.jobs.filter((j) => { const drop = j.closed && j.closed < lim && !j.payLater && !j.isNew && !j.out && (j.photos || []).every((p) => p.sent); if (drop) (j.photos || []).forEach((p) => HexStore.delPhoto(p.id)); return !drop; }); }
+
+/* ---------- Sign in ---------- */
+function gate() {
+  look(); const none = !state.staff.length, l = linked(), open = state.staff.filter((s) => !s.pin); if (!me && state.staff.length === 1 && open.length === 1) return signIn(open[0]);
+  $("appShell").classList.add("hidden"); $("pinGate").classList.remove("hidden"); $("linkBlock").classList.toggle("hidden", !none || l); $("soloSetup").classList.toggle("hidden", !none || l); $("waitOffice").classList.toggle("hidden", !(none && l)); $("pinArea").classList.toggle("hidden", none); $("openList").innerHTML = open.map((s) => `<button class="btn btn-secondary wide" style="margin-top:8px" onclick="signIn(state.staff.find(x=>x.id==='${s.id}'))">${esc(s.name)}</button>`).join(""); pinBuffer = ""; dots();
+}
+function signIn(p) { me = p; $("pinGate").classList.add("hidden"); $("appShell").classList.remove("hidden"); filter = "mine"; if (feat("team") && !state.shifts[p.id]) { state.shifts[p.id] = Date.now(); send("SHIFT", { userId: p.id, in: new Date(state.shifts[p.id]).toISOString() }); } saveState(); go2("jobs"); if (feat("team") && Date.now() - state.shifts[p.id] > 12 * 36e5) askMissed(); }
+/* Left the app without clocking out: ask when they really finished, so pay is right */
+function askMissed() { const a = new Date(state.shifts[me.id]); openModal("Did you forget to clock out?", `<p style="margin-bottom:12px">You clocked in ${((d) => (/^(Today|Yesterday)$/.test(d) ? d.toLowerCase() : "on " + d))(niceDay(dayStr(a)))} at ${niceTime(String(a.getHours()).padStart(2, "0") + ":" + String(a.getMinutes()).padStart(2, "0"))} and never clocked out.</p>${field("What time did you finish that day?", `<input id="msOut" class="input" type="time">`)}<button class="btn btn-primary btn-lg wide" onclick="fixMissed()">Save, and clock me in now</button><button class="btn btn-secondary wide" style="margin-top:8px" onclick="closeModal()">I'm still on that shift</button>`); }
+function fixMissed() { const a = state.shifts[me.id], t = val("msOut"); if (!/^\d{2}:\d{2}$/.test(t)) return showToast("Pick the time you finished."); const p = t.split(":").map(Number), z = new Date(a); z.setHours(p[0], p[1], 0, 0); if (z <= a) z.setDate(z.getDate() + 1); if (z > Date.now()) return showToast("That time hasn't happened yet."); send("SHIFT", { userId: me.id, in: new Date(a).toISOString(), out: z.toISOString() }); state.shifts[me.id] = Date.now(); send("SHIFT", { userId: me.id, in: new Date(state.shifts[me.id]).toISOString() }); saveState(); closeModal(); render(); showToast("Fixed. You're clocked in now."); }
+function signOut() { me = null; closeModal(); gate(); }
+function clockOut() { const a = state.shifts[me.id]; if (a) send("SHIFT", { userId: me.id, in: new Date(a).toISOString(), out: new Date().toISOString() }); delete state.shifts[me.id]; saveState(); signOut(); showToast("Clocked out"); }
+function dots() { document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("filled", i < pinBuffer.length)); }
+function pinPress(d) { if (pinBuffer.length >= 4) return; pinBuffer += d; dots(); if (pinBuffer.length === 4) setTimeout(() => tryPin(pinBuffer), 60); }
+function pinClear() { pinBuffer = ""; $("pinError").textContent = ""; dots(); }
+function pinBack() { pinBuffer = pinBuffer.slice(0, -1); dots(); }
+function tryPin(p) { const no = (m) => { $("pinError").textContent = m; pinBuffer = ""; dots(); }, w = Math.ceil((pinLockUntil - Date.now()) / 1000); if (w > 0) return no(`Too many wrong PINs. Wait ${w} seconds.`); const s = state.staff.find((x) => x.pin && x.pin === p); if (!s) { if (++pinFails >= 5) { pinFails = 0; pinLockUntil = Date.now() + 30000; return no("Too many wrong PINs. Wait 30 seconds."); } return no("That PIN isn't right."); } pinFails = 0; pinClear(); signIn(s); }
+function soloSave() { const n = clean(val("ssName"), 40), p = val("ssPin").trim(), bad = pinProblem(p); $("ssErr").textContent = !n ? "Enter your name." : bad; if (!n || bad) return; state.staff = [{ id: uid("me"), name: n, role: "", pin: p, owner: true, local: true }]; $("ssPin").value = ""; saveState(); signIn(state.staff[0]); }
+function openMe() { openModal(esc(me.name), `${feat("team") && state.shifts[me.id] ? `<p class="hint" style="margin-bottom:12px">Clocked in for ${hm((Date.now() - state.shifts[me.id]) / 6e4)}</p>` : ""}<div class="stack">${feat("team") ? `<button class="btn btn-red btn-lg" onclick="clockOut()">Clock out</button>` : ""}<button class="btn btn-secondary btn-lg" onclick="signOut()">Switch person</button></div>`); }
+function openSettings() { openModal("Settings", `<div class="stack"><button class="btn btn-secondary btn-lg" onclick="state.big=!state.big;saveState();draw();openSettings()">${APP.bigLabel}: ${state.big ? "On" : "Off"}</button><button class="btn btn-secondary btn-lg" onclick="state.theme=state.theme==='light'?'dark':'light';saveState();draw();openSettings()">Screen: ${state.theme === "light" ? "Light" : "Dark"}</button><button class="btn btn-secondary btn-lg" onclick="closeModal();HexSync.openPanel()">${linked() ? "Link status and test" : "Link to the office"}</button><button class="btn btn-red btn-lg" onclick="eraseMe()">Erase this phone's data</button></div>`); }
+function eraseMe() { const n = state.jobs.reduce((t, j) => t + (j.photos || []).filter((p) => !p.sent).length, 0), pays = state.jobs.filter((j) => j.payLater || j.isNew || j.out).length; askYes("Erase this phone's data?", `<p>${n ? `<strong>${plural(n, "photo")} not sent to the office yet will be lost.</strong> ` : ""}${pays ? `<strong>${plural(pays, "job")} not sent to the office yet will be lost.</strong> ` : ""}This can't be undone.</p>`, "Erase it", async () => { await HexStore.wipe([APP.oldKey]); state = fresh(); me = null; gate(); if (linked()) send("RESYNC_REQUEST", {}); }); }
+
+async function bootField() {
+  await oneWindow("hex-" + APP.key); let raw; try { raw = await HexStore.load(APP.key); } catch (e) { return dataTrouble(e); } if (!raw && window.HEX_DEMO) raw = await HEX_DEMO(); state = Object.assign(fresh(), raw && raw.v === 21 ? raw : {}); tidy(); gate(); backButton(() => { if ($("fullNote")) return true; if (modalOpen()) { softClose(); return true; } if (me && tab !== "jobs") { go2("jobs"); return true; } return false; });
+  document.addEventListener("keydown", (e) => { if ($("pinGate").classList.contains("hidden") || /INPUT|TEXTAREA/.test((e.target || {}).tagName || "")) return; if (/^\d$/.test(e.key)) pinPress(e.key); else if (e.key === "Backspace") pinBack(); });
+  try { HexSync.init({ app: APP.syncApp, role: "field", source: APP.source, onMessage: onOffice, onReady: (r) => { if (!r || r.first || r.gap || !state.staff.length) send("RESYNC_REQUEST", {}); flushNew(); pumpPhotos(); if (!me) gate(); } }); HexSync.onStatus(() => { if (!me) gate(); else pumpPhotos(); }); } catch (e) {}
+}
 </script>
 <script>
-/* HEX QOL: use the keyboard on a PC. Digits, Backspace and Esc work on the PIN pad; Enter finishes the first-time setup form. */
-document.addEventListener("keydown", function (e) {
-  try {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-    var t = e.target, tag = t && t.tagName;
-    if (e.key === "Enter" && tag === "INPUT") {
-      var h = t.closest && t.closest("#setupGate,#techSetup,#staffSetup");
-      if (h) {
-        e.preventDefault();
-        if (h.id === "setupGate" && typeof submitSetup === "function") submitSetup();
-        else if (h.id === "techSetup" && typeof submitTechSetup === "function") submitTechSetup();
-        else if (h.id === "staffSetup" && typeof submitStaffSetup === "function") submitStaffSetup();
-      }
-      return;
-    }
-    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-    var dots = document.getElementById("pinDots");
-    if (!dots || !dots.getClientRects().length) return;
-    var area = document.getElementById("pinArea");
-    if (area && !area.getClientRects().length) return;
-    if (/^[0-9]$/.test(e.key)) { pinPress(e.key); e.preventDefault(); }
-    else if (e.key === "Backspace") { pinBack(); e.preventDefault(); }
-    else if (e.key === "Escape" || e.key === "Delete") { pinClear(); e.preventDefault(); }
-  } catch (_) {}
-});
-</script>
-<script id="demo-chips">
-(function(){
-  var pad=document.querySelector(".pin-key"); if(!pad) return;
-  var host=pad.parentElement; var box=document.createElement("div"); box.className="demo-pins";
-  var rows=(typeof state!=="undefined"&&state.techs||[]).filter(function(u){return u.pin!=="4444"});
-  var h='<div style="font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;">Quick demo logins</div>';
-  rows.forEach(function(u){ var role=u.roleTitle||u.role||""; h+='<div class="demo-pin-row"><div><strong>'+esc(u.name)+'</strong> <span style="color:var(--muted)">('+esc(role)+')</span><div style="font-size:11px;color:var(--muted)">PIN: <strong>'+u.pin+'</strong></div></div><button class="demo-pin-btn" data-pin="'+u.pin+'">Login</button></div>'; });
-  h+='<div style="text-align:center"><button class="demo-reset" id="demoReset">Reset demo data</button></div>';
-  setInterval(function(){ document.querySelectorAll("div").forEach(function(d){ var f=d.firstElementChild; if(f&&/^(Office link|Front desk link)$/.test((f.textContent||"").trim())&&d.children.length<=3) d.style.display="none"; }); },800);
-  box.innerHTML=h; host.insertAdjacentElement("afterend",box);
-  box.addEventListener("click",function(e){ var b=e.target.closest(".demo-pin-btn"); if(b) clockInWithPin(b.getAttribute("data-pin")); if(e.target.id==="demoReset"){ try{localStorage.removeItem("wrenchflow_tech_app_v200")}catch(_){} location.reload(); } });
-})();
+/* ===== WrenchFlow Tech App ===== */
+const POINTS = ["Front brake pads and rotors", "Rear brake pads and rotors", "Tire tread and pressure", "Suspension and steering", "Engine oil and coolant", "Battery and charging", "Lights, wipers and horn", "Underbody and exhaust leaks"];
+const GAUGE = [["lf", "Tire, left front", "t"], ["rf", "Tire, right front", "t"], ["lr", "Tire, left rear", "t"], ["rr", "Tire, right rear", "t"], ["bf", "Front brake pads", "b"], ["br", "Rear brake pads", "b"]];
+const QUICK = ["Pads under 3 mm", "Rotor grooved", "Leak spotted", "Fluid dark", "Tread low", "Torqued to spec"];
+const APP = {
+  signFeat: "sign", signText: "I'm asking for this work to be done on my {item}. The estimate is {total}. Please check with me before doing anything that costs more.",
+  title: "WrenchFlow Tech App", accent: "#f59e0b", key: "wrenchflow_tech_app_demo_v220", oldKey: "wrenchflow_tech_app_demo_v220_old", syncApp: "wf-tech", source: "tech", jobsTab: "Jobs", openTab: "Open Job", newLabel: "+ New job", emptyJobs: "No jobs yet. Jobs the office gives you show up here.", buyHint: "For example brake cleaner", bigLabel: "Big buttons for gloves", tips: false,
+  itemName: (j) => (j.vehicle || {}).name || j.title,
+  badges(j) { const v = j.vehicle || {}; return `<div class="chips">${v.plate ? `<span class="badge badge-muted">${esc(v.plate)}</span>` : ""}${j.concern ? `<span class="hint">${esc(j.concern)}</span>` : ""}</div>`; },
+  top(j) {
+    const v = j.vehicle || {}; return `<div class="chips">${v.plate ? `<button class="badge badge-muted" onclick="copyText(job().vehicle.plate,'Plate copied')">Plate ${esc(v.plate)}</button>` : ""}${v.vin ? `<button class="badge badge-muted" onclick="copyText(job().vehicle.vin,'VIN copied')">VIN ${esc(v.vin)}</button>` : ""}</div>${j.concern ? `<div class="note"><strong>Customer says:</strong> ${esc(j.concern)}</div>` : ""}${feat("specs") && (v.specs || []).length ? `<div class="spec">${v.specs.map(([l, x]) => `<div><small>${esc(l)}</small><strong>${esc(x)}</strong></div>`).join("")}</div>` : ""}${v.next ? `<div class="warn">Recommended last time: ${esc(v.next)}</div>` : ""}`;
+  },
+  subs(j) { const t = [["work", "Work"]]; if (feat("gauge") || feat("inspect")) t.push(["check", "Check"]); if (feat("photos")) t.push(["photos", `Photos${(j.photos || []).length ? " " + j.photos.length : ""}`]); t.push(["ask", "Parts"], ["notes", "Notes"]); return t; },
+  sub(k, j) {
+    if (k === "check") { const g = j.gauge || {}, n = j.inspect || {}; return `${feat("gauge") ? `<div class="card"><div class="card-h">Tires and brakes</div>${GAUGE.map(([q, l, kind]) => { const x = g[q] || {}; return `<div class="gauge"><span>${l}</span><input id="g-${q}" class="input n" type="number" inputmode="decimal" min="0" max="20" step="0.5" placeholder="mm" aria-label="${l}, mm" value="${x.mm || ""}" onchange="setG('${q}','${kind}',this.value)">${[["g", "Good"], ["y", "Soon"], ["r", "Replace"]].map(([c, t]) => `<button class="gp ${c} ${x.c === c ? "on" : ""}" onclick="tapG('${q}','${c}')">${t}</button>`).join("")}</div>`; }).join("")}</div>` : ""}${feat("inspect") ? `<div class="card"><div class="top-row"><div class="card-h">8-point inspection</div><button class="btn btn-sm btn-secondary" onclick="passRest()">Pass the rest</button></div>${POINTS.map((p, i) => { const x = n[i] || {}; return `<div class="gauge"><span>${p}${x.note ? `<small>${esc(x.note)}</small>` : ""}</span>${[["pass", "Pass", "g"], ["attn", "Watch", "y"], ["fail", "Fail", "r"]].map(([s, l, c]) => `<button class="gp ${c} ${x.st === s ? "on" : ""}" onclick="setI(${i},'${s}')">${l}</button>`).join("")}</div>${x.st === "attn" || x.st === "fail" ? `<div class="chips">${QUICK.map((q) => `<button class="chip" onclick="noteI(${i},'${q}')">${q}</button>`).join("")}</div>` : ""}`; }).join("")}</div>` : ""}`; }
+    return `<div class="card">${field("Work done (prints on the invoice)", noteBox("wkDone", j.work, { rows: 3, max: 600, on: "const j=job();j.work=clean(this.value,600);update(j,'work')" }))}${field(state.brand.unit === "mi" ? "Miles today" : "Kilometres today", `<input id="wkKm" class="input" inputmode="numeric" maxlength="10" value="${esc(j.miles || "")}" onchange="const j=job();j.miles=clean(this.value,10);update(j,'miles')">`)}</div>${(j.lines || []).length ? `<div class="card"><div class="card-h">On the bill</div>${j.lines.map((l) => `<div class="line"><span>${esc(l.label)}</span><strong>${money(l.amount)}</strong></div>`).join("")}${j.total != null ? `<div class="line total"><span>With tax</span><strong>${money(j.total)}</strong></div>` : ""}</div>` : ""}`;
+  },
+  missing(j) { const m = []; if (feat("inspect")) { const n = Object.values(j.inspect || {}).filter((x) => x.st).length; if (n < 8) m.push(`Inspection: ${n} of 8 done`); } if (feat("photos") && !(j.photos || []).length) m.push("No photos yet"); const a = (j.asks || []).filter((x) => x.st === "Waiting").length; if (a) m.push(`${plural(a, "part")} still waiting on the office`); return m; },
+  askForm: () => `${field("What part, or what did you find?", `<input id="akI" class="input" maxlength="80" placeholder="Left front wheel bearing">`)}<div class="row-2">${field("Cost, if you know it", `<input id="akC" class="input" type="number" inputmode="decimal" min="0" step="0.01">`)}${field("Extra hours", `<input id="akH" class="input" type="number" inputmode="decimal" min="0" step="0.25">`)}</div>${field("Note (optional)", noteBox("akN", "", { rows: 1, max: 160 }))}${feat("custparts") ? `<label class="check"><input type="checkbox" id="akS"><span><strong>Customer brought this part</strong></span></label>` : ""}<button class="btn btn-primary btn-lg wide" onclick="ask(val('akI'),val('akN'),{cost:num(val('akC'),0),hours:num(val('akH'),0),supplied:!!val('akS')})">${feat("approvals") ? "Ask the office" : "Add to the bill"}</button>`,
+  newFields: () => `<div class="row-2">${field("Year, make and model", `<input id="nwItem" class="input" maxlength="60">`)}${field("Plate", `<input id="nwPlate" class="input" style="text-transform:uppercase" maxlength="12">`)}</div>${feat("presets") && ((state.brand.extra || {}).presets || []).length ? field("What do they need?", `<div class="chips" id="nwPre">${state.brand.extra.presets.slice(0, 12).map((p) => `<button type="button" class="btn btn-secondary" data-p="${safeId(p.id)}" onclick="this.classList.toggle('btn-primary');this.classList.toggle('btn-secondary')">${esc(p.name)}</button>`).join("")}</div>`) : ""}${feat("callout") ? `<label class="check"><input type="checkbox" id="nwCall" checked><span><strong>Add the call-out fee</strong></span></label>` : ""}`,
+  newRead() { const item = clean(val("nwItem"), 60), plate = clean(val("nwPlate"), 12).toUpperCase(); if (!item) { showToast("Enter the vehicle."); return null; } return { title: item, send: { item, plate, presets: Array.from(document.querySelectorAll("#nwPre .btn-primary")).map((b) => b.dataset.p), callout: !!val("nwCall") }, local: { vehicle: { name: item, plate }, concern: clean(val("nwNote"), 400) } }; },
+  resend: (j) => ({ inspect: j.inspect, gauge: j.gauge, miles: j.miles, work: j.work || undefined }),
+  take(j, p) { const v = p.vehicle || {}; j.vehicle = { name: clean(v.name, 60), plate: clean(v.plate, 12), vin: clean(v.vin, 17), next: clean(v.next, 200), specs: (v.specs || []).slice(0, 8).map((x) => [clean(x[0], 30), clean(x[1], 60)]) }; j.concern = clean(p.concern, 400); if (!keepMine(j, "work")) j.work = clean(p.work, 600); if (!keepMine(j, "miles")) j.miles = clean(p.miles, 10); if (!keepMine(j, "inspect")) { j.inspect = {}; Object.entries(p.inspect || {}).slice(0, 8).forEach(([k, x]) => { j.inspect[num(k)] = { st: clean(x.st, 5), note: clean(x.note, 80) }; }); } if (!keepMine(j, "gauge")) { j.gauge = {}; GAUGE.forEach(([k]) => { const x = (p.gauge || {})[k]; if (x) j.gauge[k] = { c: clean(x.c, 1), mm: num(x.mm, 0, 30) || "" }; }); } }
+};
+function setG(k, kind, raw) { const j = job(), mm = num(raw, 0, 30); j.gauge = j.gauge || {}; j.gauge[k] = raw === "" ? {} : { mm, c: kind === "t" ? (mm >= 5 ? "g" : mm >= 3 ? "y" : "r") : mm >= 6 ? "g" : mm >= 3 ? "y" : "r" }; update(j, "gauge"); }
+function tapG(k, c) { const j = job(), x = ((j.gauge = j.gauge || {})[k] = j.gauge[k] || {}); x.c = x.c === c ? "" : c; update(j, "gauge"); }
+function setI(i, s) { const j = job(); j.inspect = j.inspect || {}; j.inspect[i] = { st: s, note: s === "pass" ? "" : (j.inspect[i] || {}).note || "" }; update(j, "inspect"); }
+function noteI(i, t) { const j = job(); j.inspect[i].note = j.inspect[i].note === t ? "" : t; update(j, "inspect"); }
+function passRest() { const j = job(); j.inspect = j.inspect || {}; POINTS.forEach((_, i) => { if (!(j.inspect[i] || {}).st) j.inspect[i] = { st: "pass", note: "" }; }); update(j, "inspect"); }
+bootField();
 </script>
 </body>
 </html>

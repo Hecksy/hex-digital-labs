@@ -116,7 +116,7 @@
             <div class="wf-launch-card">
               <span class="card-tag">Interactive Demo</span>
               <h3>Launch WrenchFlow</h3>
-              <p>Starts both apps with demo data. Sign in as the shop owner with PIN <strong>0000</strong> to see revenue, margin and payroll, or as a mechanic with <strong>1111</strong>.</p>
+              <p>Starts both apps with demo data. Sign in as the shop owner with PIN <strong>0000</strong> to see money, pay and settings, or as a mechanic with <strong>1111</strong>.</p>
               <button type="button" class="btn btn-primary" id="wf-launch-btn">Launch the live demo</button>
               <p class="help-text">On a phone, the full-screen links above give the best view.</p>
             </div>
@@ -131,11 +131,11 @@
               <table class="wf-table">
                 <thead><tr><th>PIN</th><th>Person</th><th>What you will see</th></tr></thead>
                 <tbody>
-                  <tr><td><code>0000</code></td><td>Alex R.<br><small>Shop Owner</small></td><td>Everything: revenue, gross margin, parts markup, team payroll, Owner Settings and the Backup Vault.</td></tr>
-                  <tr><td><code>1111</code></td><td>Austin F.<br><small>Lead Tech</small></td><td>Employee view in the Office Hub (financials hidden, own pay only). In the Tech App: bay jobs, inspections, photos and handoff flags.</td></tr>
-                  <tr><td><code>2222</code></td><td>Jake M.<br><small>Master Mechanic</small></td><td>Second crew member on shared jobs. Good for trying Switch Tech on a shared bay device.</td></tr>
-                  <tr><td><code>3333</code></td><td>Sarah B.<br><small>Service Advisor</small></td><td>Front-desk intake, fleet clients and approvals without any owner financials.</td></tr>
-                  <tr><td><code>4444</code></td><td>Devon K.<br><small>Apprentice Tech</small></td><td>Another employee login, with the same privacy limits as any non-owner.</td></tr>
+                  <tr><td><code>0000</code></td><td>Alex R.<br><small>Shop Owner</small></td><td>Everything: money, tax reports, what you pay for parts, team pay, settings and backups.</td></tr>
+                  <tr><td><code>1111</code></td><td>Austin F.<br><small>Lead Mechanic</small></td><td>The Office Hub with the money hidden and only his own pay. In the Tech App: his jobs, inspections, photos, signatures and part requests.</td></tr>
+                  <tr><td><code>2222</code></td><td>Jake M.<br><small>Mechanic</small></td><td>Second person on shared jobs. Good for trying Switch person on a shared tablet.</td></tr>
+                  <tr><td><code>3333</code></td><td>Sarah B.<br><small>Service Advisor</small></td><td>New jobs, fleet clients and part requests, without the owner&rsquo;s money pages.</td></tr>
+                  <tr><td><code>4444</code></td><td>Devon K.<br><small>Apprentice</small></td><td>Another employee login, with the same privacy limits as any non-owner.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -146,10 +146,11 @@
             <h3>A five-minute tour</h3>
             <ol class="wf-steps">
               <li>Pick <strong>Side by Side</strong>, then sign in to the Office Hub as <code>0000</code>.</li>
-              <li>Dispatch a new work order to Austin F. In the Tech App, sign in as <code>1111</code> and it is waiting under My Assigned.</li>
-              <li>In the Tech App, run the 8-point inspection and request a part.</li>
-              <li>Back in the Office Hub, open the approval queue, change the markup, and approve.</li>
-              <li>Open Owner Settings (the gear icon) and enter your own shop name, region, labor rate and brand colour to see it become your shop&rsquo;s system. The Tech App picks up the colour and name too.</li>
+              <li>Tap <strong>+ New job</strong>, fill it in and tap Austin F. In the Tech App, sign in as <code>1111</code> and it is waiting under Mine.</li>
+              <li>In the Tech App, open the job, tap <strong>Check</strong> to run the inspection, then tap <strong>Parts</strong> and ask for one.</li>
+              <li>Back in the Office Hub, open <strong>Requests</strong>, set the price and say yes. Then take a deposit or the payment, and look at the receipt.</li>
+              <li>At the top, change <strong>See it as</strong> to Mobile mechanic or Just me, and watch the extras disappear. Or tap <strong>Try the setup</strong> to go through it the way a new shop does.</li>
+              <li>Tap the gear and enter your own shop name, tax and colour. The Tech App picks up the name and colour too.</li>
             </ol>
             <p class="help-text">The two apps talk to each other through your browser, so Side by Side (or two tabs) is where the live sync shows up.</p>
           </div>
@@ -171,27 +172,31 @@
             <span class="card-tag">Windows PC &middot; Owner &amp; Front Desk</span>
             <h3>WrenchFlow Office Hub</h3>
             <ul class="feature-list">
-              <li>Role-based PIN access: owners see profit and payroll, staff see only their own hours and pay</li>
-              <li>Auto-lock after a set idle time, with a 10-second warning</li>
-              <li>Fast client intake, plus retail and Net-30 fleet accounts with next-service reminder notes</li>
-              <li>Multi-mechanic crews with a lead tech and split billed hours</li>
-              <li>Live approval queue: adjust shop cost and markup before you approve</li>
-              <li>Clean invoices, copy-ready text summaries you send yourself, and print or save as PDF</li>
-              <li>Auto-calculated payroll with one-click CSV export</li>
-              <li>Master Backup Vault with shop-code device linking and one-click JSON backup and restore</li>
+              <li>A setup that fits your shop: pick repair shop, mobile, one bay or tire shop, and turn any of the 24 tools on or off. Hidden tools stay in the app for later.</li>
+              <li>Everyone has their own PIN: owners see profit and pay, staff see only their own</li>
+              <li>Locks by itself after a set idle time, with a warning first</li>
+              <li>Clients, vehicles and history you can search by name, phone, plate or VIN, with oil and torque specs, pay-later accounts and service reminders</li>
+              <li>Day and week view, with a warning when bookings overlap</li>
+              <li>More than one mechanic on a job, with split hours, timesheets you can fix, and a pay report</li>
+              <li>Part requests from the bay: set your cost and price before you say yes</li>
+              <li>Estimates your customer signs on screen, deposits and part payments, and clean invoices to print or save as PDF</li>
+              <li>End-of-day cash drawer, expenses with receipt photos, and sales tax reports your bookkeeper can open in Excel</li>
+              <li>Password-protected backups, plus a safety copy of each of the last 7 days</li>
             </ul>
           </article>
           <article class="card">
             <span class="card-tag">Android Phones &amp; Tablets &middot; The Bays</span>
             <h3>WrenchFlow Tech App</h3>
             <ul class="feature-list">
-              <li>PIN clock-in, with My Assigned, All Shop Bays and Sent to Office job tabs</li>
-              <li>Step-by-step 8-point inspection with big PASS, ATTN and FAIL buttons and one-tap notes</li>
-              <li>Before and after photo albums tied to the work order, with undo on delete</li>
-              <li>Wrench Timer and pinned shift-handoff safety flags</li>
-              <li>Readiness gate: inspection, photos and parts requests checked before a job goes back</li>
-              <li>Offline Bay Mode queues updates and syncs when Wi-Fi returns</li>
-              <li>Shop profit and part markups stay hidden from the techs</li>
+              <li>PIN clock-in, with your jobs, everyone&rsquo;s jobs and finished jobs. Forgot to clock out? It asks when you left.</li>
+              <li>8-point inspection with big Pass, Watch and Fail buttons, plus a tire and brake gauge that prints for the customer</li>
+              <li>Before and after photos on every job, with undo on delete</li>
+              <li>Job timer, voice notes, and oil and torque specs at the top of the job</li>
+              <li>Texts already written for &ldquo;It&rsquo;s ready&rdquo; and &ldquo;On my way&rdquo;, and one tap for directions</li>
+              <li>New jobs, deposits, payments and signatures away from the shop</li>
+              <li>Checks the inspection, photos and part requests before a job is marked ready</li>
+              <li>Keeps working out of range, and sends everything when the Wi-Fi is back</li>
+              <li>Shop profit and what you pay for parts stay hidden from the mechanics</li>
               <li>Built for Android phones and tablets, linked to the Office Hub over your shop Wi-Fi with a one-time shop code</li>
             </ul>
           </article>
@@ -208,12 +213,12 @@
           </div>
         </div>
         <div class="grid-3 wf-flow">
-          <article class="card"><span class="card-tag">Step 1 &middot; Office Hub</span><h3>Intake &amp; dispatch</h3><p>Book the vehicle, record the concern, pick a bay, assign one or more mechanics with labor splits, and dispatch the work order.</p></article>
-          <article class="card"><span class="card-tag">Step 2 &middot; Tech App</span><h3>Clock in &amp; inspect</h3><p>The mechanic signs in with a PIN, runs the 8-point inspection, snaps before photos and sends any parts to the approval queue.</p></article>
-          <article class="card"><span class="card-tag">Step 3 &middot; Office Hub</span><h3>Price &amp; approve</h3><p>The front desk sets the markup, gets the customer&rsquo;s approval and notifies the tech with one click.</p></article>
-          <article class="card"><span class="card-tag">Step 4 &middot; Tech App</span><h3>Repair &amp; return</h3><p>The crew finishes the work, adds after photos and notes, passes the readiness gate and sends the job back.</p></article>
-          <article class="card"><span class="card-tag">Step 5 &middot; Office Hub</span><h3>Invoice &amp; archive</h3><p>Print or send the invoice, mark it paid, and the whole job record, photos and shift hours included, is archived in the Backup Vault.</p></article>
-          <article class="card wf-flow-cta"><span class="card-tag">Your Data, Your PC</span><h3>No cloud lock-in</h3><p>One-click JSON backups (saved to your own USB drive or Google Drive) and CSV payroll exports are ready whenever you or your accountant need them.</p><a class="btn btn-secondary btn-compact card-btn" href="#demo">Try it live &rarr;</a></article>
+          <article class="card"><span class="card-tag">Step 1 &middot; Office Hub</span><h3>Intake &amp; dispatch</h3><p>Book the vehicle, record the concern, pick a bay and put one or more mechanics on it. It shows up on their phones right away.</p></article>
+          <article class="card"><span class="card-tag">Step 2 &middot; Tech App</span><h3>Clock in &amp; inspect</h3><p>The mechanic signs in with a PIN, runs the 8-point inspection, snaps before photos and asks the office for any parts.</p></article>
+          <article class="card"><span class="card-tag">Step 3 &middot; Office Hub</span><h3>Price &amp; approve</h3><p>The front desk sets the price, gets the customer&rsquo;s okay and answers the mechanic with one tap.</p></article>
+          <article class="card"><span class="card-tag">Step 4 &middot; Tech App</span><h3>Repair &amp; return</h3><p>The crew finishes the work, adds after photos and notes, and marks the job ready.</p></article>
+          <article class="card"><span class="card-tag">Step 5 &middot; Office Hub</span><h3>Invoice &amp; get paid</h3><p>Print or save the invoice, take the payment, and the whole job stays on file with its photos. The money goes straight into your day and tax reports.</p></article>
+          <article class="card wf-flow-cta"><span class="card-tag">Your Data, Your PC</span><h3>No cloud lock-in</h3><p>Password-protected backups go on your own USB drive or cloud drive. Sales, expense and pay files are ready whenever you or your accountant need them.</p><a class="btn btn-secondary btn-compact card-btn" href="#demo">Try it live &rarr;</a></article>
         </div>
       </div>
     </section>

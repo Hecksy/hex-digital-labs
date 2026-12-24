@@ -3,7 +3,8 @@
   "use strict";
 
   // Storage keys used by the two demo apps (see /demos/wrenchflow/*.html).
-  var DEMO_KEYS = ["wrenchflow_office_hub_v200", "wrenchflow_tech_app_v200"];
+  var DEMO_KEYS = ["wrenchflow_office_demo_v220", "wrenchflow_tech_app_demo_v220"];
+  var DEMO_MAIL = ["hexdemo:wrenchflow:office", "hexdemo:wrenchflow:field"];
 
   var stage = document.getElementById("wf-stage");
   var hint = document.getElementById("wf-hint");
@@ -13,9 +14,9 @@
   var frames = [document.getElementById("wf-frame-hub"), document.getElementById("wf-frame-tech")];
 
   var HINTS = {
-    hub: "<strong>Office Hub.</strong> Sign in with PIN <strong>0000</strong> (Owner) for revenue, margin and payroll, or <strong>3333</strong> (Service Advisor) to see the view with no financials.",
-    tech: "<strong>Tech App.</strong> Sign in with PIN <strong>1111</strong> to clock in as the Lead Tech, then open a job and run the 8-point inspection.",
-    both: "<strong>Side by side.</strong> Dispatch a work order in the Office Hub and it shows up in the Tech App. Request a part in the Tech App and approve it in the Office Hub."
+    hub: "<strong>Office Hub.</strong> Sign in with PIN <strong>0000</strong> (Owner) to see money, pay and settings, or <strong>3333</strong> (Service Advisor) to see it with the money hidden. Then try <strong>See it as</strong> at the top to watch it change for a mobile mechanic.",
+    tech: "<strong>Tech App.</strong> Sign in with PIN <strong>1111</strong> to clock in as the Lead Mechanic, then open a job, tap <strong>Check</strong> and try the tire and brake gauge.",
+    both: "<strong>Side by side.</strong> Add a job in the Office Hub, put Austin on it, and it shows up in the Tech App. Ask for a part in the Tech App and say yes in the Office Hub."
   };
 
   function setView(view) {
@@ -57,7 +58,11 @@
     var wasLaunched = stage.getAttribute("data-launched") === "true";
     frames.forEach(function (f) { if (f) f.setAttribute("src", "about:blank"); });
     setTimeout(function () {
-      DEMO_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      DEMO_MAIL.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      DEMO_KEYS.forEach(function (k) {
+        [k, k + ":here"].forEach(function (x) { try { localStorage.removeItem(x); } catch (e) {} });
+        try { indexedDB.deleteDatabase("hex_" + k); } catch (e) {}
+      });
       if (wasLaunched) {
         frames.forEach(function (f) { if (f) f.setAttribute("src", f.getAttribute("data-src")); });
       } else {

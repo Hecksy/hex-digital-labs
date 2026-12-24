@@ -3,7 +3,8 @@
   "use strict";
 
   // Storage keys used by the two demo apps (see /demos/pawflow/*.html).
-  var DEMO_KEYS = ["pawflow_office_hub_v200", "pawflow_staff_app_v200"];
+  var DEMO_KEYS = ["pawflow_office_demo_v220", "pawflow_staff_app_demo_v220"];
+  var DEMO_MAIL = ["hexdemo:pawflow:office", "hexdemo:pawflow:field"];
 
   var stage = document.getElementById("wf-stage");
   var hint = document.getElementById("wf-hint");
@@ -13,9 +14,9 @@
   var frames = [document.getElementById("wf-frame-hub"), document.getElementById("wf-frame-tech")];
 
   var HINTS = {
-    hub: "<strong>Office Hub.</strong> Sign in with PIN <strong>0000</strong> (Owner) for revenue, margin and payroll, or <strong>3333</strong> (Front Desk) to see the view with no financials.",
-    tech: "<strong>Staff App.</strong> Sign in with PIN <strong>1111</strong> to clock in as the Lead Groomer, then open a pet and tap through the 8-point checklist.",
-    both: "<strong>Side by side.</strong> Check a pet in at the Office Hub and it shows up on the Staff App. Request an add-on in the Staff App and approve it in the Office Hub."
+    hub: "<strong>Office Hub.</strong> Sign in with PIN <strong>0000</strong> (Owner) to see money, pay and settings, or <strong>3333</strong> (Front Desk) to see it with the money hidden. Then try <strong>See it as</strong> at the top to watch it change for a mobile groomer.",
+    tech: "<strong>Staff App.</strong> Sign in with PIN <strong>1111</strong> to clock in as the Lead Groomer, then open a pet and tap through the care checklist.",
+    both: "<strong>Side by side.</strong> Check a pet in at the Office Hub, put Chloe on it, and it shows up in the Staff App. Ask for an add-on in the Staff App and say yes in the Office Hub."
   };
 
 
@@ -58,7 +59,11 @@
     var wasLaunched = stage.getAttribute("data-launched") === "true";
     frames.forEach(function (f) { if (f) f.setAttribute("src", "about:blank"); });
     setTimeout(function () {
-      DEMO_KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      DEMO_MAIL.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+      DEMO_KEYS.forEach(function (k) {
+        [k, k + ":here"].forEach(function (x) { try { localStorage.removeItem(x); } catch (e) {} });
+        try { indexedDB.deleteDatabase("hex_" + k); } catch (e) {}
+      });
       if (wasLaunched) {
         frames.forEach(function (f) { if (f) f.setAttribute("src", f.getAttribute("data-src")); });
       } else {
