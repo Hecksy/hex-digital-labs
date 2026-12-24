@@ -4,6 +4,11 @@
 /*
   Cache-Control: no-cache
 
+# The lettering never changes, so browsers can keep it.
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # The WrenchFlow demo apps are meant to be framed by our own pages only.
 /demos/*
   X-Frame-Options: SAMEORIGIN

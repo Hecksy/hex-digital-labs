@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PawFlow Live Demo | Grooming Salon &amp; Daycare Management | HEX Digital Labs</title>
+  <title>PawFlow | Grooming and Daycare Software You Pay For Once | HEX Digital Labs</title>
   <meta name="description" content="Try PawFlow live in your browser: a local-first two-app system for grooming salons and doggy daycares, with a Windows Office Hub and an Android Staff App. One-time license, no monthly cloud fees.">
+  <link rel="canonical" href="https://hexdigitallabs.com/pawflow/">
   <meta property="og:title" content="PawFlow | The Two-App Grooming &amp; Daycare System">
   <meta property="og:description" content="Test-drive the Office Hub and the Staff App right now. Check-in, 8-point groom checklists, add-on approvals, Pup Report Cards and commission payroll for independent salons and daycares.">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://hexdigitallabs.com/pawflow/">
   <meta property="og:url" content="https://hexdigitallabs.com/pawflow/">
   <meta property="og:site_name" content="HEX Digital Labs">
   <meta property="og:image" content="https://hexdigitallabs.com/og-image.png">
@@ -20,291 +20,123 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#0c0f14">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="./pawflow.css">
+  <meta name="theme-color" content="#0a1322">
+  <script>try{if(localStorage.getItem("hex_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <div class="deal-bar" data-deal="pawflow" role="region" aria-label="Current deal"><div class="container"><strong>Founding deal:</strong> $1,000 &ndash; $1,250 for the first 2&ndash;3 salons, then $1,300 &ndash; $1,600. <a href="#packages">See the deal</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#22d3ee" stroke-width="2.5"/>
-          <polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#22d3ee"/>
-        </svg>
-        HEX Digital Labs
-      </a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-        <a href="/">&larr; Home</a>
-        <a href="#demo">Live Demo</a>
-        <a href="#inside">What&rsquo;s Inside</a>
-        <a href="#packages">Packages</a>
-        <a href="/?ask=pawflow#quote" class="btn btn-primary btn-compact">Ask About PawFlow</a>
-      </nav>
+<div class="page" id="top">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="gl bar">
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" fill="none" stroke="var(--btn)" stroke-width="2.8" stroke-linejoin="round"/><polygon points="16,9.8 21.4,12.9 21.4,19.1 16,22.2 10.6,19.1 10.6,12.9" fill="var(--btn)"/></svg>HEX Digital Labs</a>
+  <button type="button" class="btn b2 sm menub" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav class="navs" id="primary-nav" aria-label="Main">
+    <a class="navl" href="/#custom">Custom apps</a>
+    <a class="navl" href="/#ready">Ready-made apps</a>
+    <a class="navl" href="/#questions">Questions</a>
+    <a class="btn b2 sm" href="/?ask=pawflow#quote">Get a quote</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="wrap" id="intro" style="padding-block: clamp(36px, 5vw, 68px) clamp(40px, 5vw, 64px)">
+  <div class="hero">
+    <div class="stack" style="gap: 22px">
+      <h1>PawFlow, for grooming and daycare teams</h1>
+      <p class="mut" style="font-size: 20px; max-width: 28em">One app at the front desk and one on every groomer’s phone, working off the same day sheet. Your records stay on your own PC.</p>
+      <div class="acts"><a class="btn b1 full" href="#demo">Try it live</a><a class="btn b2 full" href="/?ask=pawflow#quote">Ask about it</a></div>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <span class="kicker">Grooming &amp; Daycare Suite &middot; Independent Salons</span>
-        <h1>PawFlow: the two&#8209;app grooming &amp; daycare system</h1>
-        <p class="hero-sub">A fast, local-first studio system with a Windows Office Hub for the front desk and owner, and a wet-hands-friendly Staff App for the grooming floor. Client records, vaccination status, before-and-after photos and payroll stay on your own front-desk computer, with no monthly cloud subscription.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Try the Live Demo</a>
-          <a class="btn btn-secondary" href="./PawFlow-Client-Pitch-Guide.pdf" download>Download the Pitch Guide (PDF)</a>
-          <a class="btn btn-secondary" href="/?ask=pawflow#quote">Ask About PawFlow</a>
-        </div>
-        <p class="help-text solo-link">Work alone? <a href="/pawflow-solo/">PawFlow SOLO</a> is made for one person, for $499 once.</p>
-        <div class="hero-metrics">
-          <div><div class="metric-val">Two Apps, One Floor</div><div class="metric-lbl">Office Hub (Windows) + Staff App (Android)</div></div>
-          <div><div class="metric-val">Local-First</div><div class="metric-lbl">Records and photos live on your front-desk PC</div></div>
-          <div><div class="metric-val">Wet-Hands Mode</div><div class="metric-lbl">Big-tap buttons for the bathing room</div></div>
-          <div><div class="metric-val">One-Time License</div><div class="metric-lbl">Unlimited staff devices on your studio Wi-Fi</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="demo">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Live Demo &middot; No Install, No Sign-Up</span>
-            <h2>Test-drive both apps right here</h2>
-            <p>Both apps run in your browser with realistic demo data: grooming and daycare pets, vaccination alerts and pending add-on requests. Anything you type stays on this device and is never uploaded.</p>
-          </div>
-        </div>
-
-        <div class="wf-toolbar">
-          <div class="wf-tabs" role="tablist" aria-label="Choose a demo view">
-            <button type="button" class="wf-tab" role="tab" id="tab-hub" data-view="hub" aria-selected="true" aria-controls="wf-stage">Office Hub <span>PC</span></button>
-            <button type="button" class="wf-tab" role="tab" id="tab-tech" data-view="tech" aria-selected="false" aria-controls="wf-stage">Staff App <span>Phone</span></button>
-            <button type="button" class="wf-tab" role="tab" id="tab-both" data-view="both" aria-selected="false" aria-controls="wf-stage">Side by Side <span>Live sync</span></button>
-          </div>
-          <div class="wf-tools">
-            <a class="btn btn-secondary btn-compact" href="/demos/pawflow/office-hub.html" target="_blank" rel="noopener">Office Hub full screen &#8599;</a>
-            <a class="btn btn-secondary btn-compact" href="/demos/pawflow/staff-app.html" target="_blank" rel="noopener">Staff App full screen &#8599;</a>
-            <button type="button" class="btn btn-secondary btn-compact" id="wf-reset">Reset demo data</button>
-          </div>
-        </div>
-
-        <p class="wf-hint" id="wf-hint" role="status" aria-live="polite"></p>
-
-        <div class="wf-stage" id="wf-stage" data-view="hub" data-launched="false">
-          <div class="wf-pane wf-pane-hub">
-            <div class="wf-winbar" aria-hidden="true"><i></i><i></i><i></i><span>PawFlow Office Hub &middot; Windows</span></div>
-            <iframe id="wf-frame-hub" class="wf-frame" title="PawFlow Office Hub live demo" data-src="/demos/pawflow/office-hub.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
-          </div>
-          <div class="wf-pane wf-pane-tech">
-            <div class="wf-phone">
-              <div class="wf-notch" aria-hidden="true"></div>
-              <iframe id="wf-frame-tech" class="wf-frame" title="PawFlow Staff App live demo" data-src="/demos/pawflow/staff-app.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
-            </div>
-          </div>
-
-          <div class="wf-launch" id="wf-launch">
-            <div class="wf-launch-card">
-              <span class="card-tag">Interactive Demo</span>
-              <h3>Launch PawFlow</h3>
-              <p>Starts both apps with demo data. Sign in as the salon owner with PIN <strong>0000</strong>, or as a groomer with <strong>1111</strong>.</p>
-              <button type="button" class="btn btn-primary" id="wf-launch-btn">Launch the live demo</button>
-              <p class="help-text">On a phone, the full-screen links above give the best view.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="wf-below">
-          <div class="card" id="pins">
-            <span class="card-tag">Demo Sign-In PINs</span>
-            <h3>Who to sign in as</h3>
-            <div class="wf-table-wrap" tabindex="0" role="region" aria-label="Demo sign-in PINs">
-              <table class="wf-table">
-                <thead><tr><th>PIN</th><th>Person</th><th>What you will see</th></tr></thead>
-                <tbody>
-                  <tr><td><code>0000</code></td><td>Maya L.<br><small>Salon Owner</small></td><td>Everything: money, tax reports, product costs, commission and tips, settings and backups.</td></tr>
-                  <tr><td><code>1111</code></td><td>Chloe R.<br><small>Lead Groomer</small></td><td>The Office Hub with the money hidden and only her own pay and tips. In the Staff App: the care checklist, photos and add-on requests.</td></tr>
-                  <tr><td><code>2222</code></td><td>Sam T.<br><small>Bather</small></td><td>Shares pets with the Lead Groomer. Good for trying Switch person on a shared tablet.</td></tr>
-                  <tr><td><code>3333</code></td><td>Riley M.<br><small>Front Desk</small></td><td>Check-ins, pets and owners, daycare notes and pickups, without the owner&rsquo;s money pages.</td></tr>
-                  <tr><td><code>4444</code></td><td>Taylor K.<br><small>Daycare Attendant</small></td><td>Daycare floor login, with the same privacy limits as any non-owner.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="card-tag">Try This</span>
-            <h3>A five-minute tour</h3>
-            <ol class="wf-steps">
-              <li>Pick <strong>Side by Side</strong>. Sign in to the Office Hub as <code>0000</code>.</li>
-              <li>Check a new pet in and assign Chloe R. In the Staff App, sign in as <code>1111</code>: it is waiting under Mine.</li>
-              <li>In the Staff App, tap through the care checklist, snap a photo, then tap <strong>Add-ons</strong> and ask for one.</li>
-              <li>Back in the Office Hub, open <strong>Requests</strong>, set the price and say yes.</li>
-              <li>Mark the pet ready, then take payment in the Office Hub: add a tip, book the next visit, and look at the Pup Report Card.</li>
-              <li>At the top, change <strong>See it as</strong> to Mobile groomer or Just me, and watch the extras disappear. Or tap <strong>Try the setup</strong> to go through it the way a new salon does.</li>
-              <li>Tap the gear and enter your own salon name, tax and colour. The Staff App picks up the name, colour and PINs too.</li>
-            </ol>
-            <p class="help-text">The two apps talk to each other through your browser, so Side by Side (or two tabs) is where the live sync shows up.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="inside">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">What&rsquo;s Inside</span>
-            <h2>Front-desk control, grooming-floor speed</h2>
-            <p>Two purpose-built apps share the same live floor board, employee PINs and safety alerts, so groomers and the front desk never fight over one cluttered screen.</p>
-          </div>
-        </div>
-        <div class="grid-3 wf-grid-2">
-          <article class="card">
-            <span class="card-tag">Windows PC &middot; Owner &amp; Front Desk</span>
-            <h3>PawFlow Office Hub</h3>
-            <ul class="feature-list">
-              <li>A setup that fits you: pick salon, daycare, mobile or just you, and turn any of the 26 tools on or off. Hidden tools stay in the app for later.</li>
-              <li>Everyone has their own PIN: owners see the money, staff see only their own pay and tips</li>
-              <li>Day and week view, with a warning when bookings overlap</li>
-              <li>Vaccine dates that turn red by themselves, a matting and senior waiver the owner signs on screen, and warnings like &ldquo;Bites&rdquo; on every pet</li>
-              <li>Two people on the same pet with a split you can change, plus daycare feeding and medicine notes</li>
-              <li>Add-on requests from the floor, one-tap matting fees, deposits and part payments, and a pickup text already written for you to send</li>
-              <li>Pup Report Cards with before and after photos, and the next visit booked in 4, 6 or 8 weeks at checkout</li>
-              <li>Hourly or commission pay with tips split for you, timesheets, and warnings when products run low</li>
-              <li>End-of-day cash drawer, expenses with receipt photos, sales tax reports, and password-protected backups</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Android Phones &amp; Tablets &middot; The Floor</span>
-            <h3>PawFlow Staff App</h3>
-            <ul class="feature-list">
-              <li>PIN clock-in, with your pets, everyone&rsquo;s pets and pets that are ready. Forgot to clock out? It asks when you left.</li>
-              <li>8-point care checklist with Done, Flag and Skip buttons and one-tap notes, and a gentler one for puppies</li>
-              <li>Before and after photos on every visit, with undo on delete</li>
-              <li>Big buttons for wet hands, a groom timer and voice notes</li>
-              <li>Warnings, blade and comb notes, and daycare feeding notes at the top of every pet</li>
-              <li>Warns about anything unfinished before a pet goes to the front desk</li>
-              <li>Keeps working out of range, and sends everything when the Wi-Fi is back</li>
-              <li>What the salon makes and pays stays hidden from the floor staff</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="flow">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">The Workflow</span>
-            <h2>From drop-off to pickup</h2>
-          </div>
-        </div>
-        <div class="grid-3 wf-flow">
-          <article class="card"><span class="card-tag">Step 1 &middot; Office Hub</span><h3>Check-in &amp; safety check</h3><p>Check vaccines, note allergies and behaviour, get the waiver signed, pick the table and who&rsquo;s on it. The pet shows up on their phones right away.</p></article>
-          <article class="card"><span class="card-tag">Step 2 &middot; Staff App</span><h3>Bath, groom &amp; document</h3><p>Staff clock in by PIN, review pinned safety alerts, work through the checklist, snap before and after photos and ask for add-ons.</p></article>
-          <article class="card"><span class="card-tag">Step 3 &middot; Office Hub</span><h3>Approve add-ons</h3><p>The front desk reviews the request, okays the price with the owner and answers in one tap.</p></article>
-          <article class="card"><span class="card-tag">Step 4 &middot; Staff App</span><h3>Ready for pickup</h3><p>The app points out anything unfinished on the checklist, missing photos or add-ons still waiting. Then staff mark the pet ready.</p></article>
-          <article class="card"><span class="card-tag">Step 5 &middot; Office Hub</span><h3>Checkout &amp; rebook</h3><p>Send the pickup text, take the payment and tip, print the receipt or Pup Report Card, and book the next visit in 4, 6 or 8 weeks.</p></article>
-          <article class="card wf-flow-cta"><span class="card-tag">Your Data, Your PC</span><h3>No cloud lock-in</h3><p>Password-protected backups go on your own USB drive or cloud drive. Sales, expense and pay files are ready whenever you or your bookkeeper need them.</p><a class="btn btn-secondary btn-compact card-btn" href="#demo">Try it live &rarr;</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="packages">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Packages &middot; One-Time, In CAD</span>
-            <h2>Pay once, own the system</h2>
-            <p>Cloud grooming software commonly lists at about US$90–$220 per month (roughly $1,080–$2,640 per year), and your client list stays behind the subscription. PawFlow is a one-time, local-first license with no per-seat fees. Compared on license cost alone, three years of comparable cloud subscriptions is roughly $3,240–$7,920+. Those are US list prices, they change often, and the optional Care Plan narrows the gap against low-end plans.</p>
-          </div>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">Everything included</span>
-            <h3>Salon Suite</h3>
-            <div class="price-val">$1,300 &ndash; $1,600</div>
-            <p>Both apps, always together: the Windows Office Hub plus the Android Staff App, on unlimited studio devices. Full custom branding, setup and onboarding, and a written handbook.</p>
-          </article>
-          <article class="card deal-card" data-deal="pawflow">
-            <span class="card-tag">On now &middot; First 2&ndash;3 salons</span>
-            <h3>Founding Salon Deal</h3>
-            <div class="price-val">$1,000 &ndash; $1,250</div>
-            <div class="price-note">then $1,300 &ndash; $1,600</div>
-            <p>The Salon Suite at a founding rate. In exchange: a written testimonial, permission to use you as a local reference, and honest feedback in week one.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Work alone?</span>
-            <h3>PawFlow SOLO</h3>
-            <div class="price-val">$499</div>
-            <p>One app for groomers with no staff, on your phone or laptop. The Salon Suite is for teams, so it always comes with both apps.</p>
-            <a class="btn btn-secondary btn-compact card-btn" href="/pawflow-solo/">See PawFlow SOLO &rarr;</a>
-          </article>
-        </div>
-        <div class="grid-3 wf-extras">
-          <article class="card">
-            <span class="card-tag">Optional Care Plan</span>
-            <h3>$65 &ndash; $95 / month</h3>
-            <p><span data-deal="pawflow">Founding salons: $50 / month. </span>Your license never expires. The plan covers bug fixes, Windows and Android compatibility updates, minor menu and price tweaks, backup checks and priority support.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Optional custom add-ons</span>
-            <ul class="feature-list">
-              <li>Overnight Boarding &amp; Kennel Run Module (+$400)</li><li>On-Site Setup &amp; Device Pairing (+$300 &ndash; $500 plus travel)</li><li>Custom Accounting / QuickBooks Export Layout (+$350)</li>
-              <li>Cloud Sync Add-On (sync away from the studio Wi-Fi): monthly plan, quoted per salon</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Next Step</span>
-            <h3>Want it for your salon?</h3>
-            <p>Tell us about your setup. We will confirm scope and send a written quote.</p>
-            <a class="btn btn-primary btn-compact card-btn" href="/?ask=pawflow#quote">Ask About PawFlow</a>
-          </article>
-        </div>
-        <div class="grid-3 wf-extras wf-scope">
-          <article class="card">
-            <span class="card-tag">Included in every package</span>
-            <ul class="feature-list"><li>100% offline-first: works with no internet</li><li>Zero monthly seat fees</li><li>Remote setup and onboarding by video call</li><li>Your name, colours and logo</li><li>PIN-gated staff privacy and owner-only controls</li><li>Your data stays on your own devices</li><li>30-day bug-fix warranty after delivery</li></ul>
-          </article>
-          <article class="card wf-scope-wide">
-            <span class="card-tag">Not part of the license (and what we do instead)</span>
-            <ul class="feature-list"><li><strong>Card or tap-to-pay processing.</strong> Keep your existing Square, Clover or Moneris terminal and log the payment in one tap. No extra transaction fees.</li><li><strong>iPhone and iPad as the office computer.</strong> The Office Hub needs Windows. Phones can be Android (installed app) or iPhone (opened in Safari and added to your Home Screen). A basic Android tablet at the station costs around $150.</li><li><strong>Sync away from the studio Wi-Fi.</strong> Devices share data locally over your own Wi-Fi. Syncing across the internet or between locations is the optional Cloud Sync Add-On, a monthly plan quoted per salon.</li><li><strong>Automated text reminders.</strong> Messages are written for you to copy, paste and send yourself. Automated texting is a separate paid integration (for example Twilio).</li><li><strong>Automatic cloud backups.</strong> Backups are part of your weekly closing routine: export to a USB drive or your own Google Drive. We set it up and train you.</li></ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Before you install</span>
-            <p>First-install prompts: until our code-signing and app-store listings are active, Windows may show a SmartScreen &ldquo;unknown publisher&rdquo; screen (choose More info, then Run anyway) and Android asks you to allow &ldquo;Install unknown apps&rdquo; once. We walk you through both on setup day.</p>
-          </article>
-        </div>
-        <p class="help-text wf-fine">Prices are in CAD, before any applicable taxes. 50% deposit to start, 50% on delivery. 30-day bug-fix warranty after delivery. You are responsible for regular backups (we show you the weekly routine). The full details are in the <a href="./PawFlow-Client-Pitch-Guide.pdf" download>pitch guide (PDF)</a>.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>HEX Digital Labs</strong> &middot; Custom Business Apps &middot; Canadian-Run</div>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/#demos">All Demos</a>
-        <a href="#packages">Packages</a>
-        <a href="/#book">Book a Call</a>
-        <a href="/?ask=pawflow#quote">Get a Quote</a>
-        <a href="/privacy/">Privacy</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="mobile-cta-bar" role="navigation" aria-label="Quick mobile actions">
-    <a class="btn btn-primary btn-compact" href="#demo">Live Demo</a>
-    <a class="btn btn-secondary btn-compact" href="/?ask=pawflow#quote">Get a Quote</a>
+    <div class="pic"><img class="shot wide" src="/img/pf-hub.webp" alt="PawFlow on a computer, showing the day at a grooming salon" width="1360" height="850" fetchpriority=high></div>
   </div>
+  <div class="four facts">
+    <div><strong><span data-deal="pawflow">$1,000 to $1,250</span><span data-deal-off="pawflow" hidden>$1,300 to $1,600</span></strong><span><span data-deal="pawflow">First 2 to 3 salons, then $1,300 to $1,600</span><span data-deal-off="pawflow" hidden>Paid once</span></span></div>
+    <div><strong>Phones and a PC</strong><span>Android or iPhone, plus a Windows PC</span></div>
+    <div><strong>Works offline</strong><span>Runs on your own salon Wi-Fi</span></div>
+    <div><strong>Any number of staff</strong><span>No per-person fees</span></div>
+  </div>
+</section>
 
-  <script src="./pawflow.js"></script>
-  <script src="/deals.js"></script>
+<section class="wrap sec" id="demo">
+  <div class="head"><h2>Try it right here</h2><p class="mut">The real apps, with made-up pets and staff. Nothing you type leaves your browser.</p></div>
+  <div class="amb stack">
+    <div class="tools">
+      <div class="seg" role="tablist" aria-label="Choose a demo view"><button type="button" class="chip wf-tab" role="tab" id="tab-hub" data-view="hub" aria-selected="true" aria-controls="wf-stage">Office Hub</button><button type="button" class="chip wf-tab" role="tab" id="tab-tech" data-view="tech" aria-selected="false" aria-controls="wf-stage">Staff App</button><button type="button" class="chip wf-tab" role="tab" id="tab-both" data-view="both" aria-selected="false" aria-controls="wf-stage">Side by side</button></div>
+      <div class="acts" style="gap: 8px"><a class="btn b2 sm" href="/demos/pawflow/office-hub.html" target="_blank" rel="noopener">Office Hub full screen</a><a class="btn b2 sm" href="/demos/pawflow/staff-app.html" target="_blank" rel="noopener">Staff App full screen</a><button type="button" class="btn b2 sm" id="wf-reset">Reset demo data</button></div>
+    </div>
+    <p class="wf-hint" id="wf-hint" role="status" aria-live="polite"></p>
+    <div class="gl wf-stage" id="wf-stage" data-view="hub" data-launched="false">
+      <div class="wf-pane wf-pane-hub"><div class="win"><iframe id="wf-frame-hub" class="wf-frame" title="PawFlow Office Hub live demo" data-src="/demos/pawflow/office-hub.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe></div></div>
+      <div class="wf-pane wf-pane-tech"><div class="wf-phone"><iframe id="wf-frame-tech" class="wf-frame" title="PawFlow Staff App live demo" data-src="/demos/pawflow/staff-app.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe></div></div>
+      <div class="wf-launch" id="wf-launch" style="--pic: url(/img/pf-hub.webp)"><div class="wf-launch-card"><h3>Launch PawFlow</h3><p class="mut">Starts both apps with demo data. Sign in as the salon owner with PIN <code>0000</code>, or as a groomer with <code>1111</code>.</p><button type="button" class="btn b1" id="wf-launch-btn">Start the demo</button><p class="mut small">On a phone, the full screen links look best.</p></div></div>
+    </div>
+  </div>
+  <div class="qs">
+        <details open><summary>A five-minute tour</summary><div class="ans"><ol class="steps"><li>Pick <strong>Side by Side</strong>. Sign in to the Office Hub as <code>0000</code>.</li><li>Check a new pet in and assign Chloe R. In the Staff App, sign in as <code>1111</code>: it is waiting under Mine.</li><li>In the Staff App, tap through the care checklist, snap a photo, then tap <strong>Add-ons</strong> and ask for one.</li><li>Back in the Office Hub, open <strong>Requests</strong>, set the price and say yes.</li><li>Mark the pet ready, then take payment in the Office Hub: add a tip, book the next visit, and look at the Pup Report Card.</li><li>At the top, change <strong>See it as</strong> to Mobile groomer or Just me, and watch the extras disappear. Or tap <strong>Try the setup</strong> to go through it the way a new salon does.</li><li>Tap the gear and enter your own salon name, tax and colour. The Staff App picks up the name, colour and PINs too.</li></ol></div></details>
+        <details><summary>Who to sign in as</summary><div class="ans"><table class="tbl pins"><thead><tr><th scope="col">PIN</th><th scope="col">Person</th><th scope="col">What you’ll see</th></tr></thead><tbody><tr><td><code>0000</code></td><td>Maya L.<br/><small>Salon Owner</small></td><td>Everything: money, tax reports, product costs, commission and tips, settings and backups.</td></tr><tr><td><code>1111</code></td><td>Chloe R.<br/><small>Lead Groomer</small></td><td>The Office Hub with the money hidden and only her own pay and tips. In the Staff App: the care checklist, photos and add-on requests.</td></tr><tr><td><code>2222</code></td><td>Sam T.<br/><small>Bather</small></td><td>Shares pets with the Lead Groomer. Good for trying Switch person on a shared tablet.</td></tr><tr><td><code>3333</code></td><td>Riley M.<br/><small>Front Desk</small></td><td>Check-ins, pets and owners, daycare notes and pickups, without the owner’s money pages.</td></tr><tr><td><code>4444</code></td><td>Taylor K.<br/><small>Daycare Attendant</small></td><td>Daycare floor login, with the same privacy limits as any non-owner.</td></tr></tbody></table></div></details>
+      </div>
+</section>
+
+<section class="wrap sec" id="inside">
+  <div class="head"><h2>What’s inside</h2><p class="mut">Two purpose-built apps share the same live floor board, employee PINs and safety alerts, so groomers and the front desk never fight over one cluttered screen.</p></div>
+  <div class="even">
+    <div class="stack"><h3>PawFlow Office Hub</h3><ul class="ticks"><li>A setup that fits you: pick salon, daycare, mobile or just you, and turn any of the 26 tools on or off. Hidden tools stay in the app for later.</li><li>Everyone has their own PIN: owners see the money, staff see only their own pay and tips</li><li>Day and week view, with a warning when bookings overlap</li><li>Vaccine dates that turn red by themselves, a matting and senior waiver the owner signs on screen, and warnings like “Bites” on every pet</li><li>Two people on the same pet with a split you can change, plus daycare feeding and medicine notes</li></ul><details class="more"><summary>4 more</summary><ul class="ticks"><li>Add-on requests from the floor, one-tap matting fees, deposits and part payments, and a pickup text already written for you to send</li><li>Pup Report Cards with before and after photos, and the next visit booked in 4, 6 or 8 weeks at checkout</li><li>Hourly or commission pay with tips split for you, timesheets, and warnings when products run low</li><li>End-of-day cash drawer, expenses with receipt photos, sales tax reports, and password-protected backups</li></ul></details></div>
+    <div class="stack"><h3>PawFlow Staff App</h3><ul class="ticks"><li>PIN clock-in, with your pets, everyone’s pets and pets that are ready. Forgot to clock out? It asks when you left.</li><li>8-point care checklist with Done, Flag and Skip buttons and one-tap notes, and a gentler one for puppies</li><li>Before and after photos on every visit, with undo on delete</li><li>Big buttons for wet hands, a groom timer and voice notes</li><li>Warnings, blade and comb notes, and daycare feeding notes at the top of every pet</li></ul><details class="more"><summary>3 more</summary><ul class="ticks"><li>Warns about anything unfinished before a pet goes to the front desk</li><li>Keeps working out of range, and sends everything when the Wi-Fi is back</li><li>What the salon makes and pays stays hidden from the floor staff</li></ul></details></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="packages">
+  <div class="head"><h2>Pay once. It’s yours.</h2><p class="mut">Grooming software commonly lists at about US$90 to $220 a month. <a href="/compare/">Compare the cost</a>.</p></div>
+  <div class="amb">
+    <div class="gl pad half">
+      <div class="stack">
+        <h3>PawFlow Salon Suite</h3>
+        <div><div class="price"><span data-deal="pawflow">$1,000 to $1,250</span><span data-deal-off="pawflow" hidden>$1,300 to $1,600</span></div><p class="mut"><span data-deal="pawflow">For the first 2 to 3 salons, then $1,300 to $1,600</span><span data-deal-off="pawflow" hidden>Paid once</span></p></div>
+        <p class="mut">Both apps, on as many salon devices as you like. We set it up with your name, colours and logo, show you how it works, and give you a written handbook.<span data-deal="pawflow"> The founding price is in exchange for a written testimonial, being a local reference, and honest feedback in week one.</span></p>
+        <div class="acts"><a class="btn b1 full" href="/?ask=pawflow#quote">Ask about it</a></div>
+        <p class="small"><a href="/pawflow/PawFlow-Client-Pitch-Guide.pdf" download>Pitch guide (PDF)</a></p>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>Care Plan</dt><dd><strong>$65 to $95 a month, if you want it</strong><span><span data-deal="pawflow">$50 a month for founding salons. </span>Bug fixes, updates, small tweaks, backup checks and priority support. Your license never expires either way.</span></dd></div>
+        <div class="row"><dt>Work alone?</dt><dd><strong><a href="/pawflow-solo/">PawFlow SOLO</a></strong><span>The same idea for one person, for <span data-deal="solo">$349 right now, then $499</span><span data-deal-off="solo" hidden>$499</span>.</span></dd></div>
+        <div class="row"><dt>Extras</dt><dd><strong>Only if you need them</strong><span>Overnight boarding and kennel runs, +$400</span><span>Setup at your salon, +$300 to $500 plus travel</span><span>A custom export for your accounting software, +$350</span><span>Sync away from the salon Wi-Fi, a monthly plan quoted per salon</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="details">
+  <div class="half">
+    <div class="head"><h2>The details</h2><p class="mut">Something missing? <a href="/?ask=pawflow#quote">Ask us</a>.</p></div>
+    <div class="qs">
+        <details><summary>How a visit moves through it</summary><div class="ans"><ol class="steps"><li><strong>Check-in &amp; safety check.</strong> Check vaccines, note allergies and behaviour, get the waiver signed, pick the table and who’s on it. The pet shows up on their phones right away.</li><li><strong>Bath, groom &amp; document.</strong> Staff clock in by PIN, review pinned safety alerts, work through the checklist, snap before and after photos and ask for add-ons.</li><li><strong>Approve add-ons.</strong> The front desk reviews the request, okays the price with the owner and answers in one tap.</li><li><strong>Ready for pickup.</strong> The app points out anything unfinished on the checklist, missing photos or add-ons still waiting. Then staff mark the pet ready.</li><li><strong>Checkout &amp; rebook.</strong> Send the pickup text, take the payment and tip, print the receipt or Pup Report Card, and book the next visit in 4, 6 or 8 weeks.</li></ol></div></details>
+        <details><summary>What’s included</summary><div class="ans"><ul class="ticks"><li>100% offline-first: works with no internet</li><li>Zero monthly seat fees</li><li>Remote setup and onboarding by video call</li><li>Your name, colours and logo</li><li>PIN-gated staff privacy and owner-only controls</li><li>Your data stays on your own devices</li><li>30-day bug-fix warranty after delivery</li></ul></div></details>
+        <details><summary>What’s not included, and what to do instead</summary><div class="ans"><ul class="ticks plain"><li><strong>Card or tap-to-pay processing.</strong> Keep your existing Square, Clover or Moneris terminal and log the payment in one tap. No extra transaction fees.</li><li><strong>iPhone and iPad as the office computer.</strong> The Office Hub needs Windows. Phones can be Android (installed app) or iPhone (opened in Safari and added to your Home Screen). A basic Android tablet at the station costs around $150.</li><li><strong>Sync away from the studio Wi-Fi.</strong> Devices share data locally over your own Wi-Fi. Syncing across the internet or between locations is the optional Cloud Sync Add-On, a monthly plan quoted per salon.</li><li><strong>Automated text reminders.</strong> Messages are written for you to copy, paste and send yourself. Automated texting is a separate paid integration (for example Twilio).</li><li><strong>Automatic cloud backups.</strong> Backups are part of your weekly closing routine: export to a USB drive or your own Google Drive. We set it up and train you.</li></ul></div></details>
+        <details><summary>What happens when I install it?</summary><div class="ans"><p>Until our code-signing and app-store listings are active, Windows may show a SmartScreen “unknown publisher” screen (choose More info, then Run anyway) and Android asks you to allow “Install unknown apps” once. We walk you through both on setup day.</p></div></details>
+        <details><summary>How do I pay?</summary><div class="ans"><p>You get a fixed price in writing. Half to start, and half on delivery, once you’ve tested it. Bugs are fixed free for 30 days after that.</p></div></details>
+        <details><summary>Who does the backups?</summary><div class="ans"><p>You do, about once a week. We show you how, and it goes on a USB drive or your own cloud drive.</p></div></details>
+      </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <div>
+    <span class="mut"><span>HEX Digital Labs.</span> Canadian-run. Prices in CAD, before tax.</span>
+    <nav aria-label="More">
+      <a class="navl" href="/compare/">Compare the cost</a>
+      <a class="navl" href="mailto:hello@hexdigitallabs.com">Email us</a>
+      <a class="navl" href="/privacy/">Privacy</a>
+      <button type="button" class="navl" id="theme-btn">Light mode</button>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="/pawflow/pawflow.js"></script>
+<script src="/deals.js"></script>
+<script src="/site.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-// SalonHub demo page: launch gate, demo reset, mobile nav (single app, no view tabs).
+// SalonHub demo page: launch gate and demo reset (single app, no view tabs).
 (function () {
   "use strict";
 
@@ -11,7 +11,7 @@
   var resetBtn = document.getElementById("wf-reset");
   var frames = [document.getElementById("wf-frame-hub")];
 
-  var HINT = "<strong>SalonHub.</strong> On first launch tap <em>Quick Demo Launch</em>. Owner PIN <strong>1234</strong> unlocks everything; stylist PINs are <strong>1111</strong>, <strong>2222</strong> and <strong>3333</strong>.";
+  var HINT = "<strong>SalonHub.</strong> Owner PIN <strong>1234</strong> unlocks everything; stylist PINs are <strong>1111</strong>, <strong>2222</strong> and <strong>3333</strong>.";
   if (hint) hint.innerHTML = HINT;
 
   function loadFrames() {
@@ -65,22 +65,6 @@
       clearTimeout(resetTimer);
       resetArmed = false;
       doReset();
-    });
-  }
-
-  // Mobile nav
-  var toggle = document.getElementById("nav-toggle");
-  var nav = document.getElementById("primary-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target && e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
     });
   }
 

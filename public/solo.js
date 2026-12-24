@@ -1,4 +1,4 @@
-// SOLO demo pages: phone or laptop view, launch gate, demo reset, mobile nav. One app, one frame.
+// SOLO demo pages: phone or laptop view, launch gate and demo reset. One app, one frame.
 (function () {
   "use strict";
   var stage = document.getElementById("wf-stage"), frame = document.getElementById("wf-frame");
@@ -36,9 +36,4 @@
       resetBtn.textContent = "Demo data reset"; timer = setTimeout(disarm, 2200);
     }, 150);
   });
-
-  // Mobile nav
-  var toggle = document.getElementById("nav-toggle"), nav = document.getElementById("primary-nav");
-  toggle.addEventListener("click", function () { toggle.setAttribute("aria-expanded", nav.classList.toggle("open") ? "true" : "false"); });
-  nav.addEventListener("click", function (e) { if (e.target && e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); } });
 })();
