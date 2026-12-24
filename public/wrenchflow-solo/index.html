@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WrenchFlow SOLO | Jobs, Invoices and Books for Mobile Mechanics | HEX Digital Labs</title>
+  <title>WrenchFlow SOLO | The App for Mechanics Who Work Alone | HEX Digital Labs</title>
   <meta name="description" content="One app for mechanics who work alone: jobs, photos, invoices, deposits and tax totals on your Android phone or Windows laptop. Works offline. $499 CAD once, no monthly fee.">
+  <link rel="canonical" href="https://hexdigitallabs.com/wrenchflow-solo/">
   <meta property="og:title" content="WrenchFlow SOLO | For Mechanics Who Work Alone">
   <meta property="og:description" content="Try it live in your browser. Jobs, vehicle history, invoices, deposits and tax totals for mobile mechanics and one-bay shops. Pay once, works offline.">
   <meta property="og:type" content="website">
-  <link rel="canonical" href="https://hexdigitallabs.com/wrenchflow-solo/">
   <meta property="og:url" content="https://hexdigitallabs.com/wrenchflow-solo/">
   <meta property="og:site_name" content="HEX Digital Labs">
   <meta property="og:image" content="https://hexdigitallabs.com/og-image.png">
@@ -20,273 +20,125 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#0c0f14">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/wrenchflow/wrenchflow.css">
-  <link rel="stylesheet" href="/solo.css">
+  <meta name="theme-color" content="#0a1322">
+  <script>try{if(localStorage.getItem("hex_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <div class="deal-bar" data-deal="solo" role="region" aria-label="Current deal"><div class="container"><strong>Founding deal:</strong> $349 for the first 5 SOLO buyers, then $499. <a href="#packages">See the deal</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#22d3ee" stroke-width="2.5"/>
-          <polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#22d3ee"/>
-        </svg>
-        HEX Digital Labs
-      </a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-        <a href="/">&larr; Home</a>
-        <a href="#demo">Live Demo</a>
-        <a href="#inside">What&rsquo;s Inside</a>
-        <a href="#compare">SOLO or Full?</a>
-        <a href="#packages">Price</a>
-        <a href="/?ask=wrenchflow-solo#quote" class="btn btn-primary btn-compact">Ask About SOLO</a>
-      </nav>
+<div class="page" id="top">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="gl bar">
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" fill="none" stroke="var(--btn)" stroke-width="2.8" stroke-linejoin="round"/><polygon points="16,9.8 21.4,12.9 21.4,19.1 16,22.2 10.6,19.1 10.6,12.9" fill="var(--btn)"/></svg>HEX Digital Labs</a>
+  <button type="button" class="btn b2 sm menub" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav class="navs" id="primary-nav" aria-label="Main">
+    <a class="navl" href="/#custom">Custom apps</a>
+    <a class="navl" href="/#ready">Ready-made apps</a>
+    <a class="navl" href="/#questions">Questions</a>
+    <a class="btn b2 sm" href="/?ask=wrenchflow-solo#quote">Get a quote</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="wrap" id="intro" style="padding-block: clamp(36px, 5vw, 68px) clamp(40px, 5vw, 64px)">
+  <div class="hero">
+    <div class="stack" style="gap: 22px">
+      <h1>WrenchFlow SOLO, for mechanics who work alone</h1>
+      <p class="mut" style="font-size: 20px; max-width: 28em">Book the job, get directions, take the photos, make the invoice and get paid, all on the phone in your pocket.</p>
+      <div class="acts"><a class="btn b1 full" href="#demo">Try it live</a><a class="btn b2 full" href="/?ask=wrenchflow-solo#quote">Ask about it</a></div>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <span class="kicker">Mobile Mechanics &middot; One-Bay Shops</span>
-        <h1>WrenchFlow SOLO: for mechanics who work alone</h1>
-        <p class="hero-sub">Book the job, get directions, take the photos, make the invoice and get paid, all on the phone in your pocket. It works with no signal, your records stay on your device, and you pay for it once.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Try the Live Demo</a>
-          <a class="btn btn-secondary" href="/?ask=wrenchflow-solo#quote">Ask About SOLO</a>
-        </div>
-        <div class="hero-metrics">
-          <div><div class="metric-val">$499 Once</div><div class="metric-lbl"><span data-deal="solo">$349 for the first 5 buyers. </span>No monthly fee</div></div>
-          <div><div class="metric-val">Works Offline</div><div class="metric-lbl">Driveways, back roads and basements</div></div>
-          <div><div class="metric-val">Phone or Laptop</div><div class="metric-lbl">Android phone or tablet, or a Windows PC</div></div>
-          <div><div class="metric-val">Room to Grow</div><div class="metric-lbl">Full WrenchFlow opens your SOLO backup if you hire</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="demo">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Live Demo &middot; No Install, No Sign-Up</span>
-            <h2>Try it like it&rsquo;s yours</h2>
-            <p>This is the real app with made-up customers. Finish a job, take a payment, book the next one. Nothing you type leaves your browser.</p>
-          </div>
-        </div>
-
-        <div class="wf-toolbar">
-          <div class="wf-tabs solo-tabs" role="group" aria-label="Screen size">
-            <button type="button" class="wf-tab" data-view="phone" aria-pressed="true">On a phone</button>
-            <button type="button" class="wf-tab" data-view="laptop" aria-pressed="false">On a laptop</button>
-          </div>
-          <div class="wf-tools">
-            <a class="btn btn-secondary btn-compact" id="solo-full" href="/demos/wrenchflow/solo.html" target="_blank" rel="noopener">Open full screen &#8599;</a>
-            <button type="button" class="btn btn-secondary btn-compact" id="wf-reset">Reset demo data</button>
-          </div>
-        </div>
-        <p class="wf-hint solo-hint">It&rsquo;s one app. Switch between phone and laptop at any time and you&rsquo;ll be on the same job.</p>
-
-        <div class="wf-stage solo-stage" id="wf-stage" data-view="phone" data-launched="false" data-key="wrenchflow_solo_demo_v100">
-          <div class="solo-frame">
-            <div class="wf-winbar" aria-hidden="true"><i></i><i></i><i></i><span>WrenchFlow SOLO &middot; Windows</span></div>
-            <iframe id="wf-frame" class="wf-frame" title="WrenchFlow SOLO live demo" data-src="/demos/wrenchflow/solo.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
-          </div>
-          <div class="wf-launch" id="wf-launch">
-            <div class="wf-launch-card">
-              <span class="card-tag">Interactive Demo</span>
-              <h3>Launch WrenchFlow SOLO</h3>
-              <p>You&rsquo;re Dave, a mobile mechanic with four stops today. No sign-in needed.</p>
-              <button type="button" class="btn btn-primary" id="wf-launch-btn">Launch the live demo</button>
-              <p class="help-text">On a phone? Open full screen looks best.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card solo-tour">
-          <span class="card-tag">Try This</span>
-          <h3>A three-minute tour</h3>
-          <ol class="wf-steps">
-            <li><strong>Today</strong> shows your stops in order. Tap the <strong>F-150</strong>. The oil, torque and tire specs are on the job, with what you recommended last time.</li>
-            <li>Tap <strong>Mark ready</strong>, then <strong>Take payment</strong>, and pick <strong>E-transfer</strong>. Your e-transfer email is right there to copy.</li>
-            <li>Go back to Today and tap the speech bubble on the <strong>Corolla</strong>. The texts are already written: On my way, the total, and more.</li>
-            <li>Open the Corolla and tap <strong>Estimate</strong>. She brought her own alternator, so it says there&rsquo;s no warranty on that part.</li>
-            <li>Tap <strong>Money</strong>, then <strong>Reports and tax</strong>, to see what came in and the HST you collected.</li>
-            <li>At the top, switch <strong>I drive to them</strong> to <strong>They come to me</strong>, and the travel tools disappear. <strong>Try the setup</strong> shows what you&rsquo;d see on day one.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="inside">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">What&rsquo;s Inside</span>
-            <h2>Everything for one person. Nothing for staff.</h2>
-            <p>Setup asks how you work and turns on the tools that fit. There are 16, and you can switch any of them on or off later.</p>
-          </div>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">On the job</span>
-            <h3>From first call to done</h3>
-            <ul class="feature-list">
-              <li>Today&rsquo;s stops in order, with one tap for directions and &ldquo;On my way&rdquo; texts</li>
-              <li>Quick buttons for oil changes, tire swaps, brakes and diagnostics</li>
-              <li>Hourly or flat-rate labour, plus your call-out fee</li>
-              <li>Before and after photos on every job</li>
-              <li>Big buttons for dirty hands, and a mic on the note boxes that uses your device&rsquo;s voice typing</li>
-              <li>Week view, with a warning when bookings overlap</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Every vehicle</span>
-            <h3>Its whole history in your pocket</h3>
-            <ul class="feature-list">
-              <li>Search by name, phone, plate or VIN</li>
-              <li>Oil weight, capacity, lug torque and tire size saved to each vehicle</li>
-              <li>A green, yellow or red tire and brake gauge that prints for the customer</li>
-              <li>What you recommended last time, and who&rsquo;s due for service</li>
-              <li>Parts the customer brought print &ldquo;No warranty&rdquo; on the invoice</li>
-              <li>Cores to return, and a parts list sorted by store</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Getting paid</span>
-            <h3>And ready for tax time</h3>
-            <ul class="feature-list">
-              <li>Clean invoices with your name on them, to print or save as PDF</li>
-              <li>Deposits and part payments, so you always see what&rsquo;s left</li>
-              <li>Cash, e-transfer, card and cheque, with your e-transfer email ready to copy</li>
-              <li>End-of-day cash count, and expenses with receipt photos</li>
-              <li>Sales tax totals, and files your bookkeeper can open in Excel</li>
-              <li>Password-protected backups, plus a safety copy of each of the last 7 days</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="compare">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Which One?</span>
-            <h2>SOLO or the full WrenchFlow?</h2>
-            <p>If it&rsquo;s just you, get SOLO. If anyone else needs to sign in, look at the <a href="/wrenchflow/">full WrenchFlow</a>.</p>
-          </div>
-        </div>
-        <div class="why-table-wrap">
-          <table class="why-table">
-            <thead><tr><th scope="col">What matters</th><th scope="col">WrenchFlow Shop Suite</th><th scope="col" class="why-hex-col">WrenchFlow SOLO</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Made for</th><td data-label="WrenchFlow Shop Suite">A garage with a team</td><td data-label="WrenchFlow SOLO">One person working alone</td></tr>
-              <tr><th scope="row">Price</th><td data-label="WrenchFlow Shop Suite">$1,800 &ndash; $2,200 once</td><td data-label="WrenchFlow SOLO">$499 once</td></tr>
-              <tr><th scope="row">Runs on</th><td data-label="WrenchFlow Shop Suite">A Windows PC at the desk, plus phones on your shop Wi-Fi</td><td data-label="WrenchFlow SOLO">Your Android phone or tablet, or a Windows PC</td></tr>
-              <tr><th scope="row">Jobs, invoices, photos, vehicle history, money and tax</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">Yes</td></tr>
-              <tr><th scope="row">Staff PINs, timesheets and pay</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No. Just an optional PIN lock for you</td></tr>
-              <tr><th scope="row">Phones linked live to the office PC</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No. Everything is on your one device</td></tr>
-              <tr><th scope="row">Bays, parts stock and pay-later accounts</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No</td></tr>
-              <tr><th scope="row">8-point inspection and customer signatures</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No. You get the tire and brake gauge</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="packages">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Price &middot; One-Time, In CAD</span>
-            <h2>Pay once. It&rsquo;s yours.</h2>
-            <p>Apps like this for one mechanic commonly list at about US$20&ndash;$50 a month, which is roughly US$720&ndash;$1,800 over three years. SOLO is $499 CAD, once. Those are US list prices and they change often. Many of those apps include online booking or automatic texts, and SOLO doesn&rsquo;t.</p>
-          </div>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">One person, one device</span>
-            <h3>WrenchFlow SOLO</h3>
-            <div class="price-val">$499</div>
-            <p>On your Android phone or tablet, or your Windows PC, with your name, colours and logo. Setup help and a written handbook are included.</p>
-          </article>
-          <article class="card deal-card" data-deal="solo">
-            <span class="card-tag">On now &middot; First 5 SOLO buyers</span>
-            <h3>Founding SOLO Deal</h3>
-            <div class="price-val">$349</div>
-            <div class="price-note">then $499</div>
-            <p>The same app at a founding price. There are 5 spots in total, shared between WrenchFlow SOLO and PawFlow SOLO. In exchange, we ask for a written testimonial.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Two devices</span>
-            <h3>Phone and laptop</h3>
-            <div class="price-val">$599</div>
-            <p>SOLO on both. They don&rsquo;t sync by themselves: you move your records from one to the other with a backup file, so pick one as your main device.</p>
-          </article>
-        </div>
-        <div class="grid-3 wf-extras">
-          <article class="card">
-            <span class="card-tag">Optional Care Plan</span>
-            <h3>$99 / year</h3>
-            <p>Bug fixes, plus updates that keep SOLO working on new versions of Windows and Android. Your license never expires, with or without it.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Hiring someone?</span>
-            <h3>What you paid comes off</h3>
-            <p>Move up to the full WrenchFlow and we take what you paid for SOLO off the price. It opens your SOLO backup, so nothing gets typed in twice.</p>
-            <a class="btn btn-secondary btn-compact card-btn" href="/wrenchflow/">See the full WrenchFlow &rarr;</a>
-          </article>
-          <article class="card">
-            <span class="card-tag">Next Step</span>
-            <h3>Want it for your business?</h3>
-            <p>Tell us how you work and what phone you have. We&rsquo;ll confirm it fits and send a written quote.</p>
-            <a class="btn btn-primary btn-compact card-btn" href="/?ask=wrenchflow-solo#quote">Ask About SOLO</a>
-          </article>
-        </div>
-        <div class="grid-3 wf-extras wf-scope">
-          <article class="card">
-            <span class="card-tag">Included</span>
-            <ul class="feature-list"><li>Works with no internet</li><li>No monthly fee</li><li>Your name, colours and logo</li><li>Setup help by video call</li><li>Your records stay on your own device</li><li>30-day bug-fix warranty after delivery</li></ul>
-          </article>
-          <article class="card wf-scope-wide">
-            <span class="card-tag">Not included</span>
-            <ul class="feature-list"><li><strong>iPhone and iPad.</strong> SOLO runs on Android and Windows only.</li><li><strong>Online booking.</strong> People call or text you, and you book them in.</li><li><strong>Automatic texts.</strong> The messages are written for you, and you press send. That way there&rsquo;s no texting bill.</li><li><strong>Card processing.</strong> Keep your Square, Clover or Moneris reader and log the payment in one tap. We add no transaction fees.</li><li><strong>Automatic cloud backups.</strong> You save a backup to a USB stick or your own cloud drive. We show you how.</li></ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Before you install</span>
-            <p>Until our code-signing and app-store listings are active, Windows may show a SmartScreen &ldquo;unknown publisher&rdquo; screen (choose More info, then Run anyway), and Android asks you to allow &ldquo;Install unknown apps&rdquo; once. We walk you through both.</p>
-          </article>
-        </div>
-        <p class="help-text wf-fine">Prices are in CAD, before any applicable taxes. 50% deposit to start, 50% on delivery. You are responsible for regular backups (we show you the weekly routine).</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>HEX Digital Labs</strong> &middot; Custom Business Apps &middot; Canadian-Run</div>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/#demos">All Demos</a>
-        <a href="#packages">Price</a>
-        <a href="/#book">Book a Call</a>
-        <a href="/?ask=wrenchflow-solo#quote">Get a Quote</a>
-        <a href="/privacy/">Privacy</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="mobile-cta-bar" role="navigation" aria-label="Quick mobile actions">
-    <a class="btn btn-primary btn-compact" href="#demo">Live Demo</a>
-    <a class="btn btn-secondary btn-compact" href="/?ask=wrenchflow-solo#quote">Ask About SOLO</a>
+    <div class="pic"><img class="shot tall" src="/img/wf-solo.webp" alt="WrenchFlow SOLO on a phone, showing one mechanic’s day" width="640" height="1385" fetchpriority=high></div>
   </div>
+  <div class="four facts">
+    <div><strong><span data-deal="solo">$349</span><span data-deal-off="solo" hidden>$499</span></strong><span><span data-deal="solo">First 5 SOLO buyers, then $499</span><span data-deal-off="solo" hidden>Paid once</span></span></div>
+    <div><strong>Phone or laptop</strong><span>Android or Windows, not iPhone</span></div>
+    <div><strong>Works offline</strong><span>Driveways, back roads and basements</span></div>
+    <div><strong>Room to grow</strong><span>Full WrenchFlow opens your SOLO backup</span></div>
+  </div>
+</section>
 
-  <script src="/solo.js"></script>
-  <script src="/deals.js"></script>
+<section class="wrap sec" id="demo">
+  <div class="head"><h2>Try it right here</h2><p class="mut">The real app, with made-up customers. Nothing you type leaves your browser.</p></div>
+  <div class="amb stack">
+    <div class="tools">
+      <div class="seg solo-tabs" role="group" aria-label="Screen size"><button type="button" class="chip wf-tab" data-view="phone" aria-pressed="true">On a phone</button><button type="button" class="chip wf-tab" data-view="laptop" aria-pressed="false">On a laptop</button></div>
+      <div class="acts" style="gap: 8px"><a class="btn b2 sm" id="solo-full" href="/demos/wrenchflow/solo.html" target="_blank" rel="noopener">Open full screen</a><button type="button" class="btn b2 sm" id="wf-reset">Reset demo data</button></div>
+    </div>
+    <div class="gl wf-stage solo-stage" id="wf-stage" data-view="phone" data-launched="false" data-key="wrenchflow_solo_demo_v100">
+      <div class="solo-frame"><iframe id="wf-frame" class="wf-frame" title="WrenchFlow SOLO live demo" data-src="/demos/wrenchflow/solo.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe></div>
+      <div class="wf-launch" id="wf-launch" style="--pic: url(/img/wf-solo.webp)"><div class="wf-launch-card"><h3>Launch WrenchFlow SOLO</h3><p class="mut">You’re Dave, a mobile mechanic with four stops today. No sign-in needed.</p><button type="button" class="btn b1" id="wf-launch-btn">Start the demo</button><p class="mut small">On a phone? Open full screen looks best.</p></div></div>
+    </div>
+  </div>
+  <div class="qs">
+        <details open><summary>A three-minute tour</summary><div class="ans"><ol class="steps"><li><strong>Today</strong> shows your stops in order. Tap the <strong>F-150</strong>. The oil, torque and tire specs are on the job, with what you recommended last time.</li><li>Tap <strong>Mark ready</strong>, then <strong>Take payment</strong>, and pick <strong>E-transfer</strong>. Your e-transfer email is right there to copy.</li><li>Go back to Today and tap the speech bubble on the <strong>Corolla</strong>. The texts are already written: On my way, the total, and more.</li><li>Open the Corolla and tap <strong>Estimate</strong>. She brought her own alternator, so it says there’s no warranty on that part.</li><li>Tap <strong>Money</strong>, then <strong>Reports and tax</strong>, to see what came in and the HST you collected.</li><li>At the top, switch <strong>I drive to them</strong> to <strong>They come to me</strong>, and the travel tools disappear. <strong>Try the setup</strong> shows what you’d see on day one.</li></ol></div></details>
+      </div>
+</section>
+
+<section class="wrap sec" id="inside">
+  <div class="head"><h2>What’s inside</h2><p class="mut">Setup asks how you work and turns on the tools that fit. There are 16, and you can switch any of them on or off later.</p></div>
+  <div class="three">
+    <div class="stack"><h3>From first call to done</h3><ul class="ticks"><li>Today’s stops in order, with one tap for directions and “On my way” texts</li><li>Quick buttons for oil changes, tire swaps, brakes and diagnostics</li><li>Hourly or flat-rate labour, plus your call-out fee</li><li>Before and after photos on every job</li></ul><details class="more"><summary>2 more</summary><ul class="ticks"><li>Big buttons for dirty hands, and a mic on the note boxes that uses your device’s voice typing</li><li>Week view, with a warning when bookings overlap</li></ul></details></div>
+    <div class="stack"><h3>Its whole history in your pocket</h3><ul class="ticks"><li>Search by name, phone, plate or VIN</li><li>Oil weight, capacity, lug torque and tire size saved to each vehicle</li><li>A green, yellow or red tire and brake gauge that prints for the customer</li><li>What you recommended last time, and who’s due for service</li></ul><details class="more"><summary>2 more</summary><ul class="ticks"><li>Parts the customer brought print “No warranty” on the invoice</li><li>Cores to return, and a parts list sorted by store</li></ul></details></div>
+    <div class="stack"><h3>And ready for tax time</h3><ul class="ticks"><li>Clean invoices with your name on them, to print or save as PDF</li><li>Deposits and part payments, so you always see what’s left</li><li>Cash, e-transfer, card and cheque, with your e-transfer email ready to copy</li><li>End-of-day cash count, and expenses with receipt photos</li></ul><details class="more"><summary>2 more</summary><ul class="ticks"><li>Sales tax totals, and files your bookkeeper can open in Excel</li><li>Password-protected backups, plus a safety copy of each of the last 7 days</li></ul></details></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="compare">
+  <div class="head"><h2>SOLO or the full WrenchFlow?</h2><p class="mut">If it’s just you, get SOLO. If anyone else needs to sign in, look at the <a href="/wrenchflow/">full WrenchFlow</a>.</p></div>
+  <table class="tbl"><thead><tr><th scope="col">What matters</th><th scope="col">WrenchFlow Shop Suite</th><th scope="col">WrenchFlow SOLO</th></tr></thead><tbody><tr><th scope="row">Made for</th><td data-label="WrenchFlow Shop Suite">A garage with a team</td><td data-label="WrenchFlow SOLO">One person working alone</td></tr><tr><th scope="row">Price</th><td data-label="WrenchFlow Shop Suite">$1,800 to $2,200 once</td><td data-label="WrenchFlow SOLO">$499 once</td></tr><tr><th scope="row">Runs on</th><td data-label="WrenchFlow Shop Suite">A Windows PC at the desk, plus phones on your shop Wi-Fi</td><td data-label="WrenchFlow SOLO">Your Android phone or tablet, or a Windows PC</td></tr><tr><th scope="row">Jobs, invoices, photos, vehicle history, money and tax</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">Yes</td></tr><tr><th scope="row">Staff PINs, timesheets and pay</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No. Just an optional PIN lock for you</td></tr><tr><th scope="row">Phones linked live to the office PC</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No. Everything is on your one device</td></tr><tr><th scope="row">Bays, parts stock and pay-later accounts</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No</td></tr><tr><th scope="row">8-point inspection and customer signatures</th><td data-label="WrenchFlow Shop Suite">Yes</td><td data-label="WrenchFlow SOLO">No. You get the tire and brake gauge</td></tr></tbody></table>
+</section>
+
+<section class="wrap sec" id="packages">
+  <div class="head"><h2>Pay once. It’s yours.</h2><p class="mut">Apps like this commonly list at about US$20 to $50 a month. Many of those include online booking or automatic texts, and SOLO doesn’t. <a href="/compare/">Compare the cost</a>.</p></div>
+  <div class="amb">
+    <div class="gl pad half">
+      <div class="stack">
+        <h3>WrenchFlow SOLO</h3>
+        <div><div class="price"><span data-deal="solo">$349</span><span data-deal-off="solo" hidden>$499</span></div><p class="mut"><span data-deal="solo">For the first 5 SOLO buyers, then $499</span><span data-deal-off="solo" hidden>Paid once</span></p></div>
+        <p class="mut">One person, one device, with your name, colours and logo on it. Setup help and a written handbook are included.<span data-deal="solo"> The founding price has 5 spots in total, shared between both SOLO apps, in exchange for a written testimonial.</span></p>
+        <div class="acts"><a class="btn b1 full" href="/?ask=wrenchflow-solo#quote">Ask about it</a></div>
+        
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>Two devices</dt><dd><strong>$599</strong><span>A phone and a laptop. They don’t sync by themselves: you move your records across with a backup file.</span></dd></div>
+        <div class="row"><dt>Care Plan</dt><dd><strong>$99 a year, if you want it</strong><span>Bug fixes, and updates that keep it working on new versions of Windows and Android. Your license never expires either way.</span></dd></div>
+        <div class="row"><dt>Hiring?</dt><dd><strong>What you paid comes off</strong><span>Move up to the <a href="/wrenchflow/">full WrenchFlow</a> and it opens your SOLO backup, so nothing gets typed twice.</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="details">
+  <div class="half">
+    <div class="head"><h2>The details</h2><p class="mut">Something missing? <a href="/?ask=wrenchflow-solo#quote">Ask us</a>.</p></div>
+    <div class="qs">
+        <details><summary>What’s included</summary><div class="ans"><ul class="ticks"><li>Works with no internet</li><li>No monthly fee</li><li>Your name, colours and logo</li><li>Setup help by video call</li><li>Your records stay on your own device</li><li>30-day bug-fix warranty after delivery</li></ul></div></details>
+        <details><summary>What’s not included, and what to do instead</summary><div class="ans"><ul class="ticks plain"><li><strong>iPhone and iPad.</strong> SOLO runs on Android and Windows only.</li><li><strong>Online booking.</strong> People call or text you, and you book them in.</li><li><strong>Automatic texts.</strong> The messages are written for you, and you press send. That way there’s no texting bill.</li><li><strong>Card processing.</strong> Keep your Square, Clover or Moneris reader and log the payment in one tap. We add no transaction fees.</li><li><strong>Automatic cloud backups.</strong> You save a backup to a USB stick or your own cloud drive. We show you how.</li></ul></div></details>
+        <details><summary>What happens when I install it?</summary><div class="ans"><p>Until our code-signing and app-store listings are active, Windows may show a SmartScreen “unknown publisher” screen (choose More info, then Run anyway), and Android asks you to allow “Install unknown apps” once. We walk you through both.</p></div></details>
+        <details><summary>How do I pay?</summary><div class="ans"><p>You get a fixed price in writing. Half to start, and half on delivery, once you’ve tested it. Bugs are fixed free for 30 days after that.</p></div></details>
+        <details><summary>Who does the backups?</summary><div class="ans"><p>You do, about once a week. We show you how, and it goes on a USB drive or your own cloud drive.</p></div></details>
+      </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <div>
+    <span class="mut"><span>HEX Digital Labs.</span> Canadian-run. Prices in CAD, before tax.</span>
+    <nav aria-label="More">
+      <a class="navl" href="/compare/">Compare the cost</a>
+      <a class="navl" href="mailto:hello@hexdigitallabs.com">Email us</a>
+      <a class="navl" href="/privacy/">Privacy</a>
+      <button type="button" class="navl" id="theme-btn">Light mode</button>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="/solo.js"></script>
+<script src="/deals.js"></script>
+<script src="/site.js"></script>
 </body>
 </html>

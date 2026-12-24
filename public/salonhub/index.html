@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SalonHub Live Demo | Hair Salon Checkout &amp; Color Formula App | HEX Digital Labs</title>
-  <meta name="description" content="Try SalonHub live in your browser: a local-first front-desk app for hair salons with 1-tap checkout, color formula tracking, private stylist pay and stock alerts, for a Windows counter PC or Android tablet. One-time license, no monthly seat fees.">
-  <meta property="og:title" content="SalonHub | The Front-Desk Salon Command Center">
-  <meta property="og:description" content="Test-drive SalonHub right now: Saturday-rush checkout, client color formulas, private stylist pay, and low-stock alerts, with no per-stylist fees.">
-  <meta property="og:type" content="website">
+  <title>SalonHub | Hair Salon Checkout and Colour Formulas | HEX Digital Labs</title>
+  <meta name="description" content="Try SalonHub live in your browser: a local-first front-desk app for hair salons with 1-tap checkout, colour formula tracking, private stylist pay and stock alerts, for a Windows counter PC or Android tablet. One-time license, no monthly seat fees.">
   <link rel="canonical" href="https://hexdigitallabs.com/salonhub/">
+  <meta property="og:title" content="SalonHub | The Front-Desk Salon Command Center">
+  <meta property="og:description" content="Test-drive SalonHub right now: Saturday-rush checkout, client colour formulas, private stylist pay, and low-stock alerts, with no per-stylist fees.">
+  <meta property="og:type" content="website">
   <meta property="og:url" content="https://hexdigitallabs.com/salonhub/">
   <meta property="og:site_name" content="HEX Digital Labs">
   <meta property="og:image" content="https://hexdigitallabs.com/og-image.png">
@@ -20,260 +20,121 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#0c0f14">
-  <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="./salonhub.css">
+  <meta name="theme-color" content="#0a1322">
+  <script>try{if(localStorage.getItem("hex_theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
+  <link rel="preload" href="/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <div class="deal-bar" data-deal="salonhub" role="region" aria-label="Current deal"><div class="container"><strong>Founding deal:</strong> $950 &ndash; $1,200 for the first 2&ndash;3 salons, then $1,200 &ndash; $1,500. <a href="#packages">See the deal</a></div></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#22d3ee" stroke-width="2.5"/>
-          <polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#22d3ee"/>
-        </svg>
-        HEX Digital Labs
-      </a>
-      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-        <a href="/">&larr; Home</a>
-        <a href="#demo">Live Demo</a>
-        <a href="#inside">What&rsquo;s Inside</a>
-        <a href="#packages">Packages</a>
-        <a href="/?ask=salonhub#quote" class="btn btn-primary btn-compact">Ask About SalonHub</a>
-      </nav>
+<div class="page" id="top">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="gl bar">
+  <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 27.3,9.5 27.3,22.5 16,29 4.7,22.5 4.7,9.5" fill="none" stroke="var(--btn)" stroke-width="2.8" stroke-linejoin="round"/><polygon points="16,9.8 21.4,12.9 21.4,19.1 16,22.2 10.6,19.1 10.6,12.9" fill="var(--btn)"/></svg>HEX Digital Labs</a>
+  <button type="button" class="btn b2 sm menub" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav class="navs" id="primary-nav" aria-label="Main">
+    <a class="navl" href="/#custom">Custom apps</a>
+    <a class="navl" href="/#ready">Ready-made apps</a>
+    <a class="navl" href="/#questions">Questions</a>
+    <a class="btn b2 sm" href="/?ask=salonhub#quote">Get a quote</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="wrap" id="intro" style="padding-block: clamp(36px, 5vw, 68px) clamp(40px, 5vw, 64px)">
+  <div class="hero">
+    <div class="stack" style="gap: 22px">
+      <h1>SalonHub, for hair salons</h1>
+      <p class="mut" style="font-size: 20px; max-width: 28em">One screen at the front desk for checkout, colour formulas, stylist pay and stock. It’s made for a counter PC or a tablet.</p>
+      <div class="acts"><a class="btn b1 full" href="#demo">Try it live</a><a class="btn b2 full" href="/?ask=salonhub#quote">Ask about it</a></div>
     </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <span class="kicker">Hair Salon Suite &middot; Windows Counter PC &amp; Android Tablet</span>
-        <h1>SalonHub: the front-desk salon command center</h1>
-        <p class="hero-sub">One fast, dedicated screen at the front desk for Saturday-rush checkout, every client&rsquo;s exact color formula, private stylist pay behind personal PINs, and stock alerts. It runs on a Windows counter PC or an Android tablet, works with no internet, and has no per-stylist fees.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Try the Live Demo</a>
-          <a class="btn btn-secondary" href="./SalonHub-Client-Pitch-Guide.pdf" download>Download the Pitch Guide (PDF)</a>
-          <a class="btn btn-secondary" href="/?ask=salonhub#quote">Ask About SalonHub</a>
-        </div>
-        <div class="hero-metrics">
-          <div><div class="metric-val">1-Tap Checkout</div><div class="metric-lbl">Service and retail tiles, modifiers, tips, thermal or Letter receipts</div></div>
-          <div><div class="metric-val">Color Formula Book</div><div class="metric-lbl">Pinned formulas and allergy alerts, right inside checkout</div></div>
-          <div><div class="metric-val">Private Stylist Pay</div><div class="metric-lbl">Hidden on the roster, unlocked only with a PIN</div></div>
-          <div><div class="metric-val">One-Time License</div><div class="metric-lbl">Works offline, no per-seat monthly fees</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="demo">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Live Demo &middot; No Install, No Sign-Up</span>
-            <h2>Test-drive SalonHub right here</h2>
-            <p>The demo runs in your browser with a realistic salon: services, retail, three stylists, clients with color formulas, and a live floor board. Anything you type stays on this device and is never uploaded.</p>
-          </div>
-        </div>
-
-        <div class="wf-toolbar">
-          <div class="wf-tools">
-            <a class="btn btn-secondary btn-compact" href="/demos/salonhub/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a>
-            <button type="button" class="btn btn-secondary btn-compact" id="wf-reset">Reset demo data</button>
-          </div>
-        </div>
-
-        <p class="sh-note">SalonHub is designed for a landscape tablet or a computer screen. On a phone, use <strong>Open full screen</strong> and turn the phone sideways for the best view.</p>
-        <p class="wf-hint" id="wf-hint" role="status" aria-live="polite"></p>
-
-        <div class="wf-stage" id="wf-stage" data-view="hub" data-launched="false">
-          <div class="sh-tablet">
-            <iframe id="wf-frame-hub" class="wf-frame" title="SalonHub live demo" data-src="/demos/salonhub/index.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
-          </div>
-
-          <div class="wf-launch" id="wf-launch">
-            <div class="wf-launch-card">
-              <span class="card-tag">Interactive Demo</span>
-              <h3>Launch SalonHub</h3>
-              <p>It opens straight into a sample salon. The Owner PIN is <strong>1234</strong>.</p>
-              <button type="button" class="btn btn-primary" id="wf-launch-btn">Launch the live demo</button>
-              <p class="help-text">Best on a tablet or computer.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="wf-below">
-          <div class="card" id="pins">
-            <span class="card-tag">Demo PINs</span>
-            <h3>Who to sign in as</h3>
-            <div class="wf-table-wrap" tabindex="0" role="region" aria-label="Demo sign-in PINs">
-              <table class="wf-table">
-                <thead><tr><th>PIN</th><th>Person</th><th>What you will see</th></tr></thead>
-                <tbody>
-                  <tr><td><code>1234</code></td><td>Owner</td><td>Full payroll, service price editing, encrypted backup export and restore, setup re-run and demo reset.</td></tr>
-                  <tr><td><code>1111</code></td><td>Maya Lin<br><small>Stylist &middot; commission</small></td><td>Only her own pay, with the live 30-second auto-lock countdown.</td></tr>
-                  <tr><td><code>2222</code></td><td>Jordan Vance<br><small>Stylist &middot; hourly</small></td><td>Only his own pay.</td></tr>
-                  <tr><td><code>3333</code></td><td>Elena Rossi<br><small>Chair rental</small></td><td>Only her own pay and chair-rent view.</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="card-tag">Try This</span>
-            <h3>A three-minute tour</h3>
-            <ol class="wf-steps">
-              <li>Open <strong>Floor</strong> and tap <strong>Open in Checkout</strong> on Chloe Tremblay. Her stylist and service load automatically.</li>
-              <li>Tap <strong>Formula</strong> to see her pinned color mix and scalp allergy alert. Add a modifier and tap <strong>Log Payment &amp; Print Receipt</strong> to preview the 80mm receipt.</li>
-              <li>Open <strong>Staff</strong>. Pay is hidden on the roster. Tap <strong>Unlock My Pay</strong> with <code>1111</code>, then with <code>1234</code>.</li>
-              <li>Tap the red <strong>Low Stock</strong> pill in the top bar for the printable Restock Order List.</li>
-            </ol>
-            <p class="help-text">Card payments are logged, not processed: you run the card on your own terminal, then log it in one tap.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="inside">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">What&rsquo;s Inside</span>
-            <h2>Built for the counter, not for the cloud</h2>
-            <p>SalonHub is made for a counter-mounted landscape tablet or a Windows front-desk computer, so checkout and daily operations stay one tap away.</p>
-          </div>
-        </div>
-        <div class="grid-3 wf-grid-2">
-          <article class="card">
-            <span class="card-tag">Checkout &amp; Floor</span>
-            <h3>Fast at the counter</h3>
-            <ul class="feature-list">
-              <li>Color-coded service and retail tiles by category, with quick upcharge modifiers and per-item stylist tagging</li>
-              <li>Preset tip buttons (No Tip, 15%, 18%, 20%, Custom)</li>
-              <li>Print 80mm thermal or Letter/PDF receipts</li>
-              <li>Pay methods (Card, Cash, Split) are logged: use your own card terminal, then log it</li>
-              <li>3-column floor board: Waiting, Live Chairs, Ready to Pay</li>
-              <li>Quick walk-in entry and a 1-tap handoff into Checkout</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Clients &amp; Staff</span>
-            <h3>Remembers everything</h3>
-            <ul class="feature-list">
-              <li>Date-stamped color formulas pinned on each client profile, plus allergy and chair-preference alerts</li>
-              <li>Formula peek button right inside Checkout</li>
-              <li>PIN clock-in and clock-out from the top bar</li>
-              <li>Hourly, commission and chair-rent pay models</li>
-              <li>Pay hidden on the roster; stylists see only their own, owners see all</li>
-              <li>Unlocked pay views auto-lock after 30 seconds</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Stock &amp; Owner Controls</span>
-            <h3>Protected by PIN</h3>
-            <ul class="feature-list">
-              <li>Backbar supplies tracked separately from the Retail Shelf</li>
-              <li>Retail sales deduct inventory automatically</li>
-              <li>Red Low Stock pill and a printable Restock Order List</li>
-              <li>4-step setup wizard: your salon name, tax, theme, services, retail and staff</li>
-              <li>Price edits, payroll, setup re-run, backup export and restore all need the Owner PIN</li>
-              <li>Passphrase-encrypted backups to your own USB drive or Google Drive</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="packages">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="kicker">Packages &middot; One-Time, In CAD</span>
-            <h2>Pay once, own the system</h2>
-            <p>Cloud salon software commonly lists at about US$60–$200 per month, plus per-stylist fees and booking commissions on many plans. SalonHub is a one-time, local-first license with no per-seat fees. Compared on license cost alone, three years of comparable cloud subscriptions is roughly $2,160–$7,200+. Those are US list prices, they change often, and the optional Care Plan narrows the gap against low-end plans.</p>
-          </div>
-        </div>
-        <div class="grid-3">
-          <article class="card">
-            <span class="card-tag">Everything included</span>
-            <h3>Salon Suite</h3>
-            <div class="price-val">$1,200 &ndash; $1,500</div>
-            <p>SalonHub for both Windows and Android: the Windows Counter Hub and the Android Tablet App, included together for your salon's devices. Full custom branding, setup and onboarding, and a written handbook.</p>
-          </article>
-          <article class="card deal-card" data-deal="salonhub">
-            <span class="card-tag">On now &middot; First 2&ndash;3 salons</span>
-            <h3>Founding Salon Deal</h3>
-            <div class="price-val">$950 &ndash; $1,200</div>
-            <div class="price-note">then $1,200 &ndash; $1,500</div>
-            <p>The Salon Suite at a founding rate. In exchange: a written testimonial, permission to use you as a local reference, and honest feedback in week one.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Windows and Android, both included</span>
-            <h3>One app, every device</h3>
-            <p>SalonHub is a single app built for both platforms. Run it on your front-desk PC, a counter tablet, or both. Both builds are included in the one price, so there is no separate pricing per platform.</p>
-          </article>
-        </div>
-        <div class="grid-3 wf-extras">
-          <article class="card">
-            <span class="card-tag">Optional Care Plan</span>
-            <h3>$65 &ndash; $95 / month</h3>
-            <p><span data-deal="salonhub">Founding salons: $50 / month. </span>Your license never expires. The plan covers bug fixes, Windows and Android compatibility updates, minor menu and price tweaks, encrypted-backup checks and priority support.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">Optional custom add-ons</span>
-            <ul class="feature-list">
-              <li>On-Site Setup &amp; Device Pairing (+$300 &ndash; $500 plus travel)</li>
-              <li>Remote internet sync: quoted separately</li>
-            </ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Next Step</span>
-            <h3>Want it for your salon?</h3>
-            <p>Tell us about your setup. We will confirm scope and send a written quote.</p>
-            <a class="btn btn-primary btn-compact card-btn" href="/?ask=salonhub#quote">Ask About SalonHub</a>
-          </article>
-        </div>
-        <div class="grid-3 wf-extras wf-scope">
-          <article class="card">
-            <span class="card-tag">Included in every package</span>
-            <ul class="feature-list"><li>100% offline-first: works with no internet</li><li>Zero monthly seat fees</li><li>Remote setup and onboarding by video call</li><li>Your name, colours and logo</li><li>PIN-gated staff privacy and owner-only controls</li><li>Your data stays on your own devices</li><li>30-day bug-fix warranty after delivery</li></ul>
-          </article>
-          <article class="card wf-scope-wide">
-            <span class="card-tag">Not part of the license (and what we do instead)</span>
-            <ul class="feature-list"><li><strong>Card or tap-to-pay processing.</strong> Keep your existing Square, Clover or Moneris terminal and log the payment in one tap. No extra transaction fees.</li><li><strong>iPhone and iPad.</strong> We support Windows and Android. A Windows PC plus affordable Android tablets or phones works well; a basic Android tablet at the station costs around $150.</li><li><strong>Live sync between devices.</strong> Each device keeps its own records; move data between devices with the encrypted backup. Live local or internet sync is quoted separately.</li><li><strong>Automated text reminders.</strong> Messages are written for you to copy, paste and send yourself. Automated texting is a separate paid integration (for example Twilio).</li><li><strong>Automatic cloud backups.</strong> Backups are part of your weekly closing routine: export to a USB drive or your own Google Drive. We set it up and train you.</li></ul>
-          </article>
-          <article class="card">
-            <span class="card-tag">Before you install</span>
-            <p>First-install prompts: until our code-signing and app-store listings are active, Windows may show a SmartScreen &ldquo;unknown publisher&rdquo; screen (choose More info, then Run anyway) and Android asks you to allow &ldquo;Install unknown apps&rdquo; once. We walk you through both on setup day.</p>
-          </article>
-        </div>
-        <p class="help-text wf-fine">Prices are in CAD, before any applicable taxes. 50% deposit to start, 50% on delivery. 30-day bug-fix warranty after delivery. You are responsible for regular backups (we show you the weekly routine). The full details are in the <a href="./SalonHub-Client-Pitch-Guide.pdf" download>pitch guide (PDF)</a>.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div><strong>HEX Digital Labs</strong> &middot; Custom Business Apps &middot; Canadian-Run</div>
-      <div class="nav-links">
-        <a href="/">Home</a>
-        <a href="/#demos">All Demos</a>
-        <a href="#packages">Packages</a>
-        <a href="/#book">Book a Call</a>
-        <a href="/?ask=salonhub#quote">Get a Quote</a>
-        <a href="/privacy/">Privacy</a>
-      </div>
-    </div>
-  </footer>
-
-  <div class="mobile-cta-bar" role="navigation" aria-label="Quick mobile actions">
-    <a class="btn btn-primary btn-compact" href="#demo">Live Demo</a>
-    <a class="btn btn-secondary btn-compact" href="/?ask=salonhub#quote">Get a Quote</a>
+    <div class="pic"><img class="shot wide" src="/img/salon.webp" alt="SalonHub checkout on a computer" width="1360" height="850" fetchpriority=high></div>
   </div>
+  <div class="four facts">
+    <div><strong><span data-deal="salonhub">$950 to $1,200</span><span data-deal-off="salonhub" hidden>$1,200 to $1,500</span></strong><span><span data-deal="salonhub">First 2 to 3 salons, then $1,200 to $1,500</span><span data-deal-off="salonhub" hidden>Paid once</span></span></div>
+    <div><strong>PC, tablet or both</strong><span>Windows and Android are both included</span></div>
+    <div><strong>Works offline</strong><span>No internet needed at the counter</span></div>
+    <div><strong>Any number of stylists</strong><span>No per-stylist fees</span></div>
+  </div>
+</section>
 
-  <script src="./salonhub.js"></script>
-  <script src="/deals.js"></script>
+<section class="wrap sec" id="demo">
+  <div class="head"><h2>Try it right here</h2><p class="mut">The real app, with a made-up salon. Nothing you type leaves your browser. It’s best on a tablet or computer.</p></div>
+  <div class="amb stack">
+    <div class="tools">
+      <span></span>
+      <div class="acts" style="gap: 8px"><a class="btn b2 sm" href="/demos/salonhub/index.html" target="_blank" rel="noopener">Open full screen</a><button type="button" class="btn b2 sm" id="wf-reset">Reset demo data</button></div>
+    </div>
+    <p class="wf-hint" id="wf-hint" role="status"></p>
+    <div class="gl wf-stage" id="wf-stage" data-view="hub" data-launched="false">
+      <div class="win"><iframe id="wf-frame-hub" class="wf-frame" title="SalonHub live demo" data-src="/demos/salonhub/index.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe></div>
+      <div class="wf-launch" id="wf-launch" style="--pic: url(/img/salon.webp)"><div class="wf-launch-card"><h3>Launch SalonHub</h3><p class="mut">It opens straight into a sample salon. The Owner PIN is <code>1234</code>.</p><button type="button" class="btn b1" id="wf-launch-btn">Start the demo</button><p class="mut small">On a phone, open it full screen and turn the phone sideways.</p></div></div>
+    </div>
+  </div>
+  <div class="qs">
+        <details open><summary>A three-minute tour</summary><div class="ans"><ol class="steps"><li>Open <strong>Floor</strong> and tap <strong>Open in Checkout</strong> on Chloe Tremblay. Her stylist and service load automatically.</li><li>Tap <strong>Formula</strong> to see her pinned colour mix and scalp allergy alert. Add a modifier and tap <strong>Log Payment &amp; Print Receipt</strong> to preview the 80mm receipt.</li><li>Open <strong>Staff</strong>. Pay is hidden on the roster. Tap <strong>Unlock My Pay</strong> with <code>1111</code>, then with <code>1234</code>.</li><li>Tap the red <strong>Low Stock</strong> pill in the top bar for the printable Restock Order List.</li></ol></div></details>
+        <details><summary>Who to sign in as</summary><div class="ans"><table class="tbl pins"><thead><tr><th scope="col">PIN</th><th scope="col">Person</th><th scope="col">What you’ll see</th></tr></thead><tbody><tr><td><code>1234</code></td><td>Owner</td><td>Full payroll, service price editing, encrypted backup export and restore, setup re-run and demo reset.</td></tr><tr><td><code>1111</code></td><td>Maya Lin<br/><small>Stylist · commission</small></td><td>Only her own pay, with the live 30-second auto-lock countdown.</td></tr><tr><td><code>2222</code></td><td>Jordan Vance<br/><small>Stylist · hourly</small></td><td>Only his own pay.</td></tr><tr><td><code>3333</code></td><td>Elena Rossi<br/><small>Chair rental</small></td><td>Only her own pay and chair-rent view.</td></tr></tbody></table></div></details>
+      </div>
+</section>
+
+<section class="wrap sec" id="inside">
+  <div class="head"><h2>What’s inside</h2><p class="mut">SalonHub is made for a counter-mounted landscape tablet or a Windows front-desk computer, so checkout and daily operations stay one tap away.</p></div>
+  <div class="three">
+    <div class="stack"><h3>Fast at the counter</h3><ul class="ticks"><li>Colour-coded service and retail tiles by category, with quick upcharge modifiers and per-item stylist tagging</li><li>Preset tip buttons (No Tip, 15%, 18%, 20%, Custom)</li><li>Print 80mm thermal or Letter/PDF receipts</li><li>Pay methods (Card, Cash, Split) are logged: use your own card terminal, then log it</li></ul><details class="more"><summary>2 more</summary><ul class="ticks"><li>3-column floor board: Waiting, Live Chairs, Ready to Pay</li><li>Quick walk-in entry and a 1-tap handoff into Checkout</li></ul></details></div>
+    <div class="stack"><h3>Remembers everything</h3><ul class="ticks"><li>Date-stamped colour formulas pinned on each client profile, plus allergy and chair-preference alerts</li><li>Formula peek button right inside Checkout</li><li>PIN clock-in and clock-out from the top bar</li><li>Hourly, commission and chair-rent pay models</li></ul><details class="more"><summary>2 more</summary><ul class="ticks"><li>Pay hidden on the roster; stylists see only their own, owners see all</li><li>Unlocked pay views auto-lock after 30 seconds</li></ul></details></div>
+    <div class="stack"><h3>Protected by PIN</h3><ul class="ticks"><li>Backbar supplies tracked separately from the Retail Shelf</li><li>Retail sales deduct inventory automatically</li><li>Red Low Stock pill and a printable Restock Order List</li><li>4-step setup wizard: your salon name, tax, theme, services, retail and staff</li></ul><details class="more"><summary>2 more</summary><ul class="ticks"><li>Price edits, payroll, setup re-run, backup export and restore all need the Owner PIN</li><li>Passphrase-encrypted backups to your own USB drive or Google Drive</li></ul></details></div>
+  </div>
+</section>
+
+<section class="wrap sec" id="packages">
+  <div class="head"><h2>Pay once. It’s yours.</h2><p class="mut">Salon software commonly lists at about US$60 to $200 a month, often plus a fee per stylist. <a href="/compare/">Compare the cost</a>.</p></div>
+  <div class="amb">
+    <div class="gl pad half">
+      <div class="stack">
+        <h3>SalonHub Salon Suite</h3>
+        <div><div class="price"><span data-deal="salonhub">$950 to $1,200</span><span data-deal-off="salonhub" hidden>$1,200 to $1,500</span></div><p class="mut"><span data-deal="salonhub">For the first 2 to 3 salons, then $1,200 to $1,500</span><span data-deal-off="salonhub" hidden>Paid once</span></p></div>
+        <p class="mut">The app for Windows and Android, both included. We set it up with your name, colours and logo, show you how it works, and give you a written handbook.<span data-deal="salonhub"> The founding price is in exchange for a written testimonial, being a local reference, and honest feedback in week one.</span></p>
+        <div class="acts"><a class="btn b1 full" href="/?ask=salonhub#quote">Ask about it</a></div>
+        <p class="small"><a href="/salonhub/SalonHub-Client-Pitch-Guide.pdf" download>Pitch guide (PDF)</a></p>
+      </div>
+      <dl class="rows">
+        <div class="row"><dt>Care Plan</dt><dd><strong>$65 to $95 a month, if you want it</strong><span><span data-deal="salonhub">$50 a month for founding salons. </span>Bug fixes, updates, small tweaks, backup checks and priority support. Your license never expires either way.</span></dd></div>
+        <div class="row"><dt>Extras</dt><dd><strong>Only if you need them</strong><span>Setup at your salon, +$300 to $500 plus travel</span><span>Sync between devices, quoted separately</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec" id="details">
+  <div class="half">
+    <div class="head"><h2>The details</h2><p class="mut">Something missing? <a href="/?ask=salonhub#quote">Ask us</a>.</p></div>
+    <div class="qs">
+        <details><summary>What’s included</summary><div class="ans"><ul class="ticks"><li>100% offline-first: works with no internet</li><li>Zero monthly seat fees</li><li>Remote setup and onboarding by video call</li><li>Your name, colours and logo</li><li>PIN-gated staff privacy and owner-only controls</li><li>Your data stays on your own devices</li><li>30-day bug-fix warranty after delivery</li></ul></div></details>
+        <details><summary>What’s not included, and what to do instead</summary><div class="ans"><ul class="ticks plain"><li><strong>Card or tap-to-pay processing.</strong> Keep your existing Square, Clover or Moneris terminal and log the payment in one tap. No extra transaction fees.</li><li><strong>iPhone and iPad.</strong> We support Windows and Android. A Windows PC plus affordable Android tablets or phones works well; a basic Android tablet at the station costs around $150.</li><li><strong>Live sync between devices.</strong> Each device keeps its own records; move data between devices with the encrypted backup. Live local or internet sync is quoted separately.</li><li><strong>Automated text reminders.</strong> Messages are written for you to copy, paste and send yourself. Automated texting is a separate paid integration (for example Twilio).</li><li><strong>Automatic cloud backups.</strong> Backups are part of your weekly closing routine: export to a USB drive or your own Google Drive. We set it up and train you.</li></ul></div></details>
+        <details><summary>What happens when I install it?</summary><div class="ans"><p>Until our code-signing and app-store listings are active, Windows may show a SmartScreen “unknown publisher” screen (choose More info, then Run anyway) and Android asks you to allow “Install unknown apps” once. We walk you through both on setup day.</p></div></details>
+        <details><summary>How do I pay?</summary><div class="ans"><p>You get a fixed price in writing. Half to start, and half on delivery, once you’ve tested it. Bugs are fixed free for 30 days after that.</p></div></details>
+        <details><summary>Who does the backups?</summary><div class="ans"><p>You do, about once a week. We show you how, and it goes on a USB drive or your own cloud drive.</p></div></details>
+      </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <div>
+    <span class="mut"><span>HEX Digital Labs.</span> Canadian-run. Prices in CAD, before tax.</span>
+    <nav aria-label="More">
+      <a class="navl" href="/compare/">Compare the cost</a>
+      <a class="navl" href="mailto:hello@hexdigitallabs.com">Email us</a>
+      <a class="navl" href="/privacy/">Privacy</a>
+      <button type="button" class="navl" id="theme-btn">Light mode</button>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="/salonhub/salonhub.js"></script>
+<script src="/deals.js"></script>
+<script src="/site.js"></script>
 </body>
 </html>

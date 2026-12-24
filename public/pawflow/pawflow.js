@@ -1,4 +1,4 @@
-// PawFlow demo page: view tabs, launch gate, demo reset, mobile nav.
+// PawFlow demo page: view tabs, launch gate, demo reset.
 (function () {
   "use strict";
 
@@ -87,22 +87,6 @@
       clearTimeout(resetTimer);
       resetArmed = false;
       doReset();
-    });
-  }
-
-  // Mobile nav
-  var toggle = document.getElementById("nav-toggle");
-  var nav = document.getElementById("primary-nav");
-  if (toggle && nav) {
-    toggle.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target && e.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
     });
   }
 

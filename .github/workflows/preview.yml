@@ -1,0 +1,25 @@
+# Puts the "redesign" branch on its own preview address. The live site only ever comes from "main" (see main.yml).
+name: Preview the redesign
+
+on:
+  push:
+    branches: [ redesign ]
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: hex-preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=hex-digital-labs --branch=redesign
