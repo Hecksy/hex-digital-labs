@@ -40,8 +40,8 @@ const READY = {
   "WrenchFlow Shop Suite": { price: "$1,800–$2,200", low: 1800, high: 2200, deal: "wrenchflow", dealPrice: "$1,300–$1,600", spots: "first 2–3 shops", care: "$65–$95 a month" },
   "PawFlow Salon Suite": { price: "$1,300–$1,600", low: 1300, high: 1600, deal: "pawflow", dealPrice: "$1,000–$1,250", spots: "first 2–3 salons", care: "$65–$95 a month" },
   "SalonHub Salon Suite": { price: "$1,200–$1,500", low: 1200, high: 1500, deal: "salonhub", dealPrice: "$950–$1,200", spots: "first 2–3 salons", care: "$65–$95 a month" },
-  "WrenchFlow SOLO": { price: "$499", low: 499, high: 499, both: 599, solo: true, deal: "solo", dealPrice: "$349", spots: "first 3–5 buyers", care: "$99 a year" },
-  "PawFlow SOLO": { price: "$499", low: 499, high: 499, both: 599, solo: true, deal: "solo", dealPrice: "$349", spots: "first 3–5 buyers", care: "$99 a year" }
+  "WrenchFlow SOLO": { price: "$499", low: 499, high: 499, both: 599, solo: true, deal: "solo", dealPrice: "$349", spots: "first 5 SOLO buyers", care: "$99 a year" },
+  "PawFlow SOLO": { price: "$499", low: 499, high: 499, both: 599, solo: true, deal: "solo", dealPrice: "$349", spots: "first 5 SOLO buyers", care: "$99 a year" }
 };
 const dealOn = (k) => !window.HEX_DEALS || window.HEX_DEALS[k] !== false;
 
