@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PawFlow SOLO | Visits, Receipts and Books for Mobile Groomers | HEX Digital Labs</title>
+  <meta name="description" content="One app for groomers who work alone: visits, blade notes, vaccine dates, photos, receipts and tax totals on your Android phone or Windows laptop. Works offline. $499 CAD once, no monthly fee.">
+  <meta property="og:title" content="PawFlow SOLO | For Groomers Who Work Alone">
+  <meta property="og:description" content="Try it live in your browser. Pet notes, vaccine dates, photos, deposits and tax totals for mobile groomers and one-table salons. Pay once, works offline.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://hexdigitallabs.com/pawflow-solo/">
+  <meta property="og:url" content="https://hexdigitallabs.com/pawflow-solo/">
+  <meta property="og:site_name" content="HEX Digital Labs">
+  <meta property="og:image" content="https://hexdigitallabs.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hexdigitallabs.com/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0f14'/%3E%3Cpolygon points='16,3 27,9.5 27,22.5 16,29 5,22.5 5,9.5' fill='none' stroke='%2322d3ee' stroke-width='2.5'/%3E%3Cpolygon points='16,10 21.5,13 21.5,19 16,22 10.5,19 10.5,13' fill='%2322d3ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/pawflow/pawflow.css">
+  <link rel="stylesheet" href="/solo.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#22d3ee" stroke-width="2.5"/>
+          <polygon points="16,9 22,12.5 22,19.5 16,23 10,19.5 10,12.5" fill="#22d3ee"/>
+        </svg>
+        HEX Digital Labs
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
+        <a href="/">&larr; Home</a>
+        <a href="#demo">Live Demo</a>
+        <a href="#inside">What&rsquo;s Inside</a>
+        <a href="#compare">SOLO or Full?</a>
+        <a href="#packages">Price</a>
+        <a href="/?ask=pawflow-solo#quote" class="btn btn-primary btn-compact">Ask About SOLO</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <span class="kicker">Mobile Groomers &middot; One-Table Salons</span>
+        <h1>PawFlow SOLO: for groomers who work alone</h1>
+        <p class="hero-sub">Every pet&rsquo;s cut, quirks and vaccine dates, your day in order, and the money at the end of it, all on the phone in your pocket. It works with no signal, your records stay on your device, and you pay for it once.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#demo">Try the Live Demo</a>
+          <a class="btn btn-secondary" href="/?ask=pawflow-solo#quote">Ask About SOLO</a>
+        </div>
+        <div class="hero-metrics">
+          <div><div class="metric-val">$499 Once</div><div class="metric-lbl">No monthly fee. CAD, before tax</div></div>
+          <div><div class="metric-val">Works Offline</div><div class="metric-lbl">Driveways, back roads and barns</div></div>
+          <div><div class="metric-val">Phone or Laptop</div><div class="metric-lbl">Android phone or tablet, or a Windows PC</div></div>
+          <div><div class="metric-val">Room to Grow</div><div class="metric-lbl">Full PawFlow opens your SOLO backup if you hire</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Live Demo &middot; No Install, No Sign-Up</span>
+            <h2>Try it like it&rsquo;s yours</h2>
+            <p>This is the real app with made-up pets. Finish a groom, take a payment, book the next visit. Nothing you type leaves your browser.</p>
+          </div>
+        </div>
+
+        <div class="wf-toolbar">
+          <div class="wf-tabs solo-tabs" role="group" aria-label="Screen size">
+            <button type="button" class="wf-tab" data-view="phone" aria-pressed="true">On a phone</button>
+            <button type="button" class="wf-tab" data-view="laptop" aria-pressed="false">On a laptop</button>
+          </div>
+          <div class="wf-tools">
+            <a class="btn btn-secondary btn-compact" id="solo-full" href="/demos/pawflow/solo.html" target="_blank" rel="noopener">Open full screen &#8599;</a>
+            <button type="button" class="btn btn-secondary btn-compact" id="wf-reset">Reset demo data</button>
+          </div>
+        </div>
+        <p class="wf-hint solo-hint">It&rsquo;s one app. Switch between phone and laptop at any time and you&rsquo;ll be on the same job.</p>
+
+        <div class="wf-stage solo-stage" id="wf-stage" data-view="phone" data-launched="false" data-key="pawflow_solo_demo_v100">
+          <div class="solo-frame">
+            <div class="wf-winbar" aria-hidden="true"><i></i><i></i><i></i><span>PawFlow SOLO &middot; Windows</span></div>
+            <iframe id="wf-frame" class="wf-frame" title="PawFlow SOLO live demo" data-src="/demos/pawflow/solo.html" allow="clipboard-write" referrerpolicy="same-origin"></iframe>
+          </div>
+          <div class="wf-launch" id="wf-launch">
+            <div class="wf-launch-card">
+              <span class="card-tag">Interactive Demo</span>
+              <h3>Launch PawFlow SOLO</h3>
+              <p>You&rsquo;re Jess, with a grooming van and four stops today. No sign-in needed.</p>
+              <button type="button" class="btn btn-primary" id="wf-launch-btn">Launch the live demo</button>
+              <p class="help-text">On a phone? Open full screen looks best.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card solo-tour">
+          <span class="card-tag">Try This</span>
+          <h3>A three-minute tour</h3>
+          <ol class="wf-steps">
+            <li><strong>Today</strong> shows your stops in order. Tap <strong>Milo</strong>. What he hates and the comb you used last time are right at the top.</li>
+            <li>Found another mat? Tap <strong>+$15</strong> under Matting, and the total changes with it.</li>
+            <li>Tap <strong>Mark ready</strong>, then <strong>Take payment</strong>. Add a tip, pick <strong>E-transfer</strong>, and book the next visit in 4, 6 or 8 weeks.</li>
+            <li>Go back to Today. <strong>Luna</strong>&rsquo;s rabies shot has run out, so her badge turned red by itself. Tap the speech bubble on <strong>Olive</strong> for texts that are already written.</li>
+            <li>Tap <strong>Money</strong>, then <strong>Reports and tax</strong>, to see what came in, your tips and the HST you collected.</li>
+            <li>At the top, switch <strong>I drive to them</strong> to <strong>They come to me</strong>, and the travel tools disappear. <strong>Try the setup</strong> shows what you&rsquo;d see on day one.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="inside">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">What&rsquo;s Inside</span>
+            <h2>Everything for one person. Nothing for staff.</h2>
+            <p>Setup asks how you work and turns on the tools that fit. There are 17, and you can switch any of them on or off later.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">On the table</span>
+            <h3>From drop-off to done</h3>
+            <ul class="feature-list">
+              <li>Today&rsquo;s stops in order, with one tap for directions and &ldquo;On my way&rdquo; texts</li>
+              <li>Blade, comb and cut notes from last time at the top</li>
+              <li>One-tap matting fees, and your travel fee</li>
+              <li>A shorter, gentler checklist for puppies and first grooms</li>
+              <li>Before and after photos on every visit</li>
+              <li>Big buttons for wet hands, and a mic on the note boxes that uses your device&rsquo;s voice typing</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-tag">Every pet</span>
+            <h3>So you&rsquo;re never surprised</h3>
+            <ul class="feature-list">
+              <li>Warnings like &ldquo;Bites&rdquo;, &ldquo;Nervous&rdquo; and &ldquo;Allergies&rdquo; on the card before you start</li>
+              <li>Vaccine dates that turn red by themselves, with a photo of the certificate</li>
+              <li>A quiet no-show flag that reminds you to ask for a deposit</li>
+              <li>See who&rsquo;s due for a groom, and text them</li>
+              <li>Search by pet, owner or phone</li>
+              <li>Week view, with a warning when bookings overlap</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="card-tag">Getting paid</span>
+            <h3>And ready for tax time</h3>
+            <ul class="feature-list">
+              <li>Clean receipts with your name on them, to print or save as PDF</li>
+              <li>Tips, deposits and part payments</li>
+              <li>Cash, e-transfer, card and cheque, with your e-transfer email ready to copy</li>
+              <li>Next visit booked in 4, 6 or 8 weeks at checkout</li>
+              <li>End-of-day cash count, expenses with receipt photos, and sales tax totals your bookkeeper can open in Excel</li>
+              <li>Password-protected backups, plus a safety copy of each of the last 7 days</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Which One?</span>
+            <h2>SOLO or the full PawFlow?</h2>
+            <p>If it&rsquo;s just you, get SOLO. If anyone else needs to sign in, look at the <a href="/pawflow/">full PawFlow</a>.</p>
+          </div>
+        </div>
+        <div class="why-table-wrap">
+          <table class="why-table">
+            <thead><tr><th scope="col">What matters</th><th scope="col">PawFlow Salon Suite</th><th scope="col" class="why-hex-col">PawFlow SOLO</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Made for</th><td data-label="PawFlow Salon Suite">A salon or daycare with a team</td><td data-label="PawFlow SOLO">One person working alone</td></tr>
+              <tr><th scope="row">Price</th><td data-label="PawFlow Salon Suite">$1,300 &ndash; $1,600 once</td><td data-label="PawFlow SOLO">$499 once</td></tr>
+              <tr><th scope="row">Runs on</th><td data-label="PawFlow Salon Suite">A Windows PC at the desk, plus phones on your salon Wi-Fi</td><td data-label="PawFlow SOLO">Your Android phone or tablet, or a Windows PC</td></tr>
+              <tr><th scope="row">Visits, receipts, photos, vaccine dates, money and tax</th><td data-label="PawFlow Salon Suite">Yes</td><td data-label="PawFlow SOLO">Yes</td></tr>
+              <tr><th scope="row">Staff PINs, timesheets, commission and tip splits</th><td data-label="PawFlow Salon Suite">Yes</td><td data-label="PawFlow SOLO">No. Just an optional PIN lock for you</td></tr>
+              <tr><th scope="row">Phones linked live to the front desk PC</th><td data-label="PawFlow Salon Suite">Yes</td><td data-label="PawFlow SOLO">No. Everything is on your one device</td></tr>
+              <tr><th scope="row">Tables and runs, daycare notes and products for sale</th><td data-label="PawFlow Salon Suite">Yes</td><td data-label="PawFlow SOLO">No</td></tr>
+              <tr><th scope="row">8-point checklist, Pup Report Cards and signed waivers</th><td data-label="PawFlow Salon Suite">Yes</td><td data-label="PawFlow SOLO">No. You get the puppy checklist and photos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="packages">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">Price &middot; One-Time, In CAD</span>
+            <h2>Pay once. It&rsquo;s yours.</h2>
+            <p>Apps like this for one groomer commonly list at about US$19&ndash;$60 a month, which is roughly US$680&ndash;$2,160 over three years. SOLO is $499 CAD, once. Those are US list prices and they change often. Many of those apps include online booking or automatic texts, and SOLO doesn&rsquo;t.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-tag">One person, one device</span>
+            <h3>PawFlow SOLO</h3>
+            <div class="price-val">$499</div>
+            <p>On your Android phone or tablet, or your Windows PC, with your name, colours and logo. Setup help and a written handbook are included.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">First 3&ndash;5 buyers only</span>
+            <h3>Founding SOLO Deal</h3>
+            <div class="price-val">$349</div>
+            <p>The same app at a founding price. In exchange, we ask for a written testimonial.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Two devices</span>
+            <h3>Phone and laptop</h3>
+            <div class="price-val">$599</div>
+            <p>SOLO on both. They don&rsquo;t sync by themselves: you move your records from one to the other with a backup file, so pick one as your main device.</p>
+          </article>
+        </div>
+        <div class="grid-3 wf-extras">
+          <article class="card">
+            <span class="card-tag">Optional Care Plan</span>
+            <h3>$99 / year</h3>
+            <p>Bug fixes, plus updates that keep SOLO working on new versions of Windows and Android. Your license never expires, with or without it.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag">Hiring someone?</span>
+            <h3>What you paid comes off</h3>
+            <p>Move up to the full PawFlow and we take what you paid for SOLO off the price. It opens your SOLO backup, so nothing gets typed in twice.</p>
+            <a class="btn btn-secondary btn-compact card-btn" href="/pawflow/">See the full PawFlow &rarr;</a>
+          </article>
+          <article class="card">
+            <span class="card-tag">Next Step</span>
+            <h3>Want it for your business?</h3>
+            <p>Tell us how you work and what phone you have. We&rsquo;ll confirm it fits and send a written quote.</p>
+            <a class="btn btn-primary btn-compact card-btn" href="/?ask=pawflow-solo#quote">Ask About SOLO</a>
+          </article>
+        </div>
+        <div class="grid-3 wf-extras wf-scope">
+          <article class="card">
+            <span class="card-tag">Included</span>
+            <ul class="feature-list"><li>Works with no internet</li><li>No monthly fee</li><li>Your name, colours and logo</li><li>Setup help by video call</li><li>Your records stay on your own device</li><li>30-day bug-fix warranty after delivery</li></ul>
+          </article>
+          <article class="card wf-scope-wide">
+            <span class="card-tag">Not included</span>
+            <ul class="feature-list"><li><strong>iPhone and iPad.</strong> SOLO runs on Android and Windows only.</li><li><strong>Online booking.</strong> People call or text you, and you book them in.</li><li><strong>Automatic texts.</strong> The messages are written for you, and you press send. That way there&rsquo;s no texting bill.</li><li><strong>Card processing.</strong> Keep your Square, Clover or Moneris reader and log the payment in one tap. We add no transaction fees.</li><li><strong>Automatic cloud backups.</strong> You save a backup to a USB stick or your own cloud drive. We show you how.</li></ul>
+          </article>
+          <article class="card">
+            <span class="card-tag">Before you install</span>
+            <p>Until our code-signing and app-store listings are active, Windows may show a SmartScreen &ldquo;unknown publisher&rdquo; screen (choose More info, then Run anyway), and Android asks you to allow &ldquo;Install unknown apps&rdquo; once. We walk you through both.</p>
+          </article>
+        </div>
+        <p class="help-text wf-fine">Prices are in CAD, before any applicable taxes. 50% deposit to start, 50% on delivery. You are responsible for regular backups (we show you the weekly routine).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>HEX Digital Labs</strong> &middot; Custom Business Apps &middot; Canadian-Run</div>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/#demos">All Demos</a>
+        <a href="#packages">Price</a>
+        <a href="/#book">Book a Call</a>
+        <a href="/?ask=pawflow-solo#quote">Get a Quote</a>
+        <a href="/privacy/">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta-bar" aria-label="Quick mobile actions">
+    <a class="btn btn-primary btn-compact" href="#demo">Live Demo</a>
+    <a class="btn btn-secondary btn-compact" href="/?ask=pawflow-solo#quote">Ask About SOLO</a>
+  </div>
+
+  <script src="/solo.js"></script>
+</body>
+</html>

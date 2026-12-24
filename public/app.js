@@ -572,7 +572,7 @@ adminForm.addEventListener("submit", async (e) => {
   }
 });
 
-// Arriving from a demo page (/?ask=wrenchflow#quote, /?ask=pawflow#quote or /?ask=salonhub#quote): show a short
+// Arriving from a demo page (/?ask=wrenchflow#quote, /?ask=pawflow-solo#quote and so on): show a short
 // note and start the notes box with a prompt. A note the visitor already typed is never replaced.
 const ASK_PRODUCTS = {
   wrenchflow: {
@@ -584,6 +584,16 @@ const ASK_PRODUCTS = {
     name: "PawFlow",
     link: "/pawflow/#packages",
     notes: "I'd like a quote for PawFlow (grooming salon / daycare management).\nNumber of grooming tables or daycare runs: \nNumber of staff: \nAnything else: "
+  },
+  "wrenchflow-solo": {
+    name: "WrenchFlow SOLO",
+    link: "/wrenchflow-solo/#packages",
+    notes: "I'd like a quote for WrenchFlow SOLO (one mechanic).\nDo you drive to customers, or do they come to you: \nPhone, laptop, or both: \nWhat phone do you have: \nAnything else: "
+  },
+  "pawflow-solo": {
+    name: "PawFlow SOLO",
+    link: "/pawflow-solo/#packages",
+    notes: "I'd like a quote for PawFlow SOLO (one groomer).\nDo you drive to customers, or do they come to you: \nPhone, laptop, or both: \nWhat phone do you have: \nAnything else: "
   },
   salonhub: {
     name: "SalonHub",
