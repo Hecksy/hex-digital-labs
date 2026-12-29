@@ -1,0 +1,13 @@
+name: Slack Tide Windows check
+on: { push: { branches: [ slack-tide-check ] } }
+permissions: { contents: read, actions: read }
+jobs:
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: windows, run-id: 52609101847, github-token: "${{ github.token }}" }
+      - shell: pwsh
+        run: ./desktop/dbg.ps1
