@@ -74,7 +74,7 @@ jobs:
           retention-days: 7
           path: |
             first.png
-            second.png
+            update.png
 
   publish:
     needs: [ build, windows ]
