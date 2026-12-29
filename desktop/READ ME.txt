@@ -1,0 +1,20 @@
+SLACK TIDE (test build)
+
+If you used the installer, start Slack Tide from the Start menu or your desktop. If you unzipped this folder, double-click "Slack Tide.exe" and keep all the files together.
+The first time, Windows may say it does not recognize the app. Click "More info", then "Run anyway".
+
+UPDATES
+The game looks for a newer version when it starts and shows it on the start menu. Click Update now, then Restart now. Your save stays as it is. You can turn the check off in Settings. It only asks the game's website for the newest version number. No information about you or your game is sent.
+
+F11 switches between full screen and a window. Esc opens the menu.
+F3 shows a speed readout. F8 saves a picture and a speed log to Documents, Slack Tide reports. Reports stay on your computer.
+
+PLAYING TOGETHER (up to 4, early version)
+Everyone needs the same version. The person with the strongest computer hosts: start or continue a game, press Esc, choose Play together, then Open my game to friends. Read the address and code to your friends. They choose Play together, type both and press Join a friend.
+Windows will ask the host to allow Slack Tide on the network. Choose Allow on private networks.
+This works on the same home network. Over the internet, the host has to forward TCP port 24690 or everyone has to use the same private network app.
+Only share the code with people you know.
+
+Streets from OpenStreetMap contributors, openstreetmap.org/copyright
+People built from the MakeHuman base mesh (CC0), makehumancommunity.org
+Movement data from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.

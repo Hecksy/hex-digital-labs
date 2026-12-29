@@ -1,0 +1,2 @@
+/* makes a pretend 9.9.9 out of the real game file, so the release check can try a real update */
+import*as asar from'@electron/asar';import fs from'fs';const[,,src,V,out]=process.argv;asar.extractAll(src,'nv');for(const f of['preload.js','package.json','index.html'])fs.writeFileSync('nv/'+f,fs.readFileSync('nv/'+f,'utf8').replaceAll(V,'9.9.9'));await asar.createPackage('nv',out);fs.rmSync('nv',{recursive:true});

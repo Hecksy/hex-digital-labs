@@ -1,0 +1,4 @@
+_site
+node_modules
+desktop/dist
+desktop/electron.zip

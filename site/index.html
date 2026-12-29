@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slack Tide, a survival game set in Moncton, 1969</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Moncton, New Brunswick. 1969. By day, you loot, build, and get that rusted-out truck running. By night, the sea comes up the street, and it’s hungry.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141b1e">
+<meta property="og:title" content="Slack Tide"><meta property="og:description" content="Everyone here knows the river runs the wrong way. A survival game set in Moncton, 1969."><meta property="og:type" content="website"><meta property="og:url" content="https://slacktide.hexdigitallabs.com/"><meta property="og:image" content="https://slacktide.hexdigitallabs.com/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css"><link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/rokkitt-latin-700-normal.woff2"><link rel="preload" as="image" href="art/plate.webp">
+</head>
+<body>
+<header id="top">
+  <div id="scene" aria-hidden="true"><img src="art/plate.webp" alt=""><div class="fog"></div><img class="man" src="art/man.webp" alt=""><div class="rain"><i></i><i></i></div><div class="shade"></div></div>
+  <div class="hero">
+    <h1><!--LOGO--></h1>
+    <p class="when">Moncton, New Brunswick. 1969.</p>
+    <p class="lead">Everyone here knows the river runs the wrong way. Twice a day the sea shoves up the Petitcodiac, brown as chocolate, and twice a day it leaves.</p>
+    <p class="get"><a class="go" href="{{SETUP}}">Download for Windows</a><span>Version {{VERSION}}, {{SETUPMB}} MB<br>Windows 10 or 11</span></p>
+    <p class="pc">This is a Windows game. Open this page on your PC to install it.</p>
+  </div>
+</header>
+<main>
+  <section class="story">
+    <h2>In 1947, it didn’t leave alone.</h2>
+    <p>They called it a flood, buried who they could find, and went back to work. But every year the water climbed higher and more came in with it. Now everything below Main Street belongs to the Tide. Above it, what’s left of the town is split between people who’ll help you and people who’ll strip you for your boots.</p>
+    <p>By day, you loot, build, and get that rusted-out truck running. By night, the sea comes up the street, and it’s hungry.</p>
+    <p>Between the tides there’s a moment when the water goes dead still. The old-timers call it slack tide.</p>
+    <p class="big">It’s the only warning you get.</p>
+  </section>
+
+  <figure class="wide"><img src="img/play.webp" width="1600" height="900" loading="lazy" alt="The view you play from: looking down on a survivor in a yellow raincoat on Main Street, beside a wreck and a row of boarded-up shops"><figcaption><h2>Real streets, made-up shops</h2><p>The whole town is open, from Dieppe to Riverview. You play from above, and you can turn and tilt the view.</p></figcaption></figure>
+
+  <div class="trio">
+    <figure><img src="img/main.webp" width="1600" height="840" loading="lazy" alt="Main Street at ground level, with brick buildings, a stone tower and rusted cars"><figcaption>Main Street</figcaption></figure>
+    <figure><img src="img/hospital.webp" width="1600" height="900" loading="lazy" alt="A long red brick hospital with balconies and a maple leaf flag"><figcaption>The hospital</figcaption></figure>
+    <figure><img src="img/base.webp" width="1600" height="900" loading="lazy" alt="A road through an army base, with barracks on one side and Quonset huts on the other"><figcaption>The army depot</figcaption></figure>
+  </div>
+  <p class="note">These three were taken inside the game with a free camera.</p>
+
+  <section class="split"><img src="img/pack.webp" width="1140" height="760" loading="lazy" alt="The inventory, with items on the ground, the survivor and his gear, and the contents of his rucksack"><div><h2>Pack light, or don’t</h2><p>Search houses, shops and wrecks. Take a bandit’s whole kit, right down to his boots. Every pocket has its own space, and a heavy pack slows you down.</p><p>Fix up a car and drive it. Earn the trust of the people still living here, which takes a while.</p></div></section>
+
+  <section class="cols">
+    <div><h2>An early test build</h2><p>Slack Tide is still being made, so expect rough edges and changes. Building your own base is still to come. The game looks for new versions when it starts and can install them for you. Your save carries over.</p></div>
+    <div><h2>Play together</h2><p>Up to four players in one town. One person hosts from the game’s menu and the others join with an address and a code.</p><p>This part is new. It’s easiest when everyone is on the same home network. Over the internet, the host has to open port 24690 on their router.</p></div>
+    <div id="install"><h2>Installing it</h2><ol><li>Download and open the installer.</li><li>Windows may say it doesn’t recognize the app, because this is a small project without a paid certificate. Choose <b>More info</b>, then <b>Run anyway</b>.</li><li>Start Slack Tide from your desktop or the Start menu.</li></ol><p>Prefer no installer? <a href="{{ZIP}}">Get the zip</a> ({{ZIPMB}} MB), unzip the whole folder and open Slack Tide.exe.</p></div>
+    <div><h2>New in {{VERSION}}</h2><ul>{{NOTES}}</ul><p class="date">{{DATE}}</p></div>
+  </section>
+  <div class="end"><p class="big">Loot the town. Build anywhere. Keep the dog close. Survive the night.</p><a class="go" href="{{SETUP}}">Download for Windows</a></div>
+</main>
+<footer><p>Found a bug? Press F8 in the game. It saves a picture and a log to Documents, in Slack Tide reports, ready to send to whoever gave you this link.</p><p>Streets from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. People built from the <a href="http://www.makehumancommunity.org/">MakeHuman</a> base mesh. Movement data from <a href="http://mocap.cs.cmu.edu">mocap.cs.cmu.edu</a>, created with funding from NSF EIA-0196217.</p><p>A HEX Digital Labs game.</p></footer>
+</body>
+</html>
